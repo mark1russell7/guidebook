@@ -6,9 +6,13 @@
 
 ## . (build/index.d.ts): names
 
+ANSWER_INSTRUCTION: build/index.d.ts#ANSWER_INSTRUCTION
+type AnswerPrompt: build/index.d.ts#AnswerPrompt
+type AnswerState: build/index.d.ts#AnswerState
 BANDWIDTH_LAW: build/index.d.ts#BANDWIDTH_LAW
 type Bundle: build/index.d.ts#Bundle
 type CatalogOptions: build/index.d.ts#CatalogOptions
+type CheckedAnswer: build/index.d.ts#CheckedAnswer
 type CopiesInput: build/index.d.ts#CopiesInput
 type CopiesOptions: build/index.d.ts#CopiesOptions
 type CopiesQuery: build/index.d.ts#CopiesQuery
@@ -49,15 +53,20 @@ type ModelFacts: build/index.d.ts#ModelFacts
 type ModelFinding: build/index.d.ts#ModelFinding
 type ModelFormat: build/index.d.ts#ModelFormat
 type ModelOptions: build/index.d.ts#ModelOptions
+NO_ANSWER: build/index.d.ts#NO_ANSWER
 type PlanCopiesOptions: build/index.d.ts#PlanCopiesOptions
+type PromptOptions: build/index.d.ts#PromptOptions
 RELEASE_CODES: build/index.d.ts#RELEASE_CODES
 type ReleaseCode: build/index.d.ts#ReleaseCode
 type ReleaseFinding: build/index.d.ts#ReleaseFinding
 type ReleaseOptions: build/index.d.ts#ReleaseOptions
+type ShownAnswer: build/index.d.ts#ShownAnswer
 type SpeedEstimate: build/index.d.ts#SpeedEstimate
 type SpeedLaw: build/index.d.ts#SpeedLaw
 type SpeedRun: build/index.d.ts#SpeedRun
+answerPrompt: build/index.d.ts#answerPrompt
 bytesOf: build/index.d.ts#bytesOf
+checkAnswer: build/index.d.ts#checkAnswer
 checkCatalog: build/index.d.ts#checkCatalog
 checkCopies: build/index.d.ts#checkCopies
 checkLinks: build/index.d.ts#checkLinks
@@ -78,11 +87,25 @@ lifeChance: build/index.d.ts#lifeChance
 parseKiwixFeed: build/index.d.ts#parseKiwixFeed
 parseMeta4: build/index.d.ts#parseMeta4
 planCopies: build/index.d.ts#planCopies
+shownAnswer: build/index.d.ts#shownAnswer
 speedOf: build/index.d.ts#speedOf
 withRelease: build/index.d.ts#withRelease
 zimUrlOf: build/index.d.ts#zimUrlOf
 
 ## Declarations
+
+### build/index.d.ts#ANSWER_INSTRUCTION
+export declare const ANSWER_INSTRUCTION: string;
+
+### build/index.d.ts#AnswerPrompt
+interface AnswerPrompt {
+  readonly instruction: string;
+  readonly text: string;
+  readonly units: readonly CitedUnit[];
+}
+
+### build/index.d.ts#AnswerState
+type AnswerState = "cited" | "no-answer" | "no-citation" | "unknown-citation";
 
 ### build/index.d.ts#BANDWIDTH_LAW
 export declare const BANDWIDTH_LAW: SpeedLaw;
@@ -104,6 +127,14 @@ interface Bundle {
 interface CatalogOptions extends UseContext {
   readonly sources?: readonly Source[];
   readonly rules?: readonly CopyRule[];
+}
+
+### build/index.d.ts#CheckedAnswer
+interface CheckedAnswer {
+  readonly state: AnswerState;
+  readonly text: string;
+  readonly cited: readonly string[];
+  readonly unknown: readonly string[];
 }
 
 ### build/index.d.ts#CopiesInput
@@ -351,11 +382,20 @@ interface ModelOptions {
   readonly at?: string;
 }
 
+### build/index.d.ts#NO_ANSWER
+export declare const NO_ANSWER = "NONE";
+
 ### build/index.d.ts#PlanCopiesOptions
 interface PlanCopiesOptions {
   readonly today: string;
   readonly evaluations?: number;
   readonly seed?: number | string;
+}
+
+### build/index.d.ts#PromptOptions
+interface PromptOptions {
+  readonly limit?: number;
+  readonly maxChars?: number;
 }
 
 ### build/index.d.ts#RELEASE_CODES
@@ -371,6 +411,12 @@ type ReleaseFinding = Finding<ReleaseCode, "bundle">;
 interface ReleaseOptions {
   readonly at: IsoDate;
   readonly maxAgeDays?: number;
+}
+
+### build/index.d.ts#ShownAnswer
+interface ShownAnswer {
+  readonly lead?: string;
+  readonly units: readonly CitedUnit[];
 }
 
 ### build/index.d.ts#SpeedEstimate
@@ -401,8 +447,14 @@ interface SpeedRun {
   readonly tool: string;
 }
 
+### build/index.d.ts#answerPrompt
+export declare function answerPrompt(question: string, ranked: readonly CitedUnit[], options?: PromptOptions): AnswerPrompt;
+
 ### build/index.d.ts#bytesOf
 export declare function bytesOf(bundles: readonly Bundle[], ids: readonly string[]): number;
+
+### build/index.d.ts#checkAnswer
+export declare function checkAnswer(output: string, prompt: AnswerPrompt): CheckedAnswer;
 
 ### build/index.d.ts#checkCatalog
 export declare function checkCatalog(bundles: readonly Bundle[], options?: CatalogOptions): readonly LibraryFinding[];
@@ -471,6 +523,9 @@ export declare function parseMeta4(xml: string): Meta4;
 
 ### build/index.d.ts#planCopies
 export declare function planCopies(query: CopiesQuery, rule: CopyRule, options: PlanCopiesOptions): PlacementPlan;
+
+### build/index.d.ts#shownAnswer
+export declare function shownAnswer(prompt: AnswerPrompt, checked?: CheckedAnswer): ShownAnswer;
 
 ### build/index.d.ts#speedOf
 export declare function speedOf(model: ModelBundle, bandwidth: number, options?: FitOptions): SpeedEstimate | undefined;
