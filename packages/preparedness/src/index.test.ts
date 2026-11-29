@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { checkSources, checkUnits, permits } from "@mark1russell7/guidebook";
 import { bytesOf, checkCatalog, checkLinks, kiwixKeyOf } from "@mark1russell7/guidebook-library";
@@ -26,6 +27,25 @@ describe("the source gate", () => {
   it("gives each source of a step a license that permits a summary in a commercial guidebook", () => {
     const ofSteps = new Set(STEPS.flatMap((step) => step.sources));
     expect(SOURCES.filter((source) => ofSteps.has(source.id) && !permits(source.license, "summary", { commercial: true }))).toEqual([]);
+  });
+
+  it("gives the counts of the README from the sources, so the README stays current (G30-readme-sources)", () => {
+    const readme = readFileSync(fileURLToPath(new URL("../README.md", import.meta.url)), "utf8");
+    const ofSteps = new Set(STEPS.flatMap((step) => step.sources));
+    const steps = SOURCES.filter((source) => ofSteps.has(source.id));
+    const count = (keep: (source: (typeof SOURCES)[number]) => boolean): number => steps.filter(keep).length;
+    const domain = count((source) => source.license === "us-public-domain");
+    const uk = count((source) => source.license === "ogl-uk-3.0");
+    const others = steps.filter((source) => source.license !== "us-public-domain" && source.license !== "ogl-uk-3.0");
+    const finnish = others.filter((source) => source.by?.startsWith("SPEK") === true).length;
+    const swedish = others.filter((source) => source.by?.startsWith("Swedish Civil Defence") === true).length;
+    const bundles = new Set(BUNDLES.map((bundle) => bundle.source)).size;
+    const media = new Set(MEDIA_UNITS.map((unit) => unit.source)).size;
+    const line =
+      `The ${SOURCES.length} sources. The ${steps.length} sources of the steps are ${domain} pages in the US public domain, ${uk} pages of the UK Government under the Open Government Licence v3.0 and ${others.length} other pages. ` +
+      `The ${others.length} other pages are ${finnish} pages of the Finnish 72 hours guidance, ${swedish} pages of the Swedish civil defence agency and ${others.length - finnish - swedish} pages of medical and extension groups. ` +
+      `A step is a summary of its sources, not a quote. The bundles have ${bundles} sources, and the rates of the media have ${media} sources.`;
+    expect(readme).toContain(line);
   });
 
   it("uses each source in a step, an averted share, a bundle, a link or a unit", () => {
