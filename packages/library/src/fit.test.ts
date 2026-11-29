@@ -25,14 +25,23 @@ const devices: Device[] = [
 ];
 
 describe("speedOf", () => {
-  it("scales the median of the runs and its interval to the bandwidth of the device", () => {
+  it("scales the median of the runs and the interval of a new run to the bandwidth of the device", () => {
     const speed = speedOf(model, 40e9);
     expect(speed?.estimate).toBeCloseTo(22, 9);
-    // Seven runs at the level 0.95 give the ranks 1 and 7: the full range of the runs, with the coverage 1 - 2/128.
+    // Seven runs at the level 0.95 give the full range of the runs. The range holds a new run with the chance 6/8.
     expect(speed?.low).toBeCloseTo(19, 9);
     expect(speed?.high).toBeCloseTo(25, 9);
-    expect(speed?.coverage).toBeCloseTo(1 - 2 / 128, 12);
+    expect(speed?.coverage).toBeCloseTo(6 / 8, 12);
     expect(speed?.runs).toBe(7);
+  });
+
+  it("keeps the spread of the runs as the runs grow", () => {
+    // 79 runs from 9.5 to 12.5 tokens/s at 20 GB/s. The interval of a new run is x_(2) to x_(78), not a narrow interval of the median.
+    const many: ModelBundle = { ...model, model: { ...model.model, runs: Array.from({ length: 79 }, (_, i) => run(9.5 + (3 * i) / 78)) } };
+    const speed = speedOf(many, 20e9);
+    expect(speed?.low).toBeCloseTo(9.5 + 3 / 78, 9);
+    expect(speed?.high).toBeCloseTo(12.5 - 3 / 78, 9);
+    expect(speed?.coverage).toBeCloseTo(0.95, 12);
   });
 
   it("follows the exponent of the law", () => {
