@@ -376,6 +376,7 @@ export const CASE_STEPS: readonly Step[] = [
     ["warned", "pressure", "Do not act on a message that tells you to do something immediately. Think before you click.", ["ready-cyber"]],
     ["P0", "shelter", "For a drone threat or a general warning, go into the nearest building. Stay away from the windows, and listen to the radio.", ["fi-72h-shelter"], { reasoning: "Walls and a roof stop fragments and keep a drone from seeing you. Glass breaks into the room." }],
     ["P0", "seal", "Close the doors, the windows and the vents, and stop the mechanical ventilation.", ["fi-72h-shelter"]],
+    ["P0", "drone", "Tell the local police immediately about a dangerous drone. Do not shoot at it, jam it or take its control.", ["faa-drone-report", "faa-drones-know", "fcc-jammer-advisory", "cuas-advisory"], { reasoning: "Federal law makes each of these acts a crime. A drone that falls can hurt the people below, and a jammer stops the 9-1-1 calls near it." }],
     ["P0", "hang-up", "If a call asks for money, hang up. Call the person or the bank at a number that you know.", ["ic3-genai"], { society: SERVICES }],
     ["P0", "ask-word", "Ask a caller who says that they are family for your secret word.", ["ic3-genai"]],
     ["P0", "other-family", "If you cannot speak to the person, speak to another family member or to a friend of theirs.", ["ftc-voice"]],
