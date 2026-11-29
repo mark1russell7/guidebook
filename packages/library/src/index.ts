@@ -3,6 +3,8 @@
 
 export { MEDIUM_KINDS } from "./records.ts";
 export type { Bundle, Copy, CopyRule, Link, MediumKind, MediumLife } from "./records.ts";
+export { BANDWIDTH_LAW, FIT_STATES, fitAgrees, fitModels, speedOf } from "./fit.ts";
+export type { Device, Fit, FitOptions, FitState, SpeedEstimate, SpeedLaw } from "./fit.ts";
 export { MODEL_CODES, MODEL_FORMATS, checkModels, isModelBundle } from "./model.ts";
 export type { ModelBundle, ModelCode, ModelFacts, ModelFinding, ModelFormat, ModelOptions, SpeedRun } from "./model.ts";
 export { LIBRARY_CODES, checkCatalog, checkCopies, checkLinks } from "./check.ts";
