@@ -1,0 +1,342 @@
+[
+ {
+  "run": "46256208618",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 1,
+  "tokensPerSecond": 16.95,
+  "bandwidth": 16649836821,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 2,
+  "tokensPerSecond": 34.28,
+  "bandwidth": 21845518096,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 4,
+  "tokensPerSecond": 51.63,
+  "bandwidth": 27687473309,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "macos-latest",
+  "cpu": "Apple M1 (Virtual)",
+  "threads": 1,
+  "tokensPerSecond": 36.07,
+  "bandwidth": 29041003343,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "macos-latest",
+  "cpu": "Apple M1 (Virtual)",
+  "threads": 2,
+  "tokensPerSecond": 49.97,
+  "bandwidth": 39670164866,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 1,
+  "tokensPerSecond": 24.04,
+  "bandwidth": 46239760409,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 2,
+  "tokensPerSecond": 41.65,
+  "bandwidth": 75529719089,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 4,
+  "tokensPerSecond": 75.05,
+  "bandwidth": 125654851404,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 1,
+  "tokensPerSecond": 35.1,
+  "bandwidth": 34184737935,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 2,
+  "tokensPerSecond": 56.98,
+  "bandwidth": 51871140919,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 4,
+  "tokensPerSecond": 63.64,
+  "bandwidth": 53426231750,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 1,
+  "tokensPerSecond": 25.67,
+  "bandwidth": 40103662294,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 2,
+  "tokensPerSecond": 45.52,
+  "bandwidth": 70817640528,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 4,
+  "tokensPerSecond": 71.72,
+  "bandwidth": 119823489330,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "threads": 1,
+  "tokensPerSecond": 52.25,
+  "bandwidth": 57184192828,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "threads": 2,
+  "tokensPerSecond": 59.03,
+  "bandwidth": 60664421437,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46256208618",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "threads": 4,
+  "tokensPerSecond": 69.13,
+  "bandwidth": 59843779804,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 1,
+  "tokensPerSecond": 16.6,
+  "bandwidth": 14615734097,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 2,
+  "tokensPerSecond": 35.66,
+  "bandwidth": 21198518803,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "macos-15-intel",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "threads": 4,
+  "tokensPerSecond": 49.69,
+  "bandwidth": 24915557020,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "macos-latest",
+  "cpu": "Apple M1 (Virtual)",
+  "threads": 1,
+  "tokensPerSecond": 39.65,
+  "bandwidth": 28719746176,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "macos-latest",
+  "cpu": "Apple M1 (Virtual)",
+  "threads": 2,
+  "tokensPerSecond": 61.68,
+  "bandwidth": 38672724393,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 1,
+  "tokensPerSecond": 24.59,
+  "bandwidth": 56075187673,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 2,
+  "tokensPerSecond": 43.99,
+  "bandwidth": 77291872687,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-24.04-arm",
+  "cpu": "CPU",
+  "threads": 4,
+  "tokensPerSecond": 78.9,
+  "bandwidth": 132597387918,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 1,
+  "tokensPerSecond": 27.31,
+  "bandwidth": 39325528207,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 2,
+  "tokensPerSecond": 46.97,
+  "bandwidth": 48839669961,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "ubuntu-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 4,
+  "tokensPerSecond": 57.55,
+  "bandwidth": 45543590349,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 1,
+  "tokensPerSecond": 25.9,
+  "bandwidth": 35141568468,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 2,
+  "tokensPerSecond": 46.31,
+  "bandwidth": 68178303618,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-11-arm",
+  "cpu": "Cobalt 100",
+  "threads": 4,
+  "tokensPerSecond": 68.5,
+  "bandwidth": 124353202585,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 1,
+  "tokensPerSecond": 28.13,
+  "bandwidth": 41165004033,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 2,
+  "tokensPerSecond": 46.5,
+  "bandwidth": 45018835566,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ },
+ {
+  "run": "46263170511",
+  "device": "windows-latest",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 4,
+  "tokensPerSecond": 57.12,
+  "bandwidth": 44520662754,
+  "date": "2026-11-29",
+  "tool": "llama-bench b12843"
+ }
+]
