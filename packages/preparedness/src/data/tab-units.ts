@@ -4821,5 +4821,183 @@ const PROTECTION: readonly CitedUnit[] = [
   },
 ];
 
+/**
+ * The units of small drones in the tab security: the legal limits, the reports to the authorities, privacy, and cover from view.
+ * Each unit tells a lawful and passive act. No unit tells how to act against a drone or how to find one with a radio.
+ * A unit of the use `quote` holds the words of its page, and the live quote check examines it.
+ */
+const DRONES: readonly CitedUnit[] = [
+  // The legal limits: shooting, damage, control and jamming.
+  { id: "tab.security.drones.no-shooting", use: "quote", text: "It's illegal under federal law to shoot at an aircraft.", source: "faa-drones-know", checked: "2026-11-29" },
+  {
+    id: "tab.security.drones.shooting-penalty",
+    use: "quote",
+    text: "Shooting at an unmanned aircraft could result in a civil penalty from the FAA and/or criminal charges from federal, state or local law enforcement.",
+    source: "faa-drones-know",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.shooting-hazard",
+    use: "quote",
+    text: "An unmanned aircraft hit by gunfire could crash, causing damage to persons or property on the ground, or it could collide with other objects in the air.",
+    source: "faa-drones-know",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.aircraft",
+    use: "fact",
+    text: "Federal law calls a drone an aircraft. So the federal laws on aircraft can also apply to a drone.",
+    source: "cuas-advisory",
+    locator: "Section I.B, Mitigation Capabilities",
+  },
+  {
+    id: "tab.security.drones.sabotage",
+    use: "fact",
+    text: "The Aircraft Sabotage Act, 18 U.S.C. 32(a), makes it a crime to damage, destroy or disable an aircraft.",
+    source: "cuas-advisory",
+    locator: "Section I.B, Mitigation Capabilities",
+  },
+  {
+    id: "tab.security.drones.destruction-law",
+    use: "fact",
+    text: "The Department of Justice names 18 U.S.C. 32 as the federal law on the destruction of aircraft.",
+    source: "doj-jm-uas",
+    locator: "Section 9-95.200",
+  },
+  {
+    id: "tab.security.drones.piracy",
+    use: "fact",
+    text: "The Aircraft Piracy Act, 49 U.S.C. 46502, makes it a crime to seize or control an aircraft with wrongful intent.",
+    source: "cuas-advisory",
+    locator: "Section I.B, Mitigation Capabilities",
+  },
+  {
+    id: "tab.security.drones.criminal-laws",
+    use: "fact",
+    text: "Federal criminal laws can apply to the jamming, the spoofing and the hacking of a drone. They include the laws on aircraft sabotage and aircraft piracy.",
+    source: "cuas-advisory",
+    locator: "Section I.B, Mitigation Capabilities",
+  },
+  {
+    id: "tab.security.drones.no-authority",
+    use: "quote",
+    text: "The FAA does not support the use of mitigation systems by any entities that do not have express authority from Congress.",
+    source: "cuas-advisory",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.jammer-illegal",
+    use: "quote",
+    text: "it is illegal to use a cell phone jammer or any other type of device that blocks, jams or interferes with authorized communications.",
+    source: "fcc-jammer-advisory",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.jammer-private-property",
+    use: "quote",
+    text: "You may not operate a jammer in the U.S. without express authorization, even on private property.",
+    source: "fcc-jammer-advisory",
+    checked: "2026-11-29",
+  },
+  { id: "tab.security.drones.jammer-federal-only", use: "quote", text: "Only federal agencies are eligible to apply for and receive authorization.", source: "fcc-jammer-advisory", checked: "2026-11-29" },
+  {
+    id: "tab.security.drones.jammer-harm",
+    use: "summary",
+    text: "A jammer can stop the 9-1-1 calls of the public. It can also stop the radio of the police and of other emergency services.",
+    source: "fcc-jammer-advisory",
+    locator: "Page 1, Why are jammers prohibited?",
+  },
+  {
+    id: "tab.security.drones.jammer-penalty",
+    use: "fact",
+    text: "A person who uses a jammer can get a large fine, the loss of the jammer, and criminal sanctions that include prison.",
+    source: "fcc-jammer-advisory",
+    locator: "Page 2",
+  },
+  { id: "tab.security.drones.jammer-report", use: "quote", text: "If you are aware of the use of a jammer, please contact the FCC at 1-888-CALL-FCC.", source: "fcc-jammer-advisory", checked: "2026-11-29" },
+
+  // The reports of a drone to the police and to the FAA.
+  {
+    id: "tab.security.drones.report-police",
+    use: "quote",
+    text: "If you witness a drone operation that appears dangerous or is being used to commit a crime please report it immediately to your local law enforcement first responders.",
+    source: "faa-drone-report",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.report-faa",
+    use: "quote",
+    text: "If you witness a drone not following FAA rules, you may reach out to your local FAA flight standards district office",
+    source: "faa-drone-report",
+    checked: "2026-11-29",
+  },
+  {
+    id: "tab.security.drones.over-house",
+    use: "quote",
+    text: "If you think someone's flying unsafely and it poses an immediate threat, you should contact local law enforcement.",
+    source: "faa-drones-know",
+    checked: "2026-11-29",
+  },
+  { id: "tab.security.drones.faa-investigates", use: "quote", text: "The FAA investigates all reports of unsafe operations.", source: "faa-drones-know", checked: "2026-11-29" },
+  { id: "tab.security.drones.no-hazard", use: "quote", text: "Pilots must operate drones so they don't pose a hazard to people or property.", source: "faa-drones-know", checked: "2026-11-29" },
+  { id: "tab.security.drones.night-lights", use: "quote", text: "If you want to fly at night, your drone must be equipped with required lights.", source: "faa-drones-know", checked: "2026-11-29" },
+
+  // Privacy, and the facts to record for a report.
+  { id: "tab.security.drones.privacy", use: "quote", text: "The FAA does not regulate privacy, but local privacy laws may apply to drone operations.", source: "faa-drones-know", checked: "2026-11-29" },
+  {
+    id: "tab.security.drones.state-laws",
+    use: "fact",
+    text: "A drone flight can also break state and local laws, for example the laws on assault, criminal trespass and injury to persons or property.",
+    source: "faa-lea-guidance",
+    locator: "Section 1, page 4",
+  },
+  {
+    id: "tab.security.drones.write-fresh",
+    use: "summary",
+    text: "Write down what you saw while you remember it well. An FAA case needs a full and correct report from the time of the event.",
+    source: "faa-lea-guidance",
+    locator: "Section 2, item (1)",
+  },
+  {
+    id: "tab.security.drones.landmarks",
+    use: "summary",
+    text: "Use fixed landmarks to tell the position and the height of the drone. An example is below the top of a named tree.",
+    source: "faa-lea-guidance",
+    locator: "Section 2, item (3)",
+  },
+  {
+    id: "tab.security.drones.photos",
+    use: "summary",
+    text: "Photos from near the event show the light, the weather, the damage and the number of people on the ground.",
+    source: "faa-lea-guidance",
+    locator: "Section 2, item (3)",
+  },
+  {
+    id: "tab.security.drones.cameras",
+    use: "summary",
+    text: "Many security cameras erase their video after a set time. Tell the police early about each camera that recorded the drone.",
+    source: "faa-lea-guidance",
+    locator: "Section 2, item (6)",
+  },
+  { id: "tab.security.drones.registration", use: "quote", text: "The drone's registration number must be displayed on the exterior surface of the drone.", source: "faa-drones-know", checked: "2026-11-29" },
+  {
+    id: "tab.security.drones.registration-small",
+    use: "summary",
+    text: "A registration number can be hard to see from a distance, because some drones are small or have an unusual shape.",
+    source: "faa-lea-guidance",
+    locator: "Section 2, item (6)",
+  },
+
+  // Cover from view, and the light of a building at night.
+  {
+    id: "tab.security.drones.out-of-view",
+    use: "quote",
+    text: "Find a place to hide out of view of the attacker and put a solid barrier between yourself and the threat if possible.",
+    source: "ready-public-spaces",
+    checked: "2026-11-29",
+  },
+  { id: "tab.security.drones.lights-off", use: "quote", text: "Lock and block the doors, close blinds and turn off lights.", source: "ready-public-spaces", checked: "2026-11-29" },
+];
+
 /** The cited units of the tabs of the binder. The units of the other tabs come in later changes. */
-export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...PROTECTION, ...APPENDICES];
+export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...PROTECTION, ...DRONES, ...APPENDICES];

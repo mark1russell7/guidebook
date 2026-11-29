@@ -122,6 +122,16 @@ describe("the tab units", () => {
     expect(TAB_UNITS.filter((unit) => !tabs.some((id) => unit.id.startsWith(`tab.${id}.`))).map((unit) => unit.id)).toEqual([]);
   });
 
+  it("cites only the primary pages of US federal agencies in the units of drones", () => {
+    const hosts = ["faa.gov", "fcc.gov", "justice.gov", "uscode.house.gov", "ready.gov", "fema.gov"];
+    const drones = TAB_UNITS.filter((unit) => unit.id.startsWith("tab.security.drones."));
+    expect(drones.length).toBeGreaterThan(0);
+    const sourceOf = (id: string) => SOURCES.find((source) => source.id === id);
+    const hostOf = (url: string | undefined) => (url !== undefined && URL.canParse(url) ? new URL(url).hostname : "");
+    const primary = (url: string | undefined) => hosts.some((host) => hostOf(url) === host || hostOf(url).endsWith(`.${host}`));
+    expect(drones.filter((unit) => sourceOf(unit.source)?.license !== "us-public-domain" || !primary(sourceOf(unit.source)?.url)).map((unit) => unit.id)).toEqual([]);
+  });
+
   it("gives no unit the text of a step", () => {
     const steps = new Set(STEPS.map((step) => step.do));
     expect(TAB_UNITS.filter((unit) => steps.has(unit.text)).map((unit) => unit.id)).toEqual([]);

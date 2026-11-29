@@ -503,6 +503,7 @@ export const CASE_STEPS: readonly Step[] = [
     ["P0", "away", "Do not go near the place of an emergency. It puts you in danger and stops the emergency services.", ["uk-hazards"], { society: ALWAYS }],
     ["P0", "go-in", "Go in and stay in, unless the building has an obvious risk. Listen to the local radio for news.", ["uk-hazards"]],
     ["P0", "lock", "Lock the doors, and close the windows.", ["ready-shelter"]],
+    ["P0", "drone", "Tell the local police immediately about a dangerous drone. Do not shoot at it, jam it or take its control.", ["faa-drone-report", "faa-drones-know", "fcc-jammer-advisory", "cuas-advisory"], { reasoning: "Federal law makes each of these acts a crime. A drone that falls can hurt the people below, and a jammer stops the 9-1-1 calls near it." }],
     ["P1", "sources", "Compare the news from more than one source. Information on the internet can be wrong.", ["uk-hazards"]],
     ["P1", "leave", "If the unrest comes toward your street, or your building is at risk, leave immediately. A delay can put your life at risk.", ["uk-hazards"], { reasoning: "A broadcast is one input. The facts at your place decide, because an order comes late or does not come." }],
     ["P2", "neighbours", "If it is safe, check on your neighbours, and give them the important information.", ["uk-hazards"]],

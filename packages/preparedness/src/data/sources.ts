@@ -327,4 +327,14 @@ export const SOURCES: readonly Source[] = [
   { ...federal("epa-lungs-smoke", "U.S. Environmental Protection Agency", "Protect Your Lungs From Wildfire Smoke and Ash (EPA-452/F-26-004)", "https://www.epa.gov/system/files/documents/2026-06/protect-your-lungs-factsheet.pdf"), checked: "2026-11-29" },
   { ...federal("cdc-shelter-chemical", "CDC", "What to Do to Shelter in Place for a Chemical Emergency", "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html"), checked: "2026-11-29" },
   { ...federal("cdc-masks", "CDC", "Masks and Respiratory Viruses Prevention", "https://www.cdc.gov/respiratory-viruses/prevention/masks.html"), checked: "2026-11-29" },
+  // The sources of the legal limits on acts against small drones, of the reports of a drone and of cover from view, read on 2026-11-29.
+  // The FCC page of jammers refuses the crawler (403), so the jammer units cite the FCC enforcement advisory of 2014.
+  // The page of 18 U.S.C. 32 on uscode.house.gov gave no text on 2026-11-29, so the units cite the words of the FAA and the DOJ on it.
+  { ...federal("faa-drones-know", "Federal Aviation Administration", "What To Know About Drones (2025-01-14)", "https://www.faa.gov/newsroom/what-know-about-drones"), checked: "2026-11-29" },
+  { ...federal("faa-drone-report", "Federal Aviation Administration", "How do I report a drone sighting?", "https://www.faa.gov/uas/contact_us/report_uas_sighting"), checked: "2026-11-29" },
+  { ...federal("faa-lea-guidance", "Federal Aviation Administration", "Law Enforcement Guidance for Suspected Unauthorized UAS Operations", "https://www.faa.gov/sites/faa.gov/files/uas/resources/policy_library/FAA_UAS-PO_LEA_Guidance.pdf"), checked: "2026-11-29" },
+  { ...federal("cuas-advisory", "FAA, DOJ, FCC and DHS", "Advisory on the Application of Federal Laws to the Acquisition and Use of Technology to Detect and Mitigate Unmanned Aircraft Systems (August 2020)", "https://www.faa.gov/sites/faa.gov/files/uas/resources/c_uas/Interagency_Legal_Advisory_on_UAS_Detection_and_Mitigation_Technologies.pdf"), checked: "2026-11-29" },
+  { ...federal("doj-jm-uas", "U.S. Department of Justice", "Justice Manual 9-95.000, Unmanned Aircraft Systems (UAS)", "https://www.justice.gov/jm/9-95000-unmanned-aircraft-systems-uas"), checked: "2026-11-29" },
+  { ...federal("fcc-jammer-advisory", "FCC Enforcement Bureau", "Enforcement Advisory No. 2014-05, WARNING: Jammer Use is Prohibited (DA 14-1785)", "https://docs.fcc.gov/public/attachments/DA-14-1785A1.pdf"), checked: "2026-11-29" },
+  { ...federal("ready-public-spaces", "Ready.gov", "Mass Gathering Incidents", "https://www.ready.gov/public-spaces"), checked: "2026-11-29" },
 ];
