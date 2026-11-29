@@ -70,8 +70,8 @@ export const MASTER: readonly ChartNode[] = [
     reasoning: "With no help and no shops, each need depends on your group and your supplies. Each tab has a part for each state of society.",
     answers: [
       { label: "Yes", next: "need", society: "works" },
-      { label: "In part", next: "need", society: "partly" },
-      { label: "No: no help comes for 24 hours when you call, and the shops stay closed", next: "need", society: "none" },
+      { label: "In part: while the shops, the pharmacy or the bank operate, do the part \"When a warning comes\" of the tab the first 72 hours", next: "need", society: "partly" },
+      { label: "No: no help comes for 24 hours when you call, or the shops and the pharmacies have no water, food or medicine for 7 days, open or closed", next: "need", society: "none" },
     ],
   },
   {
