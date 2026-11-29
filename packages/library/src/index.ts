@@ -3,6 +3,8 @@
 
 export { MEDIUM_KINDS } from "./records.ts";
 export type { Bundle, Copy, CopyRule, Link, MediumKind, MediumLife } from "./records.ts";
+export { ANSWER_INSTRUCTION, NO_ANSWER, answerPrompt, checkAnswer, shownAnswer } from "./answer.ts";
+export type { AnswerPrompt, AnswerState, CheckedAnswer, PromptOptions, ShownAnswer } from "./answer.ts";
 export { BANDWIDTH_LAW, FIT_STATES, fitAgrees, fitModels, speedOf } from "./fit.ts";
 export type { Device, Fit, FitOptions, FitState, SpeedEstimate, SpeedLaw } from "./fit.ts";
 export { MODEL_CODES, MODEL_FORMATS, checkModels, isModelBundle } from "./model.ts";
