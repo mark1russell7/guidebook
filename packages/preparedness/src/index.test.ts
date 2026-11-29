@@ -152,6 +152,16 @@ describe("the tab units", () => {
     expect(drones.filter((unit) => sourceOf(unit.source)?.license !== "us-public-domain" || !primary(sourceOf(unit.source)?.url)).map((unit) => unit.id)).toEqual([]);
   });
 
+  it("cites only public-domain pages of official US hosts in the units of the signature (G31-signature)", () => {
+    const hosts = ["army.mil", "dhs.gov"];
+    const signature = TAB_UNITS.filter((unit) => unit.id.startsWith("tab.security.signature."));
+    expect(signature.length).toBeGreaterThan(0);
+    const sourceOf = (id: string) => SOURCES.find((source) => source.id === id);
+    const hostOf = (url: string | undefined) => (url !== undefined && URL.canParse(url) ? new URL(url).hostname : "");
+    const official = (url: string | undefined) => hosts.some((host) => hostOf(url) === host || hostOf(url).endsWith(`.${host}`));
+    expect(signature.filter((unit) => sourceOf(unit.source)?.license !== "us-public-domain" || !official(sourceOf(unit.source)?.url)).map((unit) => unit.id)).toEqual([]);
+  });
+
   it("gives no unit the text of a step", () => {
     const steps = new Set(STEPS.map((step) => step.do));
     expect(TAB_UNITS.filter((unit) => steps.has(unit.text)).map((unit) => unit.id)).toEqual([]);

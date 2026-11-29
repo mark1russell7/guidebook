@@ -4999,5 +4999,111 @@ const DRONES: readonly CitedUnit[] = [
   { id: "tab.security.drones.lights-off", use: "quote", text: "Lock and block the doors, close blinds and turn off lights.", source: "ready-public-spaces", checked: "2026-11-29" },
 ];
 
+/**
+ * The units of the signature of a household in the tab security: concealment from a view from above, and what a thermal sensor sees.
+ * Each unit tells only what its source tells. The units are for the privacy and the safety of a household.
+ * A unit of the use `quote` holds the words of its page, and the live quote check examines it.
+ */
+const SIGNATURE: readonly CitedUnit[] = [
+  // Concealment and cover, and a view from above.
+  { id: "tab.security.signature.concealment", use: "quote", text: "Concealment is protection from observation or surveillance", source: "army-atp2-01-3", checked: "2026-11-29" },
+  {
+    id: "tab.security.signature.cover",
+    use: "summary",
+    text: "Cover is protection from bullets, fragments and flame. Concealment is protection from view. A place can give one of the two and not the other.",
+    source: "army-atp2-01-3",
+    locator: "Chapter 4, paragraphs 4-40 and 4-41",
+  },
+  { id: "tab.security.signature.cover-in-view", use: "quote", text: "Cover does not necessarily provide concealment.", source: "army-atp2-01-3", checked: "2026-11-29" },
+  {
+    id: "tab.security.signature.natural-concealment",
+    use: "summary",
+    text: "Trees, underbrush, tall grass and crops give concealment. Snow, fog and rain also give concealment, and so does camouflage that people make.",
+    source: "army-atp2-01-3",
+    locator: "Chapter 4, paragraph 4-41",
+  },
+  {
+    id: "tab.security.signature.roof-cover",
+    use: "fact",
+    text: "The manual rates the concealment of a built-up area from aerial detection by the percentage of the area under roofs.",
+    source: "army-atp2-01-3",
+    locator: "Appendix B, table B-4",
+  },
+  {
+    id: "tab.security.signature.roof-cover-rates",
+    use: "fact",
+    text: "A roof cover of 75 to 100 percent gives excellent concealment. A cover of 25 to 50 percent gives fair concealment. A cover of 0 to 5 percent gives none.",
+    source: "army-atp2-01-3",
+    locator: "Appendix B, table B-4",
+  },
+
+  // What a thermal sensor sees.
+  {
+    id: "tab.security.signature.all-objects",
+    use: "summary",
+    text: "All objects give off infrared radiation. People cannot see it, but a thermal camera changes it into an image.",
+    source: "dhs-saver-tic",
+    locator: "Section 2.0, Technology Overview",
+  },
+  { id: "tab.security.signature.hotter-more", use: "quote", text: "hotter objects generally emit more IR radiation than cooler objects.", source: "dhs-saver-tic", checked: "2026-11-29" },
+  {
+    id: "tab.security.signature.radiation-depends",
+    use: "fact",
+    text: "The infrared radiation of an object depends on its temperature, its material, the treatment of its surface and its shape.",
+    source: "dhs-saver-tic",
+    locator: "Section 2.0, Technology Overview",
+  },
+  {
+    id: "tab.security.signature.differences",
+    use: "summary",
+    text: "A thermal camera finds small differences in temperature. Its image shows these differences in the scene.",
+    source: "dhs-saver-tic",
+    locator: "Executive Summary",
+  },
+  {
+    id: "tab.security.signature.fire",
+    use: "summary",
+    text: "Through smoke, a thermal camera shows the hot spots and the sources of a fire. Firefighters also use it to find victims faster.",
+    source: "dhs-saver-tic",
+    locator: "Executive Summary",
+  },
+  { id: "tab.security.signature.glass", use: "quote", text: "TICs do not see through clear glass, most plastic, and water.", source: "dhs-saver-tic", checked: "2026-11-29" },
+  {
+    id: "tab.security.signature.mirror",
+    use: "summary",
+    text: "Clear glass, most plastic and water reflect infrared radiation like a mirror. So the true source of a heat image can be opposite the surface.",
+    source: "dhs-saver-tic",
+    locator: "Section 6.0, Conclusions",
+  },
+  {
+    id: "tab.security.signature.crossover",
+    use: "summary",
+    text: "Two times on most days, a vehicle and the land near it have almost the same temperature. Then thermal optics cannot find the vehicle.",
+    source: "army-atp2-01-3",
+    locator: "Chapter 4, paragraph 4-63",
+  },
+  {
+    id: "tab.security.signature.clouds",
+    use: "fact",
+    text: "Cloud cover can change the heat signature of an object. Heavy cloud cover can degrade many sensors.",
+    source: "army-atp2-01-3",
+    locator: "Chapter 4, paragraph 4-60",
+  },
+  {
+    id: "tab.security.signature.weather",
+    use: "fact",
+    text: "In the example table of the manual, heavy rain or snow, fog and blowing sand degrade infrared sensors much. Moderate rain, or a visibility of less than 2 miles (3.2 km), degrades them some.",
+    source: "army-atp2-01-3",
+    locator: "Appendix B, table B-12",
+  },
+  {
+    id: "tab.security.signature.engine-noise",
+    use: "summary",
+    text: "A low cloud ceiling reflects sound back to the ground. Then people hear the noise of engines and generators more easily.",
+    source: "army-atp2-01-3",
+    locator: "Chapter 4, paragraph 4-61",
+  },
+];
+
 /** The cited units of the tabs of the binder. The units of the other tabs come in later changes. */
-export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...PROTECTION, ...DRONES, ...APPENDICES];
+export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...PROTECTION, ...DRONES, ...SIGNATURE, ...APPENDICES];
