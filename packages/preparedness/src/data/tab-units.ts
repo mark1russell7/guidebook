@@ -1,5 +1,5 @@
 // The cited units of the tabs of the printed binder. Each unit id starts with "tab.", the id of its tab, and a dot.
-// The text of each unit is in the words of the tab: a summary or a fact, not a quote.
+// The text of each unit is in the words of the tab: a summary or a fact. A quote holds the words of its page, and the live quote check examines it.
 // A unit keeps only the general rule of its source. The facts of a household stay out of this package.
 
 import type { CitedUnit } from "@mark1russell7/guidebook";
@@ -4659,5 +4659,167 @@ const APPENDICES: readonly CitedUnit[] = [
   },
 ];
 
+/**
+ * The units of respiratory protection and of shelter in place: in the tab stay, and the masks of an outbreak in the tab health.
+ * A unit of the use `quote` holds the words of its page, and the live quote check examines it.
+ */
+const PROTECTION: readonly CitedUnit[] = [
+  { id: "tab.stay.respirator.ffr-particles", use: "quote", text: "Filtering facepiece respirators (FFRs) are disposable respirators that filter out particles such as dust, mist, and fumes.", source: "niosh-ffr", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.ffr-gases", use: "quote", text: "FFRs do not provide protection against gases or vapors.", source: "niosh-ffr", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.classes",
+    use: "summary",
+    text: "The filter classes have three levels: 95, 99 and 99.97 percent of the particles in the air. An N filter is not resistant to oil. An R filter is somewhat resistant, and a P filter is strongly resistant.",
+    source: "niosh-ffr",
+    locator: "Section Filter classes",
+  },
+  {
+    id: "tab.stay.respirator.label",
+    use: "summary",
+    text: "A NIOSH Approved respirator shows the word NIOSH, its filter class and a TC approval number. The NIOSH Certified Equipment List confirms that the number is valid.",
+    source: "niosh-ffr",
+    locator: "Section Identifying NIOSH Approved FFRs",
+  },
+  {
+    id: "tab.stay.respirator.magenta",
+    use: "fact",
+    text: "A P100 filter has the color magenta. The N95, N99, N100, R95, R99, R100, P95 and P99 filters have a different color. The standard ANSI K13.1 sets the colors of the gas cartridges.",
+    source: "niosh-approval-rule",
+    locator: "Sections 84.113, 84.171 and 84.193",
+  },
+  { id: "tab.stay.respirator.elastomeric", use: "quote", text: "Elastomeric respirators are reusable and can be cleaned and disinfected.", source: "niosh-elastomeric", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.elastomeric-gases", use: "quote", text: "Elastomeric respirators protect against gases, vapors, and particles if equipped with the appropriate filters, cartridges, or canisters.", source: "niosh-elastomeric", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.no-valve",
+    use: "summary",
+    text: "A half mask with no exhalation valve takes only particle filters. It cannot take a gas or vapor cartridge.",
+    source: "niosh-elastomeric",
+    locator: "Section Elastomeric half mask",
+  },
+  { id: "tab.stay.respirator.full-face", use: "quote", text: "Since they cover the face and eyes, they can also be used to protect against liquid splashes and irritating vapors.", source: "niosh-elastomeric", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.cartridge-classes",
+    use: "fact",
+    text: "NIOSH approves each chemical cartridge and gas mask canister for named gases or vapors, for example acid gases, ammonia or organic vapors. It stops only the gases of its approval.",
+    source: "niosh-approval-rule",
+    locator: "Sections 84.110 and 84.190",
+  },
+  {
+    id: "tab.stay.respirator.combination",
+    use: "fact",
+    text: "A combination cartridge has a particle filter on its inlet side and a chemical cartridge behind it.",
+    source: "niosh-approval-rule",
+    locator: "Section 84.194",
+  },
+  {
+    id: "tab.stay.respirator.carbon-monoxide",
+    use: "fact",
+    text: "The chemical cartridges of half masks and full facepieces have no class for carbon monoxide. Only some gas mask canisters have that class.",
+    source: "niosh-approval-rule",
+    locator: "Sections 84.110 and 84.190",
+  },
+  { id: "tab.stay.respirator.particulate-gases", use: "quote", text: "Wearing an air purifying particulate respirator or mask will filter particles, but it does not filter out harmful gases or vapors.", source: "niosh-community-masks", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.smoke-gases", use: "quote", text: "Wildfire smoke and other types of air pollution consist of small particles, other compounds like vapors, and gases such as carbon monoxide.", source: "niosh-community-masks", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.oxygen",
+    use: "summary",
+    text: "An air-purifying respirator only cleans the air around you. It gives no oxygen. Do not use it in air with too little oxygen or in IDLH air.",
+    source: "niosh-apr-guide",
+    locator: "Page 1, the first paragraph",
+  },
+  { id: "tab.stay.respirator.oxygen-deficient", use: "fact", text: "The OSHA rule calls air oxygen deficient when it has less than 19.5 percent oxygen by volume.", source: "osha-respiratory", locator: "Paragraph (b)" },
+  { id: "tab.stay.respirator.idlh", use: "summary", text: "IDLH air is air that is an immediate threat to life, that causes permanent harm to health, or that stops your escape.", source: "osha-respiratory", locator: "Paragraph (b)" },
+  {
+    id: "tab.stay.respirator.idlh-air-supply",
+    use: "summary",
+    text: "For IDLH air, the OSHA rule asks for a breathing apparatus with its own air or a supplied-air respirator. A filter is not sufficient.",
+    source: "osha-respiratory",
+    locator: "Paragraph (d)(2)",
+  },
+  {
+    id: "tab.stay.respirator.cartridge-life",
+    use: "summary",
+    text: "A gas or vapor cartridge has a service life. Change it on a schedule, or use a cartridge with an end-of-service-life indicator.",
+    source: "osha-respiratory",
+    locator: "Paragraph (d)(3)(iii)(B)",
+  },
+  { id: "tab.stay.respirator.facial-hair", use: "summary", text: "The OSHA rule does not permit a tight-fitting respirator on a person with facial hair under the seal or in the valve.", source: "osha-respiratory", locator: "Paragraph (g)(1)(i)(A)" },
+  { id: "tab.stay.respirator.seal-not-fit", use: "quote", text: "A user seal check is only applicable when you have been successfully fit tested with a respirator. It is not a substitute for fit testing.", source: "niosh-ffr", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.seal-check",
+    use: "summary",
+    text: "For the positive check, close the exhalation valve and breathe out gently. The facepiece fills a little, with no leak at the seal. For the negative check, cover the inlets and breathe in gently. The facepiece stays a little collapsed for 10 seconds.",
+    source: "osha-seal-check",
+    locator: "Part I",
+  },
+  { id: "tab.stay.respirator.fit-test", use: "quote", text: "Fit testing ensures that tight-fitting respirators form a complete seal to the face", source: "niosh-respirator-types", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.fit-test-when", use: "quote", text: "You should be fit tested annually and any time you use a different model, style, or size respirator.", source: "niosh-respirator-types", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.air-supply", use: "quote", text: "ASRs provide clean breathing air from a separate source.", source: "niosh-respirator-types", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.smoke-n95", use: "quote", text: "an N95 respirator reduces your exposure to the fine particles in smoke if it fits snugly to your face and does not leave gaps.", source: "epa-smoke", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.shave", use: "quote", text: "A good seal is not possible with facial hair.", source: "epa-lungs-smoke", checked: "2026-11-29" },
+  { id: "tab.stay.respirator.straps", use: "quote", text: "Do NOT choose a mask with only one strap or two straps that go around your ears.", source: "epa-lungs-smoke", checked: "2026-11-29" },
+  {
+    id: "tab.stay.respirator.symptoms",
+    use: "summary",
+    text: "If a respirator makes you dizzy, or gives you a headache or difficult breathing, go to cleaner air. Then remove it.",
+    source: "epa-lungs-smoke",
+    locator: "Section Possible Risks",
+  },
+  {
+    id: "tab.stay.seal-room.choose",
+    use: "summary",
+    text: "For a chemical release, choose a large room with a source of water, on the highest floor. It has few windows and is far from the outside.",
+    source: "cdc-shelter-chemical",
+    locator: "Step 1, and section Shelter in place",
+  },
+  { id: "tab.stay.seal-room.sheets", use: "quote", text: "Pre-cut plastic sheets (2-4 mil thick) to fit your windows.", source: "cdc-shelter-chemical", checked: "2026-11-29" },
+  { id: "tab.stay.seal-room.duration", use: "quote", text: "You may need to stay put for a few hours, possibly a few days, or longer.", source: "cdc-shelter-chemical", checked: "2026-11-29" },
+  { id: "tab.stay.seal-room.vehicles", use: "quote", text: "If you are outside, cars, trucks, or other vehicles may not be airtight enough to protect you.", source: "cdc-shelter-chemical", checked: "2026-11-29" },
+  { id: "tab.stay.seal-room.temporary", use: "quote", text: "is considered a temporary protective measure to create a barrier between you and potentially contaminated air outside.", source: "ready-shelter", checked: "2026-11-29" },
+  { id: "tab.stay.seal-room.tape", use: "quote", text: "Duct tape plastic at corners first and then tape down all edges.", source: "ready-shelter", checked: "2026-11-29" },
+  {
+    id: "tab.stay.seal-room.gaps",
+    use: "summary",
+    text: "Seal the gaps at the doors, the windows, the air conditioners, the exhaust fans and the stove and dryer vents. Wet towels, plastic, duct tape, wax paper or foil all work.",
+    source: "ready-hazmat",
+    locator: "Section During an Incident",
+  },
+  {
+    id: "tab.stay.seal-room.leave",
+    use: "summary",
+    text: "If the chemical gets inside the building, go out by a route that does not go through it. Outside, go upwind of the source.",
+    source: "ready-hazmat",
+    locator: "Section During an Incident",
+  },
+  { id: "tab.stay.get-inside.now", use: "quote", text: "During a radiation emergency, get inside as soon as possible.", source: "cdc-get-inside", checked: "2026-11-29" },
+  { id: "tab.stay.get-inside.best", use: "quote", text: "Brick or concrete multi-story building or basement are best, but being inside any building is safer than being outside.", source: "cdc-get-inside", checked: "2026-11-29" },
+  { id: "tab.stay.get-inside.middle", use: "quote", text: "Go to the basement or the middle of the building.", source: "cdc-get-inside", checked: "2026-11-29" },
+  { id: "tab.stay.get-inside.hours", use: "quote", text: "Staying inside for at least 24 hours can protect you and your family until it is safe to leave the area.", source: "cdc-get-inside", checked: "2026-11-29" },
+  { id: "tab.stay.get-inside.cover", use: "quote", text: "If you must be outside and cannot get inside immediately, cover your mouth and nose with a mask, cloth, or towel.", source: "cdc-get-inside", checked: "2026-11-29" },
+  {
+    id: "tab.stay.get-inside.low",
+    use: "summary",
+    text: "For radiation, go low or central: to the basement or the middle of the building. Stay far from the walls and the roof, where the radioactive material settles.",
+    source: "cdc-get-inside",
+    locator: "Section If you are indoors during a radiation emergency",
+  },
+  { id: "tab.health.masks.levels", use: "quote", text: "Different masks offer different levels of protection.", source: "cdc-masks", checked: "2026-11-29" },
+  { id: "tab.health.masks.gaps", use: "quote", text: "Gaps can let air leak in and out.", source: "cdc-masks", checked: "2026-11-29" },
+  {
+    id: "tab.health.masks.fit",
+    use: "summary",
+    text: "To find gaps, cup your hands around the edges of the mask. With a good fit, the warm air of the breath comes through the front of the mask.",
+    source: "cdc-masks",
+    locator: "Section Steps you can take",
+  },
+  {
+    id: "tab.health.masks.valve",
+    use: "summary",
+    text: "An exhalation valve lets the breath out of a respirator. Before a sick person wears one to protect the others, examine the type of valve.",
+    source: "niosh-elastomeric",
+    locator: "Section Use in healthcare",
+  },
+];
+
 /** The cited units of the tabs of the binder. The units of the other tabs come in later changes. */
-export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...APPENDICES];
+export const TAB_UNITS: readonly CitedUnit[] = [...GO, ...FIRST_72H, ...STAY, ...HEAT, ...SECURITY, ...GROUP, ...LONG_TERM, ...WATER, ...FOOD, ...HEALTH, ...PROTECTION, ...APPENDICES];

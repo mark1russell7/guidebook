@@ -13,6 +13,19 @@ const CELLS = "power.aa-alkaline";
 const FIRST_AID_KIT = "first-aid.kit";
 const SLEEPING_BAG = "heat.sleeping-bag";
 
+// The items of respiratory protection and of a sealed room. The kind "protection" is not yet in the catalog of
+// `@mark1russell7/market/supplies`. The name of each id gives its class: the filter class, the facepiece or the cartridge class.
+const RESPIRATOR_N95 = "protection.respirator-n95";
+const RESPIRATOR_P100 = "protection.respirator-p100";
+const HALF_MASK = "protection.respirator-elastomeric-half";
+const FULL_FACEPIECE = "protection.respirator-elastomeric-full";
+const FILTER_P100 = "protection.filter-p100";
+const CARTRIDGE_ORGANIC_VAPOR = "protection.cartridge-organic-vapor";
+const CARTRIDGE_ACID_GAS = "protection.cartridge-acid-gas";
+const CARTRIDGE_COMBINATION = "protection.cartridge-combination";
+const DUCT_TAPE = "protection.duct-tape";
+const PLASTIC_SHEET = "protection.plastic-sheet";
+
 /** The items that each step uses, by the `id` of the step. A test holds that each key is the id of a step. */
 export const STEP_USES: Readonly<Record<string, readonly string[]>> = {
   "met.winter.storm.ready.supplies": [WEATHER_RADIO, FLASHLIGHT, CELLS],
@@ -49,4 +62,20 @@ export const STEP_USES: Readonly<Record<string, readonly string[]>> = {
   "care.local.P3.medic": [FIRST_AID_KIT],
   "fuel.retail.ready.warm-layers": [SLEEPING_BAG],
   "home.dwelling.P1.radio": [WEATHER_RADIO, CELLS],
+  "fire.wildfire.ready.respirators": [RESPIRATOR_N95, RESPIRATOR_P100],
+  "fire.wildfire.P1.n95": [RESPIRATOR_N95],
+  "fire.wildfire.P3.elastomeric": [HALF_MASK, FILTER_P100],
+  "fire.wildfire.P4.respirator-stock": [RESPIRATOR_N95, FILTER_P100],
+  "health.outbreak.pandemic.ready.respirators": [RESPIRATOR_N95, RESPIRATOR_P100],
+  "health.outbreak.pandemic.P3.elastomeric": [HALF_MASK, FILTER_P100],
+  "health.outbreak.pandemic.P4.respirator-stock": [RESPIRATOR_N95, FILTER_P100],
+  "cbrne.hazardous-materials.ready.seal-kit": [DUCT_TAPE, PLASTIC_SHEET],
+  "cbrne.hazardous-materials.ready.pre-cut": [PLASTIC_SHEET],
+  "cbrne.hazardous-materials.ready.cartridge": [FULL_FACEPIECE, CARTRIDGE_ORGANIC_VAPOR, CARTRIDGE_ACID_GAS, CARTRIDGE_COMBINATION],
+  "cbrne.hazardous-materials.P1.seal": [DUCT_TAPE, PLASTIC_SHEET],
+  "cbrne.hazardous-materials.P1.vents": [DUCT_TAPE, PLASTIC_SHEET],
+  "cbrne.hazardous-materials.P3.reseal-kit": [DUCT_TAPE, PLASTIC_SHEET],
+  "cbrne.hazardous-materials.P4.respirator-stock": [CARTRIDGE_ORGANIC_VAPOR, CARTRIDGE_ACID_GAS, CARTRIDGE_COMBINATION],
+  "cbrne.radiological.ready.masks": [RESPIRATOR_N95],
+  "cbrne.radiological.P4.respirator-stock": [RESPIRATOR_N95],
 };

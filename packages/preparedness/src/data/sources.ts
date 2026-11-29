@@ -316,4 +316,15 @@ export const SOURCES: readonly Source[] = [
   { id: "pnnl-storage", title: "Native Renewables, Inc. Analysis of Small-Scale Storage Options (PNNL-33634)", url: "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-33634.pdf", license: "all-rights-reserved", checked: "2026-11-24", by: "Pacific Northwest National Laboratory" },
   // The averted share of the step co-alarms is a fact of the abstract. The full text was not read.
   { id: "yoon-co-detectors", title: "Deaths From Unintentional Carbon Monoxide Poisoning and Potential for Prevention With Carbon Monoxide Detectors (JAMA 1998, 279(9), 685-687)", url: "https://pubmed.ncbi.nlm.nih.gov/9496987/", license: "all-rights-reserved", checked: "2026-11-26", by: "Yoon, Macdonald and Parrish" },
+  // The sources of respiratory protection and of shelter in a sealed room, read on 2026-11-29. The quotes are the words of these pages.
+  { ...federal("niosh-elastomeric", "CDC NIOSH", "Elastomeric Respirators", "https://www.cdc.gov/niosh/ppe/respirators/elastomeric.html"), checked: "2026-11-29" },
+  { ...federal("niosh-respirator-types", "CDC NIOSH", "Respirator Types and Use", "https://www.cdc.gov/niosh/ppe/respirators/index.html"), checked: "2026-11-29" },
+  { ...federal("niosh-community-masks", "CDC NIOSH", "Community Respirators and Masks", "https://www.cdc.gov/niosh/ppe/php/community-respirators-masks/index.html"), checked: "2026-11-29" },
+  { ...federal("niosh-apr-guide", "CDC NIOSH", "A Guide to Air-Purifying Respirators (DHHS (NIOSH) Publication No. 2018-176)", "https://www.cdc.gov/niosh/docs/2018-176/pdfs/2018-176.pdf"), checked: "2026-11-29" },
+  { ...federal("niosh-approval-rule", "CDC NIOSH, U.S. Department of Health and Human Services, in the eCFR", "42 CFR Part 84, Approval of Respiratory Protective Devices", "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-G/part-84"), checked: "2026-11-29" },
+  { ...federal("osha-respiratory", "OSHA, U.S. Department of Labor", "29 CFR 1910.134, Respiratory Protection", "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134"), checked: "2026-11-29" },
+  { ...federal("osha-seal-check", "OSHA, U.S. Department of Labor", "29 CFR 1910.134 Appendix B-1, User Seal Check Procedures", "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134AppB1"), checked: "2026-11-29" },
+  { ...federal("epa-lungs-smoke", "U.S. Environmental Protection Agency", "Protect Your Lungs From Wildfire Smoke and Ash (EPA-452/F-26-004)", "https://www.epa.gov/system/files/documents/2026-06/protect-your-lungs-factsheet.pdf"), checked: "2026-11-29" },
+  { ...federal("cdc-shelter-chemical", "CDC", "What to Do to Shelter in Place for a Chemical Emergency", "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html"), checked: "2026-11-29" },
+  { ...federal("cdc-masks", "CDC", "Masks and Respiratory Viruses Prevention", "https://www.cdc.gov/respiratory-viruses/prevention/masks.html"), checked: "2026-11-29" },
 ];

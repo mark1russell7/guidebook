@@ -67,6 +67,21 @@ const RECOVERY: readonly Row[] = [
   ["P5", "review", "Each year, examine the needs of your household, and change the kit to agree with them.", ["ready-kit"]],
 ];
 
+/** The respirator steps that the smoke of a wildfire and a pandemic share. A shared text prints one time in a tab. */
+const RESPIRATOR: readonly Row[] = [
+  ["ready", "respirators", "Keep NIOSH Approved N95 or P100 respirators with two head straps. On each, look for the word NIOSH and a TC approval number.", ["niosh-ffr", "epa-lungs-smoke"]],
+  ["P0", "seal-check", "Each time you put on a tight respirator, do a user seal check. If air leaks at the edge, adjust it or use another size.", ["osha-seal-check", "epa-lungs-smoke"]],
+  ["P1", "facial-hair", "A respirator does not seal over a beard. Shave the skin under its edge, or stay in clean air.", ["osha-respiratory", "epa-lungs-smoke"]],
+  ["P2", "replace", "Replace a disposable respirator when it is dirty or damaged, or when it is harder to breathe through.", ["niosh-ffr", "epa-lungs-smoke"]],
+  ["P3", "elastomeric", "For many weeks of use, change to an elastomeric half mask with P100 filters. Clean and disinfect it after each use.", ["niosh-elastomeric"]],
+];
+
+/** The respirator steps of each case that keeps respirators: the stock after the event, and the fit test each year. */
+const RESPIRATOR_CARE: readonly Row[] = [
+  ["P4", "respirator-stock", "Replace the respirators, the filters and the cartridges that you used. Keep a stock for the next event.", ["niosh-ffr", "osha-respiratory"]],
+  ["P5", "fit-test", "Each year, and after a change of weight or of the face, do a fit test of each tight respirator again.", ["niosh-respirator-types", "osha-respiratory"]],
+];
+
 /**
  * The evacuation steps that each case with an evacuation shares. An evacuation is a set of steps of a case, not a case.
  */
@@ -236,7 +251,6 @@ export const CASE_STEPS: readonly Step[] = [
     ["ready", "zone", "Keep an area of at least 30 feet around the house clear of leaves and debris.", ["ready-wildfires"]],
     ["ready", "clean-room", "Choose a room that you can close from the outside air, and keep a portable air cleaner.", ["ready-wildfires"]],
     ["ready", "hose", "Have a hose that reaches all areas of the property.", ["ready-wildfires"]],
-    ["ready", "masks", "If possible, keep N95 masks.", ["ready-wildfires"]],
     ["ready", "routes", "Learn the evacuation routes and where you will go.", ["ready-wildfires"]],
     ["warned", "alerts", "Pay attention to the emergency alerts and to the air quality alerts.", ["ready-wildfires"]],
     ["P0", "evacuate", "Go immediately when the fire comes toward your area. An early start keeps the roads open.", ["ready-wildfires"], { reasoning: "A wildfire can move faster than an order, and smoke closes the roads." }],
@@ -250,6 +264,9 @@ export const CASE_STEPS: readonly Step[] = [
     ["P2", "ash", "Stay away from hot ash, burned trees, smoking debris and live embers.", ["ready-wildfires"]],
     ["P3", "clean", "Wear a respirator when you clean, and make the debris wet to decrease the dust.", ["ready-wildfires"]],
     ["P3", "photos", "Make photos and a list of the damage, and speak to your insurance company.", ["ready-wildfires"], { society: SERVICES }],
+    ["P1", "gases", "An N95 or P100 respirator stops the particles of smoke, but not its gases, for example carbon monoxide.", ["niosh-community-masks"]],
+    ...RESPIRATOR,
+    ...RESPIRATOR_CARE,
     ...EVACUATION,
     ...RECOVERY,
   ]),
@@ -269,6 +286,16 @@ export const CASE_STEPS: readonly Step[] = [
     ["P2", "clothes", "Remove contaminated clothes. Cut off clothes that go over the head, and put them in a sealed bag.", ["ready-hazmat"]],
     ["P2", "wash", "Wash your hands, face and hair with soap and water, and flush your eyes with water.", ["ready-hazmat"]],
     ["P2", "medical", "Go to a medical facility for a check as soon as it is safe.", ["ready-hazmat"]],
+    ["ready", "cartridge", "For gases and vapors, a respirator needs a chemical cartridge of the correct class. A particle filter alone does not stop them.", ["niosh-elastomeric", "niosh-community-masks"]],
+    ["ready", "pre-cut", "Prefer a large room with a source of water, on the highest floor. Cut the plastic sheets before, and label each sheet.", ["cdc-shelter-chemical"]],
+    ["P0", "not-in-cloud", "Do not stay in the cloud because you have a respirator. A filter gives no oxygen, and it does not stop carbon monoxide.", ["niosh-apr-guide", "niosh-approval-rule"], { reasoning: "An air-purifying respirator cleans only the air around you. In the cloud, the gas can be too strong for it, or the oxygen too low." }],
+    ["P1", "vents", "Put wet towels under the door. Tape plastic over the window air conditioners, the exhaust fans and the stove and dryer vents.", ["ready-hazmat", "cdc-shelter-chemical"]],
+    ["P1", "cloth", "If gas or vapor gets into the room, take shallow breaths through a cloth or a towel.", ["ready-hazmat"]],
+    ["P2", "leave-room", "If the chemical gets into the building, go out by a route that does not go through it. Then go upwind.", ["ready-hazmat"]],
+    ["P3", "cartridges", "Discard the cartridges that you used in the release. A used cartridge can be near the end of its service life.", ["osha-respiratory"]],
+    ["P3", "reseal-kit", "Put new duct tape and pre-cut plastic sheets in the seal kit, with a label on each sheet.", ["cdc-shelter-chemical"]],
+    ["P4", "practice", "Practice the seal of the safe room with each person of your home: the windows, the fans and the vents.", ["cdc-shelter-chemical"]],
+    ...RESPIRATOR_CARE,
     ...RECOVERY,
   ]),
   ...stepsOf("cbrne.radiological", [
@@ -289,6 +316,13 @@ export const CASE_STEPS: readonly Step[] = [
     ["P2", "garden", "Do not eat food from the garden in the first weeks. Eat sealed food first, then wash and peel garden food.", ["ready-radiation"], { needs: [FOOD], reasoning: "Fallout dust stays on the leaves, and its radioactive iodine decays in some weeks. So stored food comes first." }],
     ["P3", "return", "After an evacuation, go back only when a dose meter or two news sources show low radiation on the route.", ["ready-radiation"], { reasoning: "A dose rate is a measure, not an order. A dose meter of your own measures it with no broadcast." }],
     ["P3", "talk", "If you feel upset, talk to someone.", ["ready-radiation"]],
+    ["ready", "masks", "Keep a mask or a respirator for each person. It covers the nose and mouth on the way to a building.", ["cdc-get-inside"]],
+    ["P0", "cover", "If you cannot get inside at once, cover your nose and mouth with a mask, a cloth or a towel.", ["cdc-get-inside"]],
+    ["ready", "best-building", "Learn the nearest buildings of brick or concrete with many floors or a basement. They give the best protection.", ["cdc-get-inside"]],
+    ["P1", "mask-walls", "A mask decreases the radioactive dust that you breathe in. The walls, not the mask, block the radiation.", ["cdc-get-inside"]],
+    ["P2", "go-out", "If you must go out, cover your nose and mouth. Remove your outer layer of clothes before you come back in.", ["cdc-get-inside"]],
+    ["P3", "bag", "Seal the clothes, the masks and the cloths that you used outside in a plastic bag. Keep it away from people and pets.", ["ready-radiation"]],
+    ...RESPIRATOR_CARE,
     ...RECOVERY,
   ]),
   ...stepsOf("health.outbreak", [
@@ -393,6 +427,9 @@ export const CASE_STEPS: readonly Step[] = [
     ["P4", "continue", "Continue the protective actions: stay at home when you are sick, and cover coughs and sneezes.", ["ready-pandemic"]],
     ["P5", "plan", "Examine your family emergency plan, and change it.", ["ready-pandemic"]],
     ["P5", "lessons", "Speak with your community about the lessons of the pandemic. Use them to prepare for the next one.", ["ready-pandemic"]],
+    ["warned", "valve", "A sick person wears a respirator with no exhalation valve. A valve lets the breath out with no filter.", ["niosh-ffr", "niosh-elastomeric"]],
+    ...RESPIRATOR,
+    ...RESPIRATOR_CARE,
     ...RECOVERY,
   ]),
   ...stepsOf("infra.supply-chain.food", [
