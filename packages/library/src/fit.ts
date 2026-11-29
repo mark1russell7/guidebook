@@ -1,0 +1,123 @@
+// The fit query: the model bundles that run on each device, with the expected speed as an interval.
+// The devices are input data of the caller. The add-on names no household and no place.
+
+import { median, medianInterval } from "@mark1russell7/rigor-statistics";
+import type { ModelBundle, SpeedRun } from "./model.ts";
+
+/** A device that can run a model: a computer, a phone or a tablet. */
+export interface Device {
+  readonly id: string;
+  readonly title: string;
+  /** The memory that one app can use, in bytes. */
+  readonly freeBytes: number;
+  /** The measured memory bandwidth of the device, in bytes per second. */
+  readonly bandwidth: number;
+}
+
+/**
+ * The law of the speed of the answer of a model on a device: speed = efficiency × bandwidth^exponent.
+ * Each token of the answer reads all the weights one time, so the speed of a small model on a CPU follows the memory bandwidth.
+ * The law is data, so a measured run on a new device can examine it with `fitAgrees`.
+ */
+export interface SpeedLaw {
+  readonly id: string;
+  /** The exponent of the bandwidth. The law of the bandwidth has the exponent 1. */
+  readonly exponent: number;
+  /** The reason for the law, with its source. */
+  readonly note: string;
+}
+
+/** The law of the bandwidth: the speed of the answer is proportional to the memory bandwidth of the device. */
+export const BANDWIDTH_LAW: SpeedLaw = {
+  id: "decode-bandwidth",
+  exponent: 1,
+  note: "The decode of each token reads all the weights from memory one time. On a CPU, the memory bandwidth limits the speed of a model that is too large for the caches.",
+};
+
+/** The states of a pair of a model and a device. */
+export const FIT_STATES = ["fits", "slow", "no-memory", "no-run"] as const;
+
+/**
+ * A state of a pair of a model and a device.
+ * `fits`: the model fits in the memory, and the expected speed is the floor or more.
+ * `slow`: the model fits, but the estimate of the speed is less than the floor.
+ * `no-memory`: the model needs more memory than the device gives to one app.
+ * `no-run`: the model fits, but it has no measured run, so the query gives no speed.
+ */
+export type FitState = (typeof FIT_STATES)[number];
+
+/** The expected speed of the answer on one device, in tokens per second. */
+export interface SpeedEstimate {
+  /** The median of the speeds of the runs, scaled to the bandwidth of the device. */
+  readonly estimate: number;
+  readonly low: number;
+  readonly high: number;
+  /** The chance that the interval holds the median. A model with 5 runs or fewer gets the full range of its runs, and a coverage less than the level. */
+  readonly coverage: number;
+  /** The count of the runs. */
+  readonly runs: number;
+}
+
+/** One pair of a model and a device, with its state and its expected speed. */
+export interface Fit {
+  readonly device: string;
+  readonly model: string;
+  readonly state: FitState;
+  /** The expected speed, for each state other than `no-memory` and `no-run`. */
+  readonly speed?: SpeedEstimate;
+}
+
+/** The options of the fit query. */
+export interface FitOptions {
+  /** The law of the speed. The default is `BANDWIDTH_LAW`. */
+  readonly law?: SpeedLaw;
+  /** The level of the interval. The default is 0.95. */
+  readonly level?: number;
+  /** The smallest useful speed, in tokens per second. The default is 2, approximately 100 words in one minute. */
+  readonly floor?: number;
+}
+
+/** This function gives the efficiency of one run under a law: the speed divided by the bandwidth to the exponent. */
+function efficiencyOf(run: SpeedRun, law: SpeedLaw): number {
+  return run.tokensPerSecond / run.bandwidth ** law.exponent;
+}
+
+/**
+ * This function gives the expected speed of a model on a device with the bandwidth `bandwidth`, or undefined for a model with no run.
+ * The estimate and the interval are the median of the efficiencies of the runs and its distribution-free interval, times the bandwidth to the exponent.
+ */
+export function speedOf(model: ModelBundle, bandwidth: number, options: FitOptions = {}): SpeedEstimate | undefined {
+  const law = options.law ?? BANDWIDTH_LAW;
+  const runs = model.model.runs;
+  if (runs.length === 0) return undefined;
+  const efficiencies = runs.map((run) => efficiencyOf(run, law));
+  const scale = bandwidth ** law.exponent;
+  const interval = medianInterval(efficiencies, options.level ?? 0.95);
+  return { estimate: median(efficiencies) * scale, low: interval.low * scale, high: interval.high * scale, coverage: interval.coverage, runs: runs.length };
+}
+
+/**
+ * This function gives each pair of a model and a device, in the order of the devices and then of the models.
+ * A model fits a device when its measured memory is not more than the free memory of the device.
+ */
+export function fitModels(models: readonly ModelBundle[], devices: readonly Device[], options: FitOptions = {}): readonly Fit[] {
+  const floor = options.floor ?? 2;
+  return devices.flatMap((device) =>
+    models.map((model): Fit => {
+      const pair = { device: device.id, model: model.id };
+      if (model.model.memoryBytes > device.freeBytes) return { ...pair, state: "no-memory" };
+      const speed = speedOf(model, device.bandwidth, options);
+      if (speed === undefined) return { ...pair, state: "no-run" };
+      return { ...pair, state: speed.estimate < floor ? "slow" : "fits", speed };
+    }),
+  );
+}
+
+/**
+ * This function tells if a measured run agrees with the fit query: its speed is in the interval of the expected speed at its bandwidth.
+ * The run must not be one of the runs of the model, so the check is a test of the law on a new device.
+ */
+export function fitAgrees(model: ModelBundle, run: SpeedRun, options: FitOptions = {}): boolean {
+  const speed = speedOf(model, run.bandwidth, options);
+  return speed !== undefined && run.tokensPerSecond >= speed.low && run.tokensPerSecond <= speed.high;
+}

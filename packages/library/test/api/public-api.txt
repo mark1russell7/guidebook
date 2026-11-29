@@ -6,6 +6,7 @@
 
 ## . (build/index.d.ts): names
 
+BANDWIDTH_LAW: build/index.d.ts#BANDWIDTH_LAW
 type Bundle: build/index.d.ts#Bundle
 type CatalogOptions: build/index.d.ts#CatalogOptions
 type CopiesInput: build/index.d.ts#CopiesInput
@@ -17,8 +18,13 @@ type CopyRule: build/index.d.ts#CopyRule
 type CopyState: build/index.d.ts#CopyState
 type CopyStates: build/index.d.ts#CopyStates
 type CopyStatus: build/index.d.ts#CopyStatus
+type Device: build/index.d.ts#Device
 type DueCheck: build/index.d.ts#DueCheck
+FIT_STATES: build/index.d.ts#FIT_STATES
 type FeedQuery: build/index.d.ts#FeedQuery
+type Fit: build/index.d.ts#Fit
+type FitOptions: build/index.d.ts#FitOptions
+type FitState: build/index.d.ts#FitState
 GAP_CODES: build/index.d.ts#GAP_CODES
 type GapCode: build/index.d.ts#GapCode
 type GapFinding: build/index.d.ts#GapFinding
@@ -48,6 +54,8 @@ RELEASE_CODES: build/index.d.ts#RELEASE_CODES
 type ReleaseCode: build/index.d.ts#ReleaseCode
 type ReleaseFinding: build/index.d.ts#ReleaseFinding
 type ReleaseOptions: build/index.d.ts#ReleaseOptions
+type SpeedEstimate: build/index.d.ts#SpeedEstimate
+type SpeedLaw: build/index.d.ts#SpeedLaw
 type SpeedRun: build/index.d.ts#SpeedRun
 bytesOf: build/index.d.ts#bytesOf
 checkCatalog: build/index.d.ts#checkCatalog
@@ -58,6 +66,8 @@ checkReleases: build/index.d.ts#checkReleases
 checksDue: build/index.d.ts#checksDue
 copiesLayer: build/index.d.ts#copiesLayer
 copyStates: build/index.d.ts#copyStates
+fitAgrees: build/index.d.ts#fitAgrees
+fitModels: build/index.d.ts#fitModels
 isModelBundle: build/index.d.ts#isModelBundle
 keepChance: build/index.d.ts#keepChance
 kiwixFeedUrl: build/index.d.ts#kiwixFeedUrl
@@ -68,10 +78,14 @@ lifeChance: build/index.d.ts#lifeChance
 parseKiwixFeed: build/index.d.ts#parseKiwixFeed
 parseMeta4: build/index.d.ts#parseMeta4
 planCopies: build/index.d.ts#planCopies
+speedOf: build/index.d.ts#speedOf
 withRelease: build/index.d.ts#withRelease
 zimUrlOf: build/index.d.ts#zimUrlOf
 
 ## Declarations
+
+### build/index.d.ts#BANDWIDTH_LAW
+export declare const BANDWIDTH_LAW: SpeedLaw;
 
 ### build/index.d.ts#Bundle
 interface Bundle {
@@ -172,6 +186,14 @@ interface CopyStates {
 ### build/index.d.ts#CopyStatus
 type CopyStatus = "good" | "old" | "due" | "bad" | "aged";
 
+### build/index.d.ts#Device
+interface Device {
+  readonly id: string;
+  readonly title: string;
+  readonly freeBytes: number;
+  readonly bandwidth: number;
+}
+
 ### build/index.d.ts#DueCheck
 interface DueCheck {
   readonly bundle: string;
@@ -180,6 +202,9 @@ interface DueCheck {
   readonly due: IsoDate;
 }
 
+### build/index.d.ts#FIT_STATES
+export declare const FIT_STATES: readonly ["fits", "slow", "no-memory", "no-run"];
+
 ### build/index.d.ts#FeedQuery
 interface FeedQuery {
   readonly lang?: string;
@@ -187,6 +212,24 @@ interface FeedQuery {
   readonly count?: number;
   readonly catalog?: string;
 }
+
+### build/index.d.ts#Fit
+interface Fit {
+  readonly device: string;
+  readonly model: string;
+  readonly state: FitState;
+  readonly speed?: SpeedEstimate;
+}
+
+### build/index.d.ts#FitOptions
+interface FitOptions {
+  readonly law?: SpeedLaw;
+  readonly level?: number;
+  readonly floor?: number;
+}
+
+### build/index.d.ts#FitState
+type FitState = (typeof FIT_STATES)[number];
 
 ### build/index.d.ts#GAP_CODES
 export declare const GAP_CODES: readonly ["few-copies", "few-kinds", "few-places", "no-rule", "check-due", "bad-hash", "old-version", "past-life", "no-written-date"];
@@ -330,6 +373,22 @@ interface ReleaseOptions {
   readonly maxAgeDays?: number;
 }
 
+### build/index.d.ts#SpeedEstimate
+interface SpeedEstimate {
+  readonly estimate: number;
+  readonly low: number;
+  readonly high: number;
+  readonly coverage: number;
+  readonly runs: number;
+}
+
+### build/index.d.ts#SpeedLaw
+interface SpeedLaw {
+  readonly id: string;
+  readonly exponent: number;
+  readonly note: string;
+}
+
 ### build/index.d.ts#SpeedRun
 interface SpeedRun {
   readonly tokensPerSecond: number;
@@ -374,6 +433,12 @@ export declare function copyStates(bundles: readonly Bundle[], copies: readonly 
   readonly at: IsoDate;
 }): CopyStates;
 
+### build/index.d.ts#fitAgrees
+export declare function fitAgrees(model: ModelBundle, run: SpeedRun, options?: FitOptions): boolean;
+
+### build/index.d.ts#fitModels
+export declare function fitModels(models: readonly ModelBundle[], devices: readonly Device[], options?: FitOptions): readonly Fit[];
+
 ### build/index.d.ts#isModelBundle
 export declare function isModelBundle(bundle: Bundle): bundle is ModelBundle;
 
@@ -406,6 +471,9 @@ export declare function parseMeta4(xml: string): Meta4;
 
 ### build/index.d.ts#planCopies
 export declare function planCopies(query: CopiesQuery, rule: CopyRule, options: PlanCopiesOptions): PlacementPlan;
+
+### build/index.d.ts#speedOf
+export declare function speedOf(model: ModelBundle, bandwidth: number, options?: FitOptions): SpeedEstimate | undefined;
 
 ### build/index.d.ts#withRelease
 export declare function withRelease(bundle: Bundle, entry: KiwixEntry, meta4: Meta4): Bundle;
