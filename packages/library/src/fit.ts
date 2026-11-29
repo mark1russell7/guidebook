@@ -139,7 +139,7 @@ export function fitModels(models: readonly ModelBundle[], devices: readonly Devi
     models.map((model): Fit => {
       const pair = { device: device.id, model: model.id };
       if (model.model.memoryBytes > device.freeBytes) return { ...pair, state: "no-memory" };
-      const speed = speedOf(model, device.bandwidth, { ...options, threads: device.threads ?? options.threads });
+      const speed = speedOf(model, device.bandwidth, device.threads === undefined ? options : { ...options, threads: device.threads });
       if (speed === undefined) return { ...pair, state: "no-run" };
       return { ...pair, state: speed.estimate < floor ? "slow" : "fits", speed };
     }),
