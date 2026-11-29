@@ -337,4 +337,9 @@ export const SOURCES: readonly Source[] = [
   { ...federal("doj-jm-uas", "U.S. Department of Justice", "Justice Manual 9-95.000, Unmanned Aircraft Systems (UAS)", "https://www.justice.gov/jm/9-95000-unmanned-aircraft-systems-uas"), checked: "2026-11-29" },
   { ...federal("fcc-jammer-advisory", "FCC Enforcement Bureau", "Enforcement Advisory No. 2014-05, WARNING: Jammer Use is Prohibited (DA 14-1785)", "https://docs.fcc.gov/public/attachments/DA-14-1785A1.pdf"), checked: "2026-11-29" },
   { ...federal("ready-public-spaces", "Ready.gov", "Mass Gathering Incidents", "https://www.ready.gov/public-spaces"), checked: "2026-11-29" },
+  // The sources of concealment from a view from above and of the heat signature, read on 2026-11-29.
+  // ATP 2-01.3 has the statement "Approved for public release; distribution is unlimited" on its cover.
+  // The SAVER report is a work of a federal laboratory of DHS, marked "Approved for Public Release". The units use only its text, not its photos.
+  { ...federal("army-atp2-01-3", "Department of the Army", "ATP 2-01.3, Intelligence Preparation of the Battlefield (1 March 2019)", "https://home.army.mil/wood/application/files/8915/5751/8365/ATP_2-01.3_Intelligence_Preparation_of_the_Battlefield.pdf"), checked: "2026-11-29" },
+  { ...federal("dhs-saver-tic", "DHS Science and Technology Directorate, National Urban Security Technology Laboratory", "Thermal Imaging Cameras for the Fire Service, Market Survey Report (SAVER-T-MSR-58, July 2025)", "https://www.dhs.gov/sites/default/files/2025-07/25_0721_thermalimagersmsr.pdf"), checked: "2026-11-29" },
 ];
