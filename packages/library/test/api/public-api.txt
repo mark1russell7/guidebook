@@ -31,23 +31,34 @@ type LibraryFinding: build/index.d.ts#LibraryFinding
 type Link: build/index.d.ts#Link
 type LinksOptions: build/index.d.ts#LinksOptions
 MEDIUM_KINDS: build/index.d.ts#MEDIUM_KINDS
+MODEL_CODES: build/index.d.ts#MODEL_CODES
+MODEL_FORMATS: build/index.d.ts#MODEL_FORMATS
 type MediumKind: build/index.d.ts#MediumKind
 type MediumLife: build/index.d.ts#MediumLife
 type MediumOffer: build/index.d.ts#MediumOffer
 type Meta4: build/index.d.ts#Meta4
+type ModelBundle: build/index.d.ts#ModelBundle
+type ModelCode: build/index.d.ts#ModelCode
+type ModelFacts: build/index.d.ts#ModelFacts
+type ModelFinding: build/index.d.ts#ModelFinding
+type ModelFormat: build/index.d.ts#ModelFormat
+type ModelOptions: build/index.d.ts#ModelOptions
 type PlanCopiesOptions: build/index.d.ts#PlanCopiesOptions
 RELEASE_CODES: build/index.d.ts#RELEASE_CODES
 type ReleaseCode: build/index.d.ts#ReleaseCode
 type ReleaseFinding: build/index.d.ts#ReleaseFinding
 type ReleaseOptions: build/index.d.ts#ReleaseOptions
+type SpeedRun: build/index.d.ts#SpeedRun
 bytesOf: build/index.d.ts#bytesOf
 checkCatalog: build/index.d.ts#checkCatalog
 checkCopies: build/index.d.ts#checkCopies
 checkLinks: build/index.d.ts#checkLinks
+checkModels: build/index.d.ts#checkModels
 checkReleases: build/index.d.ts#checkReleases
 checksDue: build/index.d.ts#checksDue
 copiesLayer: build/index.d.ts#copiesLayer
 copyStates: build/index.d.ts#copyStates
+isModelBundle: build/index.d.ts#isModelBundle
 keepChance: build/index.d.ts#keepChance
 kiwixFeedUrl: build/index.d.ts#kiwixFeedUrl
 kiwixKeyOf: build/index.d.ts#kiwixKeyOf
@@ -233,6 +244,12 @@ interface LinksOptions {
 ### build/index.d.ts#MEDIUM_KINDS
 export declare const MEDIUM_KINDS: readonly ["flash", "ssd", "hdd", "optical", "paper"];
 
+### build/index.d.ts#MODEL_CODES
+export declare const MODEL_CODES: readonly ["bad-params", "bad-format", "bad-quantization", "bad-context", "bad-memory", "memory-below-file", "bad-run", "bad-date", "run-in-future"];
+
+### build/index.d.ts#MODEL_FORMATS
+export declare const MODEL_FORMATS: readonly ["gguf"];
+
 ### build/index.d.ts#MediumKind
 type MediumKind = (typeof MEDIUM_KINDS)[number];
 
@@ -262,6 +279,35 @@ interface Meta4 {
   readonly sha256: string;
 }
 
+### build/index.d.ts#ModelBundle
+interface ModelBundle extends Bundle {
+  readonly model: ModelFacts;
+}
+
+### build/index.d.ts#ModelCode
+type ModelCode = (typeof MODEL_CODES)[number];
+
+### build/index.d.ts#ModelFacts
+interface ModelFacts {
+  readonly params: number;
+  readonly format: ModelFormat;
+  readonly quantization: string;
+  readonly context: number;
+  readonly memoryBytes: number;
+  readonly runs: readonly SpeedRun[];
+}
+
+### build/index.d.ts#ModelFinding
+type ModelFinding = Finding<ModelCode, "model">;
+
+### build/index.d.ts#ModelFormat
+type ModelFormat = (typeof MODEL_FORMATS)[number];
+
+### build/index.d.ts#ModelOptions
+interface ModelOptions {
+  readonly at?: string;
+}
+
 ### build/index.d.ts#PlanCopiesOptions
 interface PlanCopiesOptions {
   readonly today: string;
@@ -284,6 +330,18 @@ interface ReleaseOptions {
   readonly maxAgeDays?: number;
 }
 
+### build/index.d.ts#SpeedRun
+interface SpeedRun {
+  readonly tokensPerSecond: number;
+  readonly promptTokensPerSecond?: number;
+  readonly cpu: string;
+  readonly threads: number;
+  readonly bandwidth: number;
+  readonly promptTokens: number;
+  readonly date: IsoDate;
+  readonly tool: string;
+}
+
 ### build/index.d.ts#bytesOf
 export declare function bytesOf(bundles: readonly Bundle[], ids: readonly string[]): number;
 
@@ -295,6 +353,9 @@ export declare function checkCopies(copies: readonly Copy[], bundles: readonly B
 
 ### build/index.d.ts#checkLinks
 export declare function checkLinks(links: readonly Link[], options?: LinksOptions): readonly LibraryFinding[];
+
+### build/index.d.ts#checkModels
+export declare function checkModels(bundles: readonly ModelBundle[], options?: ModelOptions): readonly ModelFinding[];
 
 ### build/index.d.ts#checkReleases
 export declare function checkReleases(bundles: readonly Bundle[], entries: readonly KiwixEntry[], options: ReleaseOptions): readonly ReleaseFinding[];
@@ -312,6 +373,9 @@ export declare function copiesLayer(input: CopiesInput): CopiesQuery;
 export declare function copyStates(bundles: readonly Bundle[], copies: readonly Copy[], rules: readonly CopyRule[], options: {
   readonly at: IsoDate;
 }): CopyStates;
+
+### build/index.d.ts#isModelBundle
+export declare function isModelBundle(bundle: Bundle): bundle is ModelBundle;
 
 ### build/index.d.ts#keepChance
 export declare function keepChance(yearlyLoss: number, days: number): number;
