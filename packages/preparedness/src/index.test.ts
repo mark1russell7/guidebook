@@ -15,7 +15,7 @@ import { AREAS, BUNDLES, LINKS, CATALOG_TAB, GRAPH, HAZARDS, BUNDLE_LEVELS, CASE
 
 const ALL_CASES = [...CASES, ...MORE_CASES];
 const KEYS = [...ALL_CASES, ...CUTS, SOCIETY_KEY];
-const AT = "2026-11-26";
+const AT = "2026-11-29";
 const FULL = ["ready", "warned", "P0", "P1", "P2", "P3"] as const;
 
 describe("the source gate", () => {
@@ -236,7 +236,8 @@ describe("the words of the steps", () => {
     ...RULES.flatMap((rule) => [[`${rule.id}.when`, rule.when] as const, [`${rule.id}.then`, rule.then] as const]),
     ...MASTER.map((node) => [`chart.${node.id}`, node.text] as const),
     ...MASTER.flatMap((node) => (node.kind === "question" && node.reasoning !== undefined ? [[`chart.${node.id}.reasoning`, node.reasoning] as const] : [])),
-    ...TAB_UNITS.map((unit) => [unit.id, unit.text] as const),
+    // A quote keeps the words of its page, so the gate examines only the summaries and the facts.
+    ...TAB_UNITS.filter((unit) => unit.use !== "quote").map((unit) => [unit.id, unit.text] as const),
   ];
 
   it("obey the rules of Simplified Technical English", () => {

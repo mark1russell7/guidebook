@@ -16,7 +16,6 @@ export const GAPS: readonly Gap[] = [
   { on: "met.tornado", phase: "P3", why: "The source gives no step past the cleanup. The steps of the cuts apply." },
   { on: "geo.earthquake", phase: "warned", why: "An earthquake alert comes only seconds before the shaking. Do the steps of P0 immediately." },
   { on: "fire.structure", phase: "warned", why: "A house fire gives no warning before the smoke alarm. The steps of P0 apply." },
-  { on: "cbrne.hazardous-materials", phase: "P3", why: "The source gives no step past the decontamination and the medical check." },
   { on: "health.outbreak", phase: "P0", why: "An outbreak grows over days, not minutes. The steps of the warning continue." },
   { on: "health.outbreak", phase: "P1", why: "An outbreak grows over days, not hours. The steps of the warning continue." },
   { on: "infra.supply-chain.food", phase: "P0", why: "A food shortage grows over days, not minutes. The steps of the ready phase are the protection." },

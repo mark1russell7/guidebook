@@ -22,7 +22,6 @@ export const OPEN_CELLS: readonly string[] = [
   "health.medical-emergency/P1",
   "health.medical-emergency/P2",
   "health.medical-emergency/P3",
-  "cbrne.hazardous-materials/P3",
   "infra.supply-chain.food/P0",
   "infra.supply-chain.food/P1",
   "infra.power.grid-collapse/P0",
