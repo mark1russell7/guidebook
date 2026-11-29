@@ -1,7 +1,7 @@
 // The fit query: the model bundles that run on each device, with the expected speed as an interval.
 // The devices are input data of the caller. The add-on names no household and no place.
 
-import { median, medianInterval } from "@mark1russell7/rigor-statistics";
+import { median, predictionInterval } from "@mark1russell7/rigor-statistics";
 import type { ModelBundle, SpeedRun } from "./model.ts";
 
 /** A device that can run a model: a computer, a phone or a tablet. */
@@ -52,7 +52,10 @@ export interface SpeedEstimate {
   readonly estimate: number;
   readonly low: number;
   readonly high: number;
-  /** The chance that the interval holds the median. A model with 5 runs or fewer gets the full range of its runs, and a coverage less than the level. */
+  /**
+   * The chance that the interval holds the speed of one new run at this bandwidth.
+   * At the level 0.95, a model with fewer than 39 runs gets the full range of its runs, and a coverage less than the level.
+   */
   readonly coverage: number;
   /** The count of the runs. */
   readonly runs: number;
@@ -84,7 +87,8 @@ function efficiencyOf(run: SpeedRun, law: SpeedLaw): number {
 
 /**
  * This function gives the expected speed of a model on a device with the bandwidth `bandwidth`, or undefined for a model with no run.
- * The estimate and the interval are the median of the efficiencies of the runs and its distribution-free interval, times the bandwidth to the exponent.
+ * The estimate is the median of the efficiencies of the runs, times the bandwidth to the exponent.
+ * The interval is the distribution-free interval of the efficiency of one new run, times the same factor. It does not become narrow as the runs grow.
  */
 export function speedOf(model: ModelBundle, bandwidth: number, options: FitOptions = {}): SpeedEstimate | undefined {
   const law = options.law ?? BANDWIDTH_LAW;
@@ -92,7 +96,7 @@ export function speedOf(model: ModelBundle, bandwidth: number, options: FitOptio
   if (runs.length === 0) return undefined;
   const efficiencies = runs.map((run) => efficiencyOf(run, law));
   const scale = bandwidth ** law.exponent;
-  const interval = medianInterval(efficiencies, options.level ?? 0.95);
+  const interval = predictionInterval(efficiencies, options.level ?? 0.95);
   return { estimate: median(efficiencies) * scale, low: interval.low * scale, high: interval.high * scale, coverage: interval.coverage, runs: runs.length };
 }
 
