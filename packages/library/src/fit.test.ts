@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BANDWIDTH_LAW, fitAgrees, fitModels, speedOf } from "./index.ts";
+import { BANDWIDTH_LAW, ROOFLINE_LAW, fitAgrees, fitModels, speedOf } from "./index.ts";
 import type { Device, ModelBundle, SpeedRun } from "./index.ts";
 
 // Made-up records only.
@@ -80,5 +80,31 @@ describe("fitAgrees", () => {
     expect(fitAgrees(model, { ...run(22), bandwidth: 40e9 })).toBe(true);
     expect(fitAgrees(model, { ...run(30), bandwidth: 40e9 })).toBe(false);
     expect(fitAgrees(unmeasured, run(11))).toBe(false);
+  });
+});
+
+describe("ROOFLINE_LAW", () => {
+  // Made-up runs on the law min(25 x threads, 1.5 x the bandwidth in GB/s), at 3 counts of threads and 4 bandwidths.
+  const roof = (threads: number, bandwidth: number): SpeedRun => ({ ...run(Math.min(25 * threads, 1.5 * (bandwidth / 1e9))), threads, bandwidth });
+  const runs = [1, 2, 4].flatMap((threads) => [15e9, 30e9, 60e9, 120e9].map((bandwidth) => roof(threads, bandwidth)));
+  const measured: ModelBundle = { ...model, id: "roof", model: { ...model.model, runs } };
+
+  it("gives the smaller of the thread limit and the bandwidth limit", () => {
+    expect(speedOf(measured, 100e9, { law: ROOFLINE_LAW, threads: 1 })?.estimate).toBeCloseTo(25, 6);
+    expect(speedOf(measured, 20e9, { law: ROOFLINE_LAW, threads: 4 })?.estimate).toBeCloseTo(30, 6);
+    const speed = speedOf(measured, 20e9, { law: ROOFLINE_LAW, threads: 4 });
+    expect(speed?.high).toBeCloseTo(30, 6);
+    expect(speed?.low).toBeCloseTo(30, 6);
+  });
+
+  it("needs a count of threads", () => {
+    expect(() => speedOf(measured, 20e9, { law: ROOFLINE_LAW })).toThrow(/thread limit/);
+  });
+
+  it("takes the threads of each device in fitModels, and of the run in fitAgrees", () => {
+    const fits = fitModels([measured], [{ ...(devices[0] as Device), threads: 1 }], { law: ROOFLINE_LAW });
+    expect(fits[0]?.speed?.estimate).toBeCloseTo(25, 6);
+    expect(fitAgrees(measured, roof(2, 80e9), { law: ROOFLINE_LAW })).toBe(true);
+    expect(fitAgrees(measured, { ...roof(2, 80e9), tokensPerSecond: 80 }, { law: ROOFLINE_LAW })).toBe(false);
   });
 });

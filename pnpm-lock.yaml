@@ -252,8 +252,8 @@ importers:
         specifier: workspace:*
         version: link:../guidebook
       '@mark1russell7/rigor-statistics':
-        specifier: ^0.2.35
-        version: 0.2.35
+        specifier: ^0.2.36
+        version: 0.2.36
       '@mark1russell7/stack-placement':
         specifier: ^0.1.1
         version: 0.1.8
@@ -751,8 +751,8 @@ packages:
     resolution: {integrity: sha512-Wh91NJIwxIRN3+a5V2bqUkMhdPcjHI+gVZBCnohf12ZegdSTNqGlpqS2WXYmrRVjasF9EBgm1lC8GQNYpBSg7Q==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-statistics@0.2.35':
-    resolution: {integrity: sha512-HKJuVkEXDOHBclslrAATwQ+82JqrGQtAS+Ogn006qytHi09vYInzfQhPNCEdeibHM802/1GRYV7mMAMgSUJc0Q==}
+  '@mark1russell7/rigor-statistics@0.2.36':
+    resolution: {integrity: sha512-YXASeVRo9zfRhO+kcf1h0XpTK20rGdpN1CsB4Z/vKiC7B8T5j/drorL1EarwW8q452E554ZJvcWbJkB1ZA7gFQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/service@0.8.20':
@@ -2239,14 +2239,14 @@ snapshots:
   '@mark1russell7/algebra@0.9.12(zod@4.6.7)':
     dependencies:
       '@mark1russell7/quantity': 0.5.1(zod@4.6.7)
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
     optionalDependencies:
       zod: 4.6.7
 
   '@mark1russell7/algebra@0.9.9(zod@4.6.7)':
     dependencies:
       '@mark1russell7/quantity': 0.4.3(zod@4.6.7)
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
     optionalDependencies:
       zod: 4.6.7
 
@@ -2287,7 +2287,7 @@ snapshots:
     dependencies:
       '@mark1russell7/algebra': 0.8.10(zod@4.6.7)
       '@mark1russell7/optional': 1.4.0
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
     transitivePeerDependencies:
       - zod
 
@@ -2295,7 +2295,7 @@ snapshots:
     dependencies:
       '@mark1russell7/algebra': 0.9.12(zod@4.6.7)
       '@mark1russell7/optional': 1.4.0
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
     transitivePeerDependencies:
       - zod
 
@@ -2337,7 +2337,7 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.1.19
 
-  '@mark1russell7/rigor-statistics@0.2.35':
+  '@mark1russell7/rigor-statistics@0.2.36':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.9
 
@@ -2366,7 +2366,7 @@ snapshots:
 
   '@mark1russell7/site-pages@0.8.8':
     dependencies:
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
 
   '@mark1russell7/sqlite@0.3.12': {}
 
@@ -2396,7 +2396,7 @@ snapshots:
   '@mark1russell7/strategy-space@0.1.1':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.0
-      '@mark1russell7/rigor-statistics': 0.2.35
+      '@mark1russell7/rigor-statistics': 0.2.36
 
   '@mark1russell7/system-stack@0.1.13':
     dependencies:

@@ -57,6 +57,7 @@ NO_ANSWER: build/index.d.ts#NO_ANSWER
 type PlanCopiesOptions: build/index.d.ts#PlanCopiesOptions
 type PromptOptions: build/index.d.ts#PromptOptions
 RELEASE_CODES: build/index.d.ts#RELEASE_CODES
+ROOFLINE_LAW: build/index.d.ts#ROOFLINE_LAW
 type ReleaseCode: build/index.d.ts#ReleaseCode
 type ReleaseFinding: build/index.d.ts#ReleaseFinding
 type ReleaseOptions: build/index.d.ts#ReleaseOptions
@@ -223,6 +224,7 @@ interface Device {
   readonly title: string;
   readonly freeBytes: number;
   readonly bandwidth: number;
+  readonly threads?: number;
 }
 
 ### build/index.d.ts#DueCheck
@@ -257,6 +259,7 @@ interface FitOptions {
   readonly law?: SpeedLaw;
   readonly level?: number;
   readonly floor?: number;
+  readonly threads?: number;
 }
 
 ### build/index.d.ts#FitState
@@ -401,6 +404,9 @@ interface PromptOptions {
 ### build/index.d.ts#RELEASE_CODES
 export declare const RELEASE_CODES: readonly ["not-kiwix", "not-in-feed", "newer-release", "old-release", "no-hash"];
 
+### build/index.d.ts#ROOFLINE_LAW
+export declare const ROOFLINE_LAW: SpeedLaw;
+
 ### build/index.d.ts#ReleaseCode
 type ReleaseCode = (typeof RELEASE_CODES)[number];
 
@@ -432,6 +438,7 @@ interface SpeedEstimate {
 interface SpeedLaw {
   readonly id: string;
   readonly exponent: number;
+  readonly threadLimit?: boolean;
   readonly note: string;
 }
 
