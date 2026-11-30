@@ -4,7 +4,7 @@ import { checkUnits, resultOf } from "@mark1russell7/guidebook";
 import { interval, type Interval } from "@mark1russell7/interval";
 import type { CitedUnit, Finding, GateResult, Source, SourceId, UseContext } from "@mark1russell7/guidebook";
 import type { Phase } from "./ladder.ts";
-import type { Society } from "./master.ts";
+import type { Society } from "./society.ts";
 import { PERSON_GROUPS, type PersonGroup } from "./persons.ts";
 
 /** The cause id for all the harm of a case. Its cause share is 1. */
