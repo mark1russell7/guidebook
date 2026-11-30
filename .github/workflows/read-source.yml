@@ -11,6 +11,10 @@ on:
         description: The https URL of the document
         required: true
         type: string
+      find:
+        description: A regular expression. The log gives each line of the text that matches it, with its page, at most 40 lines.
+        required: false
+        type: string
 
 permissions: {}
 
@@ -52,6 +56,14 @@ jobs:
           else
             cp out/document out/text.txt
           fi
+      - name: Give the lines that match
+        if: inputs.find != ''
+        env:
+          FIND: ${{ inputs.find }}
+        run: |
+          set -euo pipefail
+          # Each page of pdftotext ends with a form feed. The line gives the page number and at most 300 characters.
+          awk -v re="$FIND" 'BEGIN { page = 1 } { n = split($0, parts, "\f"); for (i = 1; i <= n; i++) { if (i > 1) page++; line = parts[i]; gsub(/^ +| +$/, "", line); gsub(/  +/, " ", line); if (line ~ re && shown < 40) { printf "p%d: %s\n", page, substr(line, 1, 300); shown++ } } }' out/text.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: source-read
