@@ -1,5 +1,13 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.1
+
+### Patch Changes
+
+- da3cc3b: The averted share of the weather radio keeps the night share of the tornado deaths as a cited input (Ashley and others, 2008). The share stays unread: two factors have no read.
+- Updated dependencies [0f5fa52]
+  - @mark1russell7/guidebook-plans@0.5.1
+
 ## 0.9.0
 
 ### Minor Changes
