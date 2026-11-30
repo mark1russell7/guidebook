@@ -1,5 +1,12 @@
 # @mark1russell7/guidebook-library
 
+## 0.10.2
+
+### Patch Changes
+
+- Updated dependencies [7c1859c]
+  - @mark1russell7/guidebook@0.11.2
+
 ## 0.10.1
 
 ### Patch Changes
