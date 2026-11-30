@@ -158,7 +158,9 @@ describe("the tab units", () => {
     expect(signature.length).toBeGreaterThan(0);
     const sourceOf = (id: string) => SOURCES.find((source) => source.id === id);
     const hostOf = (url: string | undefined) => (url !== undefined && URL.canParse(url) ? new URL(url).hostname : "");
-    const official = (url: string | undefined) => hosts.some((host) => hostOf(url) === host || hostOf(url).endsWith(`.${host}`));
+    // A capture of a federal web archive counts when the address that it captured is on an official host.
+    const captured = (url: string | undefined) => /^https://webarchive.library.unt.edu/web/d{14}(?:id_)?/(https?://.+)$/.exec(url ?? "")?.[1] ?? url;
+    const official = (url: string | undefined) => hosts.some((host) => hostOf(captured(url)) === host || hostOf(captured(url)).endsWith(`.${host}`));
     expect(signature.filter((unit) => sourceOf(unit.source)?.license !== "us-public-domain" || !official(sourceOf(unit.source)?.url)).map((unit) => unit.id)).toEqual([]);
   });
 
