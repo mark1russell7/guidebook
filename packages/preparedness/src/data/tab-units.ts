@@ -5208,7 +5208,7 @@ const SIGNATURE: readonly CitedUnit[] = [
   {
     id: "tab.security.signature.net-gap",
     use: "summary",
-    text: "A camouflage net traps heat and lets it spread. Keep the net at least 2 feet (0.6 m) from the object, so that the net does not take the shape and the heat signature of the object.",
+    text: "A camouflage net traps heat and lets it spread. Keep the net at least 2 feet (0.6 m) from the object. Then the net does not take the shape and the heat signature of the object.",
     source: "army-attp3-34-39",
     locator: "Appendix C, paragraphs C-2 and C-3",
   },
