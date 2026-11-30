@@ -159,6 +159,16 @@ export function checkSources(sources: readonly Source[], options: GateOptions = 
       const value: unknown = source[field];
       if (typeof value !== "string" || value.trim() === "") error("missing-field", id, `The source "${id}" has no field "${field}". The gate makes it necessary.`);
     }
+    if (source.license === "reuse-with-credit") {
+      // The grant is in the terms of the publisher, not in a license text, so the source keeps its evidence.
+      for (const field of ["terms", "note"] as const) {
+        const value: unknown = source[field];
+        const named = (necessary as readonly string[]).includes(field);
+        if (!named && (typeof value !== "string" || value.trim() === "")) {
+          error("missing-field", id, `The source "${id}" has the license reuse-with-credit and no field "${field}". The field gives the evidence of the grant.`);
+        }
+      }
+    }
     if (source.terms !== undefined && (typeof source.terms !== "string" || !isWebAddress(source.terms))) error("bad-url", id, `The source "${id}" has the terms address "${String(source.terms)}". It needs an address with https: or http:.`);
     else if (source.terms !== undefined && options.https === true && !isSecure(source.terms)) {
       error("bad-url", id, `The source "${id}" has the terms address "${String(source.terms)}". The gate accepts only an address with https:.`);

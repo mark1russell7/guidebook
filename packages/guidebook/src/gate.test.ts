@@ -42,6 +42,21 @@ describe("permits", () => {
     expect(permits("all-rights-reserved", "bundle")).toBe(false);
   });
 
+  it("permits each use of a source with reuse with credit, with a credit line", () => {
+    for (const use of USES) expect(permits("reuse-with-credit", use, { commercial: true })).toBe(true);
+    expect(LICENSE_RULES["reuse-with-credit"].credit).toBe(true);
+  });
+
+  it("refuses a source with reuse with credit and no terms address or note of the grant", () => {
+    const grant = { terms: "https://example.org/terms", note: "Reuse with credit (publisher, 2026-11-30)" };
+    expect(checkSources([source("vce", "reuse-with-credit", grant)])).toEqual([]);
+    const codes = (extra: Partial<Source>): string[] => checkSources([source("vce", "reuse-with-credit", extra)]).map((finding) => `${finding.code} ${finding.id}`);
+    expect(codes({ note: grant.note })).toEqual(["missing-field vce"]);
+    expect(codes({ terms: grant.terms, note: " " })).toEqual(["missing-field vce"]);
+    // A field that the options already make necessary gives one finding, not two.
+    expect(checkSources([source("vce", "reuse-with-credit", { note: grant.note })], { require: ["terms"] }).length).toBe(1);
+  });
+
   it("permits a non-commercial bundle only while the guidebook is not commercial", () => {
     expect(permits("cc-by-nc-sa-3.0", "bundle")).toBe(true);
     expect(permits("cc-by-nc-sa-3.0", "bundle", { commercial: true })).toBe(false);
