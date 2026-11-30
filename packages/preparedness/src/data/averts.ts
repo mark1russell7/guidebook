@@ -45,8 +45,8 @@ export const STEP_AVERTS: Readonly<Record<string, readonly Averted[]>> = {
       kind: "unread",
       cause: "all",
       cases: ["met.tornado"],
+      inputs: [{ id: "night", text: "The share of the tornado deaths of 1950 to 2005 that came at night.", value: 0.393, low: 0.393, high: 0.393, source: "ashley-2008-nocturnal" }],
       missing: [
-        "The share of the tornado deaths at night.",
         "The share of the persons that get no tornado warning at night with no weather radio.",
         "The effect of one received warning on the risk of death.",
       ],
