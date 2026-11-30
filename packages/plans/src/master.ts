@@ -5,14 +5,12 @@ import { stronglyConnectedComponents } from "@mark1russell7/collections/graph";
 import { resultOf } from "@mark1russell7/guidebook";
 import type { Finding, GateResult, Source } from "@mark1russell7/guidebook";
 import type { Phase } from "./ladder.ts";
+import type { Society } from "./society.ts";
 import { stepsFor } from "./steps.ts";
 import type { Step } from "./steps.ts";
 
-/** The states of society after an event, from a society that works to a society that does not work. */
-export const SOCIETY_STATES = ["works", "partly", "none"] as const;
-
-/** A state of society: the emergency services, the shops, the grid and the law work, work in part or do not work. */
-export type Society = (typeof SOCIETY_STATES)[number];
+export { SOCIETY_STATES } from "./society.ts";
+export type { Society } from "./society.ts";
 
 /** The words of each state of society, for a chart. */
 export const SOCIETY_TITLES: Readonly<Record<Society, string>> = {
