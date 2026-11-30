@@ -1,5 +1,11 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.8.11
+
+### Patch Changes
+
+- 59b5016: The step `power.grid.ready.co-alarms` uses the item `protection.co-alarm` of the supply catalog. A planner can then ask if the home has CO alarms.
+
 ## 0.8.10
 
 ### Patch Changes
