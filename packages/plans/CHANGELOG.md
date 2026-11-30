@@ -1,5 +1,11 @@
 # @mark1russell7/guidebook-plans
 
+## 0.5.1
+
+### Patch Changes
+
+- 0f5fa52: Break the import cycle of `steps.ts` and `master.ts`. `SOCIETY_STATES` and the type `Society` move to the leaf module `society.ts`. `master.ts` exports the same names again, so the public API does not change.
+
 ## 0.5.0
 
 ### Minor Changes
