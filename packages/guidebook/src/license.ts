@@ -14,6 +14,7 @@ export const LICENSES = [
   "apache-2.0",
   "mit",
   "gutenberg",
+  "reuse-with-credit",
   "all-rights-reserved",
   "link-only",
   "invented",
@@ -66,6 +67,9 @@ export interface LicenseRule {
  * - An Apache 2.0 or MIT work permits each use. A copy keeps the text of the license and the copyright notice of the work.
  * - The Project Gutenberg License covers works that are in the US public domain. A copy keeps the full license and the name.
  *   A copy for a fee pays the royalty of the trademark license, or it removes each reference to Project Gutenberg.
+ * - The publisher of a work with reuse with credit permits its use, reprint and citation with a credit. Its terms set
+ *   no other limit. It permits each use with a credit line. The source gives its terms address and the words of the
+ *   grant with their date in `note`.
  * - A work with all rights reserved permits only a summary and a fact, with a citation.
  * - A link-only work permits no use of its text. A guidebook can only link to it, for example when its publisher refuses each AI use.
  */
@@ -173,6 +177,17 @@ export const LICENSE_RULES: Readonly<Record<License, LicenseRule>> = {
   gutenberg: {
     title: "Project Gutenberg License",
     url: "https://www.gutenberg.org/policy/license.html",
+    quote: true,
+    bundle: true,
+    units: true,
+    nonCommercial: false,
+    layer: "main",
+    credit: true,
+    real: true,
+  },
+  "reuse-with-credit": {
+    title: "Reuse with credit (the terms of the publisher)",
+    url: "",
     quote: true,
     bundle: true,
     units: true,
