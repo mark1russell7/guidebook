@@ -9,6 +9,7 @@ const WEATHER_RADIO = "communication.noaa-radio";
 const AM_FM_RADIO = "communication.am-fm-radio";
 const TWO_WAY_RADIOS = "communication.frs-radio-pair";
 const FLASHLIGHT = "light.flashlight";
+const CO_ALARM = "protection.co-alarm";
 const CELLS = "power.aa-alkaline";
 const FIRST_AID_KIT = "first-aid.kit";
 const SLEEPING_BAG = "heat.sleeping-bag";
@@ -53,6 +54,7 @@ export const STEP_USES: Readonly<Record<string, readonly string[]>> = {
   "cbrne.emp.P1.listen-radio": [AM_FM_RADIO],
   "security.armed-conflict.ready.radio": [WEATHER_RADIO, CELLS],
   "power.grid.ready.flashlights": [FLASHLIGHT],
+  "power.grid.ready.co-alarms": [CO_ALARM],
   "phone.network.ready.radio": [WEATHER_RADIO, CELLS],
   "phone.network.ready.radios": [TWO_WAY_RADIOS],
   "phone.network.P4.two-way-radio": [TWO_WAY_RADIOS],
