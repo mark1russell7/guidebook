@@ -1,26 +1,99 @@
 // The steps of a plan, the query of the steps, the matrix of the library, and the step gate.
 
 import { checkUnits, resultOf } from "@mark1russell7/guidebook";
+import { interval, type Interval } from "@mark1russell7/interval";
 import type { CitedUnit, Finding, GateResult, Source, SourceId, UseContext } from "@mark1russell7/guidebook";
 import type { Phase } from "./ladder.ts";
 import type { Society } from "./master.ts";
 import { PERSON_GROUPS, type PersonGroup } from "./persons.ts";
 
-/**
- * The share of the harm of one cause that a step averts, with its interval and its source.
- * The share is of the harm of the cause when the step is not in place. A plan multiplies it by the harm of the cause.
- */
-export interface Averted {
-  /** The id of the cause, for example `co-poisoning`. */
+/** The cause id for all the harm of a case. Its cause share is 1. */
+export const ALL_CAUSES = "all";
+
+/** The cause of an averted share and the hazard cases where it applies. */
+interface AvertedScope {
+  /** The id of the cause, for example `co-poisoning`, or `all` for all the harm of the case. */
   readonly cause: string;
-  /** The estimate of the share, from 0 to 1. */
+  /** The ids of the hazard cases where the share applies, as references. No `cases` means each case of the step. The gate examines them with the option `cases`. */
+  readonly cases?: readonly string[];
+}
+
+/** The estimate of an averted share and its interval, from 0 to 1. */
+interface AvertedValue {
+  /** The estimate of the share. */
   readonly value: number;
   /** The low end of the interval of the share. */
   readonly low: number;
   /** The high end of the interval of the share. */
   readonly high: number;
-  /** The source of the share. The share is a fact of the source. */
+}
+
+/** An averted share that a source gives. The share is a fact of the source. */
+export interface CitedAverted extends AvertedScope, AvertedValue {
+  /** The kind of the provenance. */
+  readonly kind: "cited";
+  /** The source of the share. */
   readonly source: SourceId;
+}
+
+/**
+ * One input of a derived share, with its interval.
+ * An input has a source, or it is an assumption with its reason. An assumption is not a fact of a source.
+ */
+export type DerivedInput = {
+  /** The id of the input. It is unique in the share. */
+  readonly id: string;
+  /** The text tells what the input is, in one sentence. */
+  readonly text: string;
+  /** The estimate of the input. */
+  readonly value: number;
+  /** The low end of the interval of the input. */
+  readonly low: number;
+  /** The high end of the interval of the input. */
+  readonly high: number;
+} & ({ readonly source: SourceId; readonly assumption?: never } | { readonly assumption: string; readonly source?: never });
+
+/**
+ * An averted share that a formula gives from its inputs. A derived share is not a fact of a source.
+ * The formula `product` multiplies the inputs. The interval is the product of the intervals of the inputs.
+ */
+export interface DerivedAverted extends AvertedScope, AvertedValue {
+  /** The kind of the provenance. */
+  readonly kind: "derived";
+  /** The formula of the share. */
+  readonly formula: "product";
+  /** The inputs of the formula. At least one input has a source. */
+  readonly inputs: readonly DerivedInput[];
+}
+
+/**
+ * A step that averts harm of a cause, but no read gives the share. The share has no value.
+ * It names each missing factor, so that a later read knows what to find. It can keep the inputs that have a read.
+ */
+export interface UnreadAverted extends AvertedScope {
+  /** The kind of the provenance. */
+  readonly kind: "unread";
+  /** Each factor of the share that has no read, in one sentence. */
+  readonly missing: readonly string[];
+  /** The factors of the share that have a read. */
+  readonly inputs?: readonly DerivedInput[];
+}
+
+/**
+ * The share of the harm of one cause that a step averts, with its provenance.
+ * The share is of the harm of the cause when the step is not in place. A plan multiplies it by the harm of the cause.
+ * For one cause, a cited share replaces a derived share, and a derived share replaces an unread share.
+ */
+export type Averted = CitedAverted | DerivedAverted | UnreadAverted;
+
+/** The rank of each kind of provenance. A share of a higher rank replaces a share of a lower rank. */
+const PROVENANCE_RANK: Readonly<Record<Averted["kind"], number>> = { unread: 0, derived: 1, cited: 2 };
+
+/** This function gives the estimate of the formula `product` over the inputs, and the product of their intervals, rounded outward. */
+export function productOf(inputs: readonly DerivedInput[]): AvertedValue {
+  const value = inputs.reduce((out, input) => out * input.value, 1);
+  const range = inputs.reduce<Interval>((out, input) => interval.mul(out, [input.low, input.high]), [1, 1]);
+  return { value, low: range?.[0] ?? Number.NaN, high: range?.[1] ?? Number.NaN };
 }
 
 /**
@@ -141,7 +214,14 @@ export function commonSteps<P extends string>(library: readonly Step<P>[], on: r
  */
 function mergeSteps<P extends string>(first: Step<P>, second: Step<P>): Step<P> {
   const { society, ...rest } = first;
-  const averts = [...(first.averts ?? []), ...(second.averts ?? []).filter((share) => !(first.averts ?? []).some((one) => one.cause === share.cause))];
+  // For one cause, the share of the higher provenance stays. With the same provenance, the share of the first step stays.
+  const causes = [...new Set([...(first.averts ?? []), ...(second.averts ?? [])].map((share) => share.cause))];
+  const averts = causes.flatMap((cause) => {
+    const one = first.averts?.find((share) => share.cause === cause);
+    const two = second.averts?.find((share) => share.cause === cause);
+    const kept = one === undefined || (two !== undefined && PROVENANCE_RANK[two.kind] > PROVENANCE_RANK[one.kind]) ? two : one;
+    return kept === undefined ? [] : [kept];
+  });
   const merged = { ...rest, sources: union(first.sources, second.sources), needs: union(first.needs, second.needs), ...(averts.length === 0 ? {} : { averts }) };
   return society === undefined || second.society === undefined ? merged : { ...merged, society: union(society, second.society) };
 }
@@ -180,6 +260,9 @@ export const STEP_FINDING_CODES = [
   "empty-reason",
   "unknown-person-group",
   "bad-averted-share",
+  "bad-derived-share",
+  "bad-unread-share",
+  "unknown-case",
 ] as const;
 
 /** A code of a finding of the step gate. */
@@ -192,10 +275,36 @@ export type StepFinding = Finding<StepFindingCode, "step" | "gap" | "cell">;
 export interface StepGateOptions<P extends string> extends UseContext {
   /** The phases that a step can have. */
   readonly phases: readonly P[];
+  /** The ids of the hazard cases. With them, the gate finds each averted share whose case scope matches no case. */
+  readonly cases?: readonly string[];
   /** The keys of the matrix. With them, the gate finds each cell that has no step and no marked gap. */
   readonly on?: readonly string[];
   /** The marked gaps of the library. */
   readonly gaps?: readonly Gap<P>[];
+}
+
+/** This function examines the inputs of a share. Each input has a unique id, a text, a valid interval, and a source or an assumption. */
+function inputsValid(inputs: readonly DerivedInput[]): boolean {
+  const valid = (input: DerivedInput): boolean =>
+    input.id.trim() !== "" &&
+    input.text.trim() !== "" &&
+    [input.low, input.value, input.high].every((x) => Number.isFinite(x) && x >= 0) &&
+    input.low <= input.value &&
+    input.value <= input.high &&
+    (input.source !== undefined || (input.assumption ?? "").trim() !== "");
+  return inputs.every(valid) && new Set(inputs.map((input) => input.id)).size === inputs.length;
+}
+
+/** This function examines a derived share. At least one input has a source, and the value and the interval of the share are the product of the inputs. */
+function derivedValid(share: DerivedAverted): boolean {
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-9;
+  const product = productOf(share.inputs);
+  return inputsValid(share.inputs) && share.inputs.some((input) => input.source !== undefined) && near(product.value, share.value) && near(product.low, share.low) && near(product.high, share.high);
+}
+
+/** This function examines an unread share. It names at least one missing factor, and each of its inputs is valid. */
+function unreadValid(share: UnreadAverted): boolean {
+  return share.missing.length > 0 && share.missing.every((factor) => factor.trim() !== "") && inputsValid(share.inputs ?? []);
 }
 
 /** This function gives one summary unit for each source of each step, and one fact unit for each averted share. The source gate examines these units. */
@@ -203,7 +312,14 @@ export function unitsOf<P extends string>(steps: readonly Step<P>[]): readonly C
   return steps.flatMap((step) => [
     ...step.sources.map((source) => ({ id: `${step.id}@${source}`, use: "summary" as const, text: step.do, source })),
     // An averted share is a value with a citation: a fact of its source.
-    ...(step.averts ?? []).map((share) => ({ id: `${step.id}#${share.cause}@${share.source}`, use: "fact" as const, text: `${share.cause}: ${String(share.value)}`, source: share.source })),
+    ...(step.averts ?? []).flatMap((share) =>
+      share.kind === "cited"
+        ? [{ id: `${step.id}#${share.cause}@${share.source}`, use: "fact" as const, text: `${share.cause}: ${String(share.value)}`, source: share.source }]
+        : // A derived or an unread share is not a fact. Each input with a source is a fact of its source.
+          (share.inputs ?? []).flatMap((input) =>
+            input.source === undefined ? [] : [{ id: `${step.id}#${share.cause}:${input.id}@${input.source}`, use: "fact" as const, text: `${input.text} ${String(input.value)}`, source: input.source }],
+          ),
+    ),
   ]);
 }
 
@@ -231,11 +347,22 @@ export function checkSteps<P extends string>(steps: readonly Step<P>[], sources:
     }
     const causes = new Set<string>();
     for (const share of step.averts ?? []) {
-      const valid = [share.low, share.value, share.high].every((x) => Number.isFinite(x) && x >= 0 && x <= 1) && share.low <= share.value && share.value <= share.high;
+      const valid = share.kind === "unread" || ([share.low, share.value, share.high].every((x) => Number.isFinite(x) && x >= 0 && x <= 1) && share.low <= share.value && share.value <= share.high);
       if (share.cause.trim() === "" || causes.has(share.cause) || !valid) {
         error("bad-averted-share", "step", step.id, `The step "${step.id}" has a bad averted share of the cause "${share.cause}". Each cause comes one time, with 0 <= low <= value <= high <= 1.`);
       }
       causes.add(share.cause);
+      if (share.kind === "derived" && !derivedValid(share)) {
+        error("bad-derived-share", "step", step.id, `The step "${step.id}" has a bad derived share of the cause "${share.cause}". It needs a cited input, and its value and interval are the product of the inputs.`);
+      }
+      if (share.kind === "unread" && !unreadValid(share)) {
+        error("bad-unread-share", "step", step.id, `The step "${step.id}" has a bad unread share of the cause "${share.cause}". It names each missing factor, and its inputs are valid.`);
+      }
+      for (const scope of share.cases ?? []) {
+        if (options.cases !== undefined && !options.cases.includes(scope)) {
+          error("unknown-case", "step", step.id, `The averted share of "${share.cause}" of the step "${step.id}" names the unknown case "${scope}".`);
+        }
+      }
     }
     for (const group of step.persons ?? []) if (!(PERSON_GROUPS as readonly string[]).includes(group)) error("unknown-person-group", "step", step.id, `The step "${step.id}" has the unknown group of persons "${group}".`);
     if (!phases.has(step.phase)) error("unknown-phase", "step", step.id, `The step "${step.id}" has the unknown phase "${step.phase}".`);

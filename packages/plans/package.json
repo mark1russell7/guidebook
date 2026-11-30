@@ -66,6 +66,7 @@
   },
   "dependencies": {
     "@mark1russell7/collections": "^0.12.0",
-    "@mark1russell7/guidebook": "workspace:*"
+    "@mark1russell7/guidebook": "workspace:*",
+    "@mark1russell7/interval": "^0.1.1"
   }
 }

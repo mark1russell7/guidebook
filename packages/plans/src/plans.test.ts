@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "@mark1russell7/guidebook";
-import { HORIZONS, LADDER, PERSON_GROUPS, PHASES, PHASE_BOUNDS, RULE_KINDS, GRAPH_SCHEMA, chartOf, checkMasterChart, checkMasterGraph, masterChartOf, walkAnswer, walkBack, walkEnd, walkStart, checkCoverage, checkRules, checkSteps, commonSteps, coverageOf, phaseIn, phaseOf, phasesOf, personGroups, planMatrix, stepsFor } from "./index.ts";
-import type { Averted, ChartNode, Ladder, MasterGraph, PersonGroup, Rule, Step, Tab } from "./index.ts";
+import { HORIZONS, LADDER, PERSON_GROUPS, PHASES, PHASE_BOUNDS, RULE_KINDS, GRAPH_SCHEMA, chartOf, checkMasterChart, checkMasterGraph, masterChartOf, walkAnswer, walkBack, walkEnd, walkStart, checkCoverage, checkRules, checkSteps, commonSteps, coverageOf, phaseIn, phaseOf, phasesOf, personGroups, planMatrix, productOf, stepsFor, unitsOf } from "./index.ts";
+import type { Averted, ChartNode, CitedAverted, DerivedAverted, DerivedInput, UnreadAverted, Ladder, MasterGraph, PersonGroup, Rule, Step, Tab } from "./index.ts";
 
 const MIN = 60;
 const HOUR = 3600;
@@ -103,7 +103,7 @@ describe("stepsFor", () => {
   });
 
   it("keeps the averted shares of two steps with the same text, and the share of the first step for a cause of both", () => {
-    const share = (cause: string, value: number): Averted => ({ cause, value, low: value, high: value, source: "pd" });
+    const share = (cause: string, value: number): Averted => ({ cause, value, low: value, high: value, source: "pd", kind: "cited" });
     const first: Step = { ...step("a-go", "a", "P1", 1), do: "Go now.", averts: [share("x", 0.5)] };
     const second: Step = { ...step("b-go", "b", "P1", 1), do: "Go now.", averts: [share("x", 0.2), share("y", 0.3)] };
     expect(stepsFor([first, second], ["a", "b"], ["P1"])[0]?.averts).toEqual([share("x", 0.5), share("y", 0.3)]);
@@ -168,7 +168,7 @@ describe("checkSteps", () => {
   });
 
   it("finds a bad averted share, and examines the source of each share", () => {
-    const share = (cause: string, low: number, value: number, high: number, source = "pd"): Averted => ({ cause, value, low, high, source });
+    const share = (cause: string, low: number, value: number, high: number, source = "pd"): Averted => ({ cause, value, low, high, source , kind: "cited" });
     const steps = [
       { ...step("good", "a", "P0", 1), averts: [share("x", 0.4, 0.5, 0.6), share("y", 0, 0, 1)] },
       { ...step("order", "a", "P0", 2), averts: [share("x", 0.6, 0.5, 0.7)] },
@@ -542,5 +542,55 @@ describe("personGroups", () => {
   it("refuses an age that is not a whole number of months of 0 or more", () => {
     expect(() => personGroups({ ageMonths: -1 })).toThrow(RangeError);
     expect(() => personGroups({ ageMonths: 1.5 })).toThrow(RangeError);
+  });
+});
+
+describe("the provenance of the averted shares", () => {
+  const base: Step = { ...step("s", "a", "P0", 1), do: "Do it." };
+  const night: DerivedInput = { id: "night", text: "The share of the deaths at night.", value: 0.4, low: 0.3, high: 0.5, source: "pd" };
+  const effect: DerivedInput = { id: "effect", text: "The effect for each warned person.", value: 0.5, low: 0.25, high: 0.75, assumption: "No source gives it." };
+  const derived = (over: Partial<DerivedAverted> = {}): DerivedAverted => ({ kind: "derived", cause: "all", formula: "product", inputs: [night, effect], ...productOf([night, effect]), ...over });
+  const cited: CitedAverted = { kind: "cited", cause: "all", value: 0.1, low: 0.05, high: 0.2, source: "pd" };
+
+  const unread: UnreadAverted = { kind: "unread", cause: "all", missing: ["The share of the persons that the step warns."], inputs: [night] };
+
+  it("gives the product of the inputs, and an interval that contains the product of their ends", () => {
+    const product = productOf([night, effect]);
+    expect(product.value).toBeCloseTo(0.2, 15);
+    expect(product.low).toBeLessThanOrEqual(0.3 * 0.25);
+    expect(product.low).toBeCloseTo(0.075, 15);
+    expect(product.high).toBeGreaterThanOrEqual(0.5 * 0.75);
+    expect(product.high).toBeCloseTo(0.375, 15);
+  });
+
+  it("refuses a derived share that is not the product of its inputs, or that has no cited input", () => {
+    const steps = [
+      { ...base, id: "good", order: 1, averts: [derived()] },
+      { ...base, id: "off", order: 2, averts: [derived({ value: 0.3 })] },
+      { ...base, id: "uncited", order: 3, averts: [derived({ inputs: [effect], ...productOf([effect]) })] },
+      { ...base, id: "scope", order: 4, averts: [derived({ cases: ["met.nowhere"] })] },
+      { ...base, id: "prefix", order: 5, averts: [derived({ cases: ["met"] })] },
+      { ...base, id: "unread", order: 6, averts: [unread, { ...unread, cause: "x", missing: [] }, { ...unread, cause: "y", missing: [" "] }] },
+      { ...base, id: "scoped", order: 7, averts: [derived({ cases: ["met.tornado"] })] },
+    ] as unknown as Step[];
+    const codes = checkSteps(steps, [{ id: "pd", title: "PD", url: "https://example.org/", license: "us-public-domain", checked: "2026-11-30", by: "PD" }] as never, { phases: ["P0"], cases: ["met.tornado"] } as never).findings.map((f) => `${f.id}:${f.code}`);
+    expect(codes).toEqual(["off:bad-derived-share", "uncited:bad-derived-share", "scope:unknown-case", "prefix:unknown-case", "unread:bad-unread-share", "unread:bad-unread-share"]);
+  });
+
+  it("keeps the share of the higher provenance of a cause in a merge: cited, then derived, then unread", () => {
+    const merge = (one: Averted, two: Averted) => {
+      const first = { ...base, id: "a-go", on: "a", averts: [one] } as unknown as Step;
+      const second = { ...base, id: "b-go", on: "b", averts: [two] } as unknown as Step;
+      return stepsFor([first, second], ["a", "b"], ["P0"] as never)[0]?.averts;
+    };
+    expect(merge(derived(), cited)).toEqual([cited]);
+    expect(merge(cited, derived())).toEqual([cited]);
+    expect(merge(unread, derived())).toEqual([derived()]);
+    expect(merge(derived(), unread)).toEqual([derived()]);
+  });
+
+  it("makes a fact unit of each cited input of a derived or an unread share, and none of an assumption", () => {
+    expect(unitsOf([{ ...base, averts: [derived()] }]).map((unit) => unit.id)).toEqual(["s@pd", "s#all:night@pd"]);
+    expect(unitsOf([{ ...base, averts: [unread] }]).map((unit) => unit.id)).toEqual(["s@pd", "s#all:night@pd"]);
   });
 });

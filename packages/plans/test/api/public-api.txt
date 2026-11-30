@@ -6,6 +6,7 @@
 
 ## . (build/index.d.ts): names
 
+ALL_CAUSES: build/index.d.ts#ALL_CAUSES
 type Averted: build/index.d.ts#Averted
 COVERAGE_FINDING_CODES: build/index.d.ts#COVERAGE_FINDING_CODES
 type Cell: build/index.d.ts#Cell
@@ -13,9 +14,12 @@ type ChartAnswer: build/index.d.ts#ChartAnswer
 type ChartEdge: build/index.d.ts#ChartEdge
 type ChartNode: build/index.d.ts#ChartNode
 type ChartQuestion: build/index.d.ts#ChartQuestion
+type CitedAverted: build/index.d.ts#CitedAverted
 type CoverageFinding: build/index.d.ts#CoverageFinding
 type CoverageFindingCode: build/index.d.ts#CoverageFindingCode
 type CoverageOptions: build/index.d.ts#CoverageOptions
+type DerivedAverted: build/index.d.ts#DerivedAverted
+type DerivedInput: build/index.d.ts#DerivedInput
 GRAPH_SCHEMA: build/index.d.ts#GRAPH_SCHEMA
 type Gap: build/index.d.ts#Gap
 type GotoNode: build/index.d.ts#GotoNode
@@ -62,6 +66,7 @@ type StepFindingCode: build/index.d.ts#StepFindingCode
 type StepGateOptions: build/index.d.ts#StepGateOptions
 type StepsForOptions: build/index.d.ts#StepsForOptions
 type Tab: build/index.d.ts#Tab
+type UnreadAverted: build/index.d.ts#UnreadAverted
 type WalkEnd: build/index.d.ts#WalkEnd
 type WalkPhase: build/index.d.ts#WalkPhase
 type WalkState: build/index.d.ts#WalkState
@@ -80,6 +85,7 @@ phaseIn: build/index.d.ts#phaseIn
 phaseOf: build/index.d.ts#phaseOf
 phasesOf: build/index.d.ts#phasesOf
 planMatrix: build/index.d.ts#planMatrix
+productOf: build/index.d.ts#productOf
 stepsFor: build/index.d.ts#stepsFor
 unitsOf: build/index.d.ts#unitsOf
 walkAnswer: build/index.d.ts#walkAnswer
@@ -89,14 +95,11 @@ walkStart: build/index.d.ts#walkStart
 
 ## Declarations
 
+### build/index.d.ts#ALL_CAUSES
+export declare const ALL_CAUSES = "all";
+
 ### build/index.d.ts#Averted
-interface Averted {
-  readonly cause: string;
-  readonly value: number;
-  readonly low: number;
-  readonly high: number;
-  readonly source: SourceId;
-}
+type Averted = CitedAverted | DerivedAverted | UnreadAverted;
 
 ### build/index.d.ts#COVERAGE_FINDING_CODES
 export declare const COVERAGE_FINDING_CODES: readonly ["no-step", "marked-gap"];
@@ -133,6 +136,12 @@ interface ChartQuestion<P extends string = Phase> {
   readonly rules: readonly Rule<P>[];
 }
 
+### build/index.d.ts#CitedAverted
+interface CitedAverted extends AvertedScope, AvertedValue {
+  readonly kind: "cited";
+  readonly source: SourceId;
+}
+
 ### build/index.d.ts#CoverageFinding
 type CoverageFinding = Finding<CoverageFindingCode, "cell">;
 
@@ -145,6 +154,28 @@ interface CoverageOptions<P extends string> {
   readonly phases: readonly P[];
   readonly gaps?: readonly Gap<P>[];
 }
+
+### build/index.d.ts#DerivedAverted
+interface DerivedAverted extends AvertedScope, AvertedValue {
+  readonly kind: "derived";
+  readonly formula: "product";
+  readonly inputs: readonly DerivedInput[];
+}
+
+### build/index.d.ts#DerivedInput
+type DerivedInput = {
+  readonly id: string;
+  readonly text: string;
+  readonly value: number;
+  readonly low: number;
+  readonly high: number;
+} & ({
+  readonly source: SourceId;
+  readonly assumption?: never;
+} | {
+  readonly assumption: string;
+  readonly source?: never;
+});
 
 ### build/index.d.ts#GRAPH_SCHEMA
 export declare const GRAPH_SCHEMA = "guidebook-graph/2";
@@ -341,7 +372,7 @@ export declare const SOCIETY_STATES: readonly ["works", "partly", "none"];
 export declare const SOCIETY_TITLES: Readonly<Record<Society, string>>;
 
 ### build/index.d.ts#STEP_FINDING_CODES
-export declare const STEP_FINDING_CODES: readonly ["duplicate-id", "empty-text", "no-source", "number-without-source", "empty-reasoning", "missing-source", "use-refused", "unknown-phase", "bad-order", "duplicate-order", "unmarked-gap", "gap-with-steps", "duplicate-gap", "empty-reason", "unknown-person-group", "bad-averted-share"];
+export declare const STEP_FINDING_CODES: readonly ["duplicate-id", "empty-text", "no-source", "number-without-source", "empty-reasoning", "missing-source", "use-refused", "unknown-phase", "bad-order", "duplicate-order", "unmarked-gap", "gap-with-steps", "duplicate-gap", "empty-reason", "unknown-person-group", "bad-averted-share", "bad-derived-share", "bad-unread-share", "unknown-case"];
 
 ### build/index.d.ts#SignalNode
 interface SignalNode {
@@ -381,6 +412,7 @@ type StepFindingCode = (typeof STEP_FINDING_CODES)[number];
 ### build/index.d.ts#StepGateOptions
 interface StepGateOptions<P extends string> extends UseContext {
   readonly phases: readonly P[];
+  readonly cases?: readonly string[];
   readonly on?: readonly string[];
   readonly gaps?: readonly Gap<P>[];
 }
@@ -397,6 +429,13 @@ interface Tab<P extends string = Phase> {
   readonly keys: readonly string[];
   readonly phases: readonly P[];
   readonly pages?: number;
+}
+
+### build/index.d.ts#UnreadAverted
+interface UnreadAverted extends AvertedScope {
+  readonly kind: "unread";
+  readonly missing: readonly string[];
+  readonly inputs?: readonly DerivedInput[];
 }
 
 ### build/index.d.ts#WalkEnd
@@ -468,6 +507,9 @@ export declare function phasesOf<P extends string>(ladder: Ladder<P>): readonly 
 
 ### build/index.d.ts#planMatrix
 export declare function planMatrix<P extends string>(library: readonly Step<P>[], gaps: readonly Gap<P>[], on: readonly string[], phases: readonly P[]): readonly (readonly Cell<P>[])[];
+
+### build/index.d.ts#productOf
+export declare function productOf(inputs: readonly DerivedInput[]): AvertedValue;
 
 ### build/index.d.ts#stepsFor
 export declare function stepsFor<P extends string>(library: readonly Step<P>[], on: readonly string[], phases: readonly P[], options?: StepsForOptions): readonly Step<P>[];

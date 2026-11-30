@@ -297,6 +297,9 @@ importers:
       '@mark1russell7/guidebook':
         specifier: workspace:*
         version: link:../guidebook
+      '@mark1russell7/interval':
+        specifier: ^0.1.1
+        version: 0.1.1
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.0.0
@@ -765,6 +768,10 @@ packages:
 
   '@mark1russell7/files@0.0.9':
     resolution: {integrity: sha512-oW5FtKnNhK9DrpraHSkeFr2XQkGFOihc2smAkoyrFbee8gJUgObmv6DxYSvq1fn8HRjFrbBQl710PrUWLdyojQ==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/interval@0.1.1':
+    resolution: {integrity: sha512-krKn7z8FCan1pw8ae3tlzyBSZKxyN935tIpBaQwAwn5N8eJyRK52kDKdxac0BBT3rflecm701hswW+IW5mjhzw==}
     engines: {node: '>=22'}
 
   '@mark1russell7/optional@1.5.1':
@@ -2369,6 +2376,8 @@ snapshots:
   '@mark1russell7/files@0.0.3': {}
 
   '@mark1russell7/files@0.0.9': {}
+
+  '@mark1russell7/interval@0.1.1': {}
 
   '@mark1russell7/optional@1.5.1': {}
 
