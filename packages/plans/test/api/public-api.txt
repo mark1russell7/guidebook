@@ -6,16 +6,26 @@
 
 ## . (build/index.d.ts): names
 
+ALL_CAUSES: build/index.d.ts#ALL_CAUSES
 type Averted: build/index.d.ts#Averted
 COVERAGE_FINDING_CODES: build/index.d.ts#COVERAGE_FINDING_CODES
+COVER_FINDING_CODES: build/index.d.ts#COVER_FINDING_CODES
 type Cell: build/index.d.ts#Cell
 type ChartAnswer: build/index.d.ts#ChartAnswer
 type ChartEdge: build/index.d.ts#ChartEdge
 type ChartNode: build/index.d.ts#ChartNode
 type ChartQuestion: build/index.d.ts#ChartQuestion
+type CitedAverted: build/index.d.ts#CitedAverted
+type CoverCell: build/index.d.ts#CoverCell
+type CoverFinding: build/index.d.ts#CoverFinding
+type CoverFindingCode: build/index.d.ts#CoverFindingCode
+type CoverMark: build/index.d.ts#CoverMark
+type CoverOptions: build/index.d.ts#CoverOptions
 type CoverageFinding: build/index.d.ts#CoverageFinding
 type CoverageFindingCode: build/index.d.ts#CoverageFindingCode
 type CoverageOptions: build/index.d.ts#CoverageOptions
+type DerivedAverted: build/index.d.ts#DerivedAverted
+type DerivedInput: build/index.d.ts#DerivedInput
 GRAPH_SCHEMA: build/index.d.ts#GRAPH_SCHEMA
 type Gap: build/index.d.ts#Gap
 type GotoNode: build/index.d.ts#GotoNode
@@ -26,6 +36,8 @@ type IndexEntry: build/index.d.ts#IndexEntry
 type KeyCoverage: build/index.d.ts#KeyCoverage
 LADDER: build/index.d.ts#LADDER
 type Ladder: build/index.d.ts#Ladder
+type Lens: build/index.d.ts#Lens
+type LensCount: build/index.d.ts#LensCount
 MASTER_FINDING_CODES: build/index.d.ts#MASTER_FINDING_CODES
 type MasterChart: build/index.d.ts#MasterChart
 type MasterFinding: build/index.d.ts#MasterFinding
@@ -62,25 +74,32 @@ type StepFindingCode: build/index.d.ts#StepFindingCode
 type StepGateOptions: build/index.d.ts#StepGateOptions
 type StepsForOptions: build/index.d.ts#StepsForOptions
 type Tab: build/index.d.ts#Tab
+type UnreadAverted: build/index.d.ts#UnreadAverted
 type WalkEnd: build/index.d.ts#WalkEnd
 type WalkPhase: build/index.d.ts#WalkPhase
 type WalkState: build/index.d.ts#WalkState
 type WalkStep: build/index.d.ts#WalkStep
 chartOf: build/index.d.ts#chartOf
+checkCover: build/index.d.ts#checkCover
+checkCoverLimits: build/index.d.ts#checkCoverLimits
 checkCoverage: build/index.d.ts#checkCoverage
 checkMasterChart: build/index.d.ts#checkMasterChart
 checkMasterGraph: build/index.d.ts#checkMasterGraph
 checkRules: build/index.d.ts#checkRules
 checkSteps: build/index.d.ts#checkSteps
 commonSteps: build/index.d.ts#commonSteps
+coverGrid: build/index.d.ts#coverGrid
 coverageOf: build/index.d.ts#coverageOf
+lensCounts: build/index.d.ts#lensCounts
 masterChartOf: build/index.d.ts#masterChartOf
 personGroups: build/index.d.ts#personGroups
 phaseIn: build/index.d.ts#phaseIn
 phaseOf: build/index.d.ts#phaseOf
 phasesOf: build/index.d.ts#phasesOf
 planMatrix: build/index.d.ts#planMatrix
+productOf: build/index.d.ts#productOf
 stepsFor: build/index.d.ts#stepsFor
+stepsLens: build/index.d.ts#stepsLens
 unitsOf: build/index.d.ts#unitsOf
 walkAnswer: build/index.d.ts#walkAnswer
 walkBack: build/index.d.ts#walkBack
@@ -89,17 +108,17 @@ walkStart: build/index.d.ts#walkStart
 
 ## Declarations
 
+### build/index.d.ts#ALL_CAUSES
+export declare const ALL_CAUSES = "all";
+
 ### build/index.d.ts#Averted
-interface Averted {
-  readonly cause: string;
-  readonly value: number;
-  readonly low: number;
-  readonly high: number;
-  readonly source: SourceId;
-}
+type Averted = CitedAverted | DerivedAverted | UnreadAverted;
 
 ### build/index.d.ts#COVERAGE_FINDING_CODES
 export declare const COVERAGE_FINDING_CODES: readonly ["no-step", "marked-gap"];
+
+### build/index.d.ts#COVER_FINDING_CODES
+export declare const COVER_FINDING_CODES: readonly ["no-cover", "marked-gap", "over-limit", "duplicate-lens"];
 
 ### build/index.d.ts#Cell
 interface Cell<P extends string = Phase> {
@@ -133,6 +152,43 @@ interface ChartQuestion<P extends string = Phase> {
   readonly rules: readonly Rule<P>[];
 }
 
+### build/index.d.ts#CitedAverted
+interface CitedAverted extends AvertedScope, AvertedValue {
+  readonly kind: "cited";
+  readonly source: SourceId;
+}
+
+### build/index.d.ts#CoverCell
+interface CoverCell<K extends string = string, P extends string = string> {
+  readonly key: K;
+  readonly phase: P;
+  readonly lens: string;
+  readonly by: readonly string[];
+  readonly mark?: CoverMark<K, P> | undefined;
+}
+
+### build/index.d.ts#CoverFinding
+type CoverFinding = Finding<CoverFindingCode, "cell" | "lens">;
+
+### build/index.d.ts#CoverFindingCode
+type CoverFindingCode = (typeof COVER_FINDING_CODES)[number];
+
+### build/index.d.ts#CoverMark
+interface CoverMark<K extends string = string, P extends string = string> {
+  readonly key: K;
+  readonly phase: P;
+  readonly lens: string;
+  readonly why: string;
+}
+
+### build/index.d.ts#CoverOptions
+interface CoverOptions<K extends string = string, P extends string = string> {
+  readonly keys: readonly K[];
+  readonly phases: readonly P[];
+  readonly lenses: readonly Lens<K, P>[];
+  readonly marks?: readonly CoverMark<K, P>[] | undefined;
+}
+
 ### build/index.d.ts#CoverageFinding
 type CoverageFinding = Finding<CoverageFindingCode, "cell">;
 
@@ -145,6 +201,28 @@ interface CoverageOptions<P extends string> {
   readonly phases: readonly P[];
   readonly gaps?: readonly Gap<P>[];
 }
+
+### build/index.d.ts#DerivedAverted
+interface DerivedAverted extends AvertedScope, AvertedValue {
+  readonly kind: "derived";
+  readonly formula: "product";
+  readonly inputs: readonly DerivedInput[];
+}
+
+### build/index.d.ts#DerivedInput
+type DerivedInput = {
+  readonly id: string;
+  readonly text: string;
+  readonly value: number;
+  readonly low: number;
+  readonly high: number;
+} & ({
+  readonly source: SourceId;
+  readonly assumption?: never;
+} | {
+  readonly assumption: string;
+  readonly source?: never;
+});
 
 ### build/index.d.ts#GRAPH_SCHEMA
 export declare const GRAPH_SCHEMA = "guidebook-graph/2";
@@ -210,6 +288,21 @@ interface Ladder<P extends string = string> {
     readonly from: number;
   }[];
   readonly titles: Readonly<Record<P, string>>;
+}
+
+### build/index.d.ts#Lens
+interface Lens<K extends string = string, P extends string = string> {
+  readonly id: string;
+  readonly applies?: ((key: K, phase: P) => boolean) | undefined;
+  readonly cover: (key: K, phase: P) => readonly string[];
+}
+
+### build/index.d.ts#LensCount
+interface LensCount {
+  readonly lens: string;
+  readonly cells: number;
+  readonly covered: number;
+  readonly gaps: number;
 }
 
 ### build/index.d.ts#MASTER_FINDING_CODES
@@ -341,7 +434,7 @@ export declare const SOCIETY_STATES: readonly ["works", "partly", "none"];
 export declare const SOCIETY_TITLES: Readonly<Record<Society, string>>;
 
 ### build/index.d.ts#STEP_FINDING_CODES
-export declare const STEP_FINDING_CODES: readonly ["duplicate-id", "empty-text", "no-source", "number-without-source", "empty-reasoning", "missing-source", "use-refused", "unknown-phase", "bad-order", "duplicate-order", "unmarked-gap", "gap-with-steps", "duplicate-gap", "empty-reason", "unknown-person-group", "bad-averted-share"];
+export declare const STEP_FINDING_CODES: readonly ["duplicate-id", "empty-text", "no-source", "number-without-source", "empty-reasoning", "missing-source", "use-refused", "unknown-phase", "bad-order", "duplicate-order", "unmarked-gap", "gap-with-steps", "duplicate-gap", "empty-reason", "unknown-person-group", "bad-averted-share", "bad-derived-share", "bad-unread-share", "unknown-case"];
 
 ### build/index.d.ts#SignalNode
 interface SignalNode {
@@ -381,6 +474,7 @@ type StepFindingCode = (typeof STEP_FINDING_CODES)[number];
 ### build/index.d.ts#StepGateOptions
 interface StepGateOptions<P extends string> extends UseContext {
   readonly phases: readonly P[];
+  readonly cases?: readonly string[];
   readonly on?: readonly string[];
   readonly gaps?: readonly Gap<P>[];
 }
@@ -397,6 +491,13 @@ interface Tab<P extends string = Phase> {
   readonly keys: readonly string[];
   readonly phases: readonly P[];
   readonly pages?: number;
+}
+
+### build/index.d.ts#UnreadAverted
+interface UnreadAverted extends AvertedScope {
+  readonly kind: "unread";
+  readonly missing: readonly string[];
+  readonly inputs?: readonly DerivedInput[];
 }
 
 ### build/index.d.ts#WalkEnd
@@ -430,6 +531,12 @@ interface WalkStep {
 ### build/index.d.ts#chartOf
 export declare function chartOf<P extends string>(rules: readonly Rule<P>[]): readonly ChartQuestion<P>[];
 
+### build/index.d.ts#checkCover
+export declare function checkCover<K extends string, P extends string>(options: CoverOptions<K, P>): GateResult<CoverFinding>;
+
+### build/index.d.ts#checkCoverLimits
+export declare function checkCoverLimits(cells: readonly CoverCell[], limits: Readonly<Record<string, number>>): GateResult<CoverFinding>;
+
 ### build/index.d.ts#checkCoverage
 export declare function checkCoverage<P extends string>(steps: readonly Step<P>[], options: CoverageOptions<P>): GateResult<CoverageFinding>;
 
@@ -448,8 +555,14 @@ export declare function checkSteps<P extends string>(steps: readonly Step<P>[], 
 ### build/index.d.ts#commonSteps
 export declare function commonSteps<P extends string>(library: readonly Step<P>[], on: readonly string[]): readonly Step<P>[];
 
+### build/index.d.ts#coverGrid
+export declare function coverGrid<K extends string, P extends string>(options: CoverOptions<K, P>): readonly CoverCell<K, P>[];
+
 ### build/index.d.ts#coverageOf
 export declare function coverageOf<P extends string>(steps: readonly Step<P>[], on: readonly string[], phases: readonly P[]): readonly KeyCoverage<P>[];
+
+### build/index.d.ts#lensCounts
+export declare function lensCounts(cells: readonly CoverCell[], lenses: readonly string[]): readonly LensCount[];
 
 ### build/index.d.ts#masterChartOf
 export declare function masterChartOf<P extends string>(nodes: readonly ChartNode[], tabs: readonly Tab<P>[]): MasterChart<P>;
@@ -469,8 +582,14 @@ export declare function phasesOf<P extends string>(ladder: Ladder<P>): readonly 
 ### build/index.d.ts#planMatrix
 export declare function planMatrix<P extends string>(library: readonly Step<P>[], gaps: readonly Gap<P>[], on: readonly string[], phases: readonly P[]): readonly (readonly Cell<P>[])[];
 
+### build/index.d.ts#productOf
+export declare function productOf(inputs: readonly DerivedInput[]): AvertedValue;
+
 ### build/index.d.ts#stepsFor
 export declare function stepsFor<P extends string>(library: readonly Step<P>[], on: readonly string[], phases: readonly P[], options?: StepsForOptions): readonly Step<P>[];
+
+### build/index.d.ts#stepsLens
+export declare function stepsLens<P extends string>(steps: readonly Step<P>[], id?: string): Lens<string, P>;
 
 ### build/index.d.ts#unitsOf
 export declare function unitsOf<P extends string>(steps: readonly Step<P>[]): readonly CitedUnit[];

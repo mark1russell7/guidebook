@@ -5,7 +5,7 @@ import { bytesOf, checkCatalog, checkLinks, kiwixKeyOf } from "@mark1russell7/gu
 import { checkTopics, printOrder } from "@mark1russell7/guidebook-topics";
 import { HORIZONS, PHASES, checkCoverage, checkSteps, planMatrix, stepsFor, chartOf, checkMasterGraph, checkRules, masterChartOf, walkAnswer, walkStart } from "@mark1russell7/guidebook-plans";
 import { Linter, loadConfig } from "@mark1russell7/ste-lint";
-import type { WalkState } from "@mark1russell7/guidebook-plans";
+import type { Averted, WalkState } from "@mark1russell7/guidebook-plans";
 import { evaluate, parse, space } from "@mark1russell7/vex";
 import { NumDomain } from "@mark1russell7/vex-domains";
 import { describe, expect, it } from "vitest";
@@ -16,7 +16,7 @@ import { AREAS, BUNDLES, LINKS, CATALOG_TAB, GRAPH, HAZARDS, BUNDLE_LEVELS, CASE
 
 const ALL_CASES = [...CASES, ...MORE_CASES];
 const KEYS = [...ALL_CASES, ...CUTS, SOCIETY_KEY];
-const AT = "2026-11-29";
+const AT = "2026-12-01";
 const FULL = ["ready", "warned", "P0", "P1", "P2", "P3"] as const;
 
 describe("the source gate", () => {
@@ -49,7 +49,7 @@ describe("the source gate", () => {
   });
 
   it("uses each source in a step, an averted share, a bundle, a link or a unit", () => {
-    const cited = new Set([...STEPS.flatMap((step) => step.sources), ...STEPS.flatMap((step) => (step.averts ?? []).map((share) => share.source)), ...BUNDLES.map((bundle) => bundle.source), ...LINKS.map((link) => link.source), ...MEDIA_UNITS.map((unit) => unit.source), ...TOPIC_UNITS.map((unit) => unit.source), ...TAB_UNITS.map((unit) => unit.source)]);
+    const cited = new Set([...STEPS.flatMap((step) => step.sources), ...STEPS.flatMap((step) => (step.averts ?? []).flatMap((share) => [...(share.kind === "cited" ? [share.source] : []), ...(share.kind === "cited" ? [] : (share.inputs ?? []).flatMap((input) => (input.source === undefined ? [] : [input.source])))])), ...BUNDLES.map((bundle) => bundle.source), ...LINKS.map((link) => link.source), ...MEDIA_UNITS.map((unit) => unit.source), ...TOPIC_UNITS.map((unit) => unit.source), ...TAB_UNITS.map((unit) => unit.source)]);
     expect(SOURCES.map((source) => source.id).filter((id) => !cited.has(id))).toEqual([]);
   });
 });
@@ -158,7 +158,9 @@ describe("the tab units", () => {
     expect(signature.length).toBeGreaterThan(0);
     const sourceOf = (id: string) => SOURCES.find((source) => source.id === id);
     const hostOf = (url: string | undefined) => (url !== undefined && URL.canParse(url) ? new URL(url).hostname : "");
-    const official = (url: string | undefined) => hosts.some((host) => hostOf(url) === host || hostOf(url).endsWith(`.${host}`));
+    // A capture of a federal web archive counts when the address that it captured is on an official host.
+    const captured = (url: string | undefined) => /^https:\/\/webarchive\.library\.unt\.edu\/web\/\d{14}(?:id_)?\/(https?:\/\/.+)$/.exec(url ?? "")?.[1] ?? url;
+    const official = (url: string | undefined) => hosts.some((host) => hostOf(captured(url)) === host || hostOf(captured(url)).endsWith(`.${host}`));
     expect(signature.filter((unit) => sourceOf(unit.source)?.license !== "us-public-domain" || !official(sourceOf(unit.source)?.url)).map((unit) => unit.id)).toEqual([]);
   });
 
@@ -175,7 +177,7 @@ describe("the step gate", () => {
     expect(CASES.filter((key) => (MORE_CASES as readonly string[]).includes(key))).toEqual([]);
   });
 
-  const result = checkSteps(STEPS, SOURCES, { phases: PHASES, on: KEYS, gaps: GAPS, commercial: true });
+  const result = checkSteps(STEPS, SOURCES, { phases: PHASES, on: KEYS, gaps: GAPS, cases: ALL_CASES, commercial: true });
 
   /** This function examines a condition over the live keys: each key of the library, the keys of `stopped` stopped for `hours` hours. */
   const holds = (when: string, on: string, stopped: readonly string[], hours?: number) => {
@@ -499,7 +501,8 @@ describe("the averted shares of the steps", () => {
 
   it("cites a known source for each share", () => {
     const known = new Set(SOURCES.map((source) => source.id));
-    const lost = Object.values(STEP_AVERTS).flat().filter((share) => !known.has(share.source));
+    const cited = (share: Averted): readonly (string | undefined)[] => (share.kind === "cited" ? [share.source] : (share.inputs ?? []).map((input) => input.source));
+    const lost = Object.values(STEP_AVERTS).flat().filter((share) => cited(share).some((id) => id !== undefined && !known.has(id)));
     expect(lost).toEqual([]);
   });
 });

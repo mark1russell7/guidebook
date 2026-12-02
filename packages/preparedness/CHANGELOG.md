@@ -1,0 +1,87 @@
+# @mark1russell7/guidebook-preparedness
+
+## 0.9.4
+
+### Patch Changes
+
+- de75ebb: The averted shares of the devices and the weather radio get two cited inputs: the deaths of the Texas winter storm of 2021 from a worse illness (an upper bound), and the injury odds of a radio warning in the Alabama tornadoes of 2011. The shares stay unread.
+
+## 0.9.3
+
+### Patch Changes
+
+- Updated dependencies [ceefd0f]
+  - @mark1russell7/guidebook-library@0.10.3
+
+## 0.9.2
+
+### Patch Changes
+
+- Updated dependencies [6f86176]
+  - @mark1russell7/guidebook-plans@0.5.2
+
+## 0.9.1
+
+### Patch Changes
+
+- da3cc3b: The averted share of the weather radio keeps the night share of the tornado deaths as a cited input (Ashley and others, 2008). The share stays unread: two factors have no read.
+- Updated dependencies [0f5fa52]
+  - @mark1russell7/guidebook-plans@0.5.1
+
+## 0.9.0
+
+### Minor Changes
+
+- c0d77bc: Each averted share has a provenance in the field `kind`. This change breaks the API, so the version before 1.0.0 gets a MINOR raise.
+  
+  - A `cited` share is a fact of its source.
+  - A `derived` share is the product of its inputs. Each input has a source or an assumption, and at least one input has a source. Its interval is the product of the intervals of the inputs.
+  - An `unread` share has no value. It names each missing factor, and it can keep the inputs that have a read.
+  - An averted share can name the hazard cases where it applies (`cases`). The cause `all` is all the harm of a case.
+  - For one cause, the merge of two steps keeps a cited share first, then a derived share, then an unread share.
+  - The step gate gives `bad-derived-share`, `bad-unread-share` and `unknown-case`.
+  - The preparedness data gives unread shares for the flashlights, the cooler, the devices and the weather radio, each with its missing factors.
+
+### Patch Changes
+
+- Updated dependencies [c0d77bc]
+  - @mark1russell7/guidebook-plans@0.5.0
+
+## 0.8.11
+
+### Patch Changes
+
+- 59b5016: The step `power.grid.ready.co-alarms` uses the item `protection.co-alarm` of the supply catalog. A planner can then ask if the home has CO alarms.
+
+## 0.8.10
+
+### Patch Changes
+
+- Updated dependencies [7c1859c]
+  - @mark1russell7/guidebook@0.11.2
+  - @mark1russell7/guidebook-library@0.10.2
+  - @mark1russell7/guidebook-plans@0.4.5
+  - @mark1russell7/guidebook-topics@0.2.5
+
+## 0.8.9
+
+### Patch Changes
+
+- b55fc3e: The tab security has 18 new units on the heat of a camp. They cover fires, stoves, heaters, generators, engines, exhaust, nets and the daily cycle of heat.
+  
+  - The source is ATTP 3-34.39, Camouflage, Concealment, and Decoys (2010). Its cover says "Approved for public release; distribution is unlimited". ATP 3-37.34 superseded it, and ATP 3-37.34 is not public.
+  - The copy is the file of armypubs.army.mil in the federal web archive of the UNT Libraries.
+  - The test of the signature units accepts a capture of that archive when the captured address is on an official host.
+  
+  The version is a PATCH: before 1.0.0, a backward-compatible feature raises PATCH.
+
+## 0.8.8
+
+### Patch Changes
+
+- 468ae03: An automated dependency update changes the shipped files, so this PATCH ships them.
+- Updated dependencies [468ae03]
+  - @mark1russell7/guidebook@0.11.1
+  - @mark1russell7/guidebook-library@0.10.1
+  - @mark1russell7/guidebook-plans@0.4.4
+  - @mark1russell7/guidebook-topics@0.2.4

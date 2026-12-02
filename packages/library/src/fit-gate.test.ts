@@ -1,18 +1,11 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BANDWIDTH_LAW, ROOFLINE_LAW, fitAgrees } from "./index.ts";
-import type { ModelBundle, SpeedLaw, SpeedRun } from "./index.ts";
+import { BANDWIDTH_LAW, CI_SPEED_RUNS, ROOFLINE_LAW, fitAgrees } from "./index.ts";
+import type { CiSpeedRun, ModelBundle, SpeedLaw } from "./index.ts";
 
-/** One decode test of a speed run of a 0.5B model on a CI runner: the run id, the runner and the measured values. */
-interface FixtureRow extends SpeedRun {
-  readonly run: string;
-  readonly device: string;
-}
-
-const rows = JSON.parse(readFileSync(new URL("../test/fixtures/speed-runs.json", import.meta.url), "utf8")) as FixtureRow[];
+const rows = CI_SPEED_RUNS;
 
 /** This function gives a model bundle with the runs of the rows, without the run id and the runner. */
-function bundleOf(runs: readonly FixtureRow[]): ModelBundle {
+function bundleOf(runs: readonly CiSpeedRun[]): ModelBundle {
   return {
     id: "qwen2.5-0.5b",
     title: "Qwen2.5 0.5B Instruct",

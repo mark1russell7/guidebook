@@ -85,7 +85,8 @@ function runProblem(run: SpeedRun): string | undefined {
   if (run.promptTokensPerSecond !== undefined && !positive(run.promptTokensPerSecond)) return "a prompt speed that is not more than 0";
   if (!positive(run.bandwidth)) return "a bandwidth that is not more than 0";
   if (!positiveWhole(run.threads)) return "a count of threads that is not a whole number more than 0";
-  if (!positiveWhole(run.promptTokens)) return "a count of prompt tokens that is not a whole number more than 0";
+  // A decode test, for example the test `tg` of llama-bench, has no prompt, so 0 prompt tokens is a valid count.
+  if (!(Number.isSafeInteger(run.promptTokens) && run.promptTokens >= 0)) return "a count of prompt tokens that is not a whole number of 0 or more";
   if (run.cpu.trim() === "") return "no CPU";
   if (run.tool.trim() === "") return "no tool";
   return undefined;

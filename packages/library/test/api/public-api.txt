@@ -11,8 +11,10 @@ type AnswerPrompt: build/index.d.ts#AnswerPrompt
 type AnswerState: build/index.d.ts#AnswerState
 BANDWIDTH_LAW: build/index.d.ts#BANDWIDTH_LAW
 type Bundle: build/index.d.ts#Bundle
+CI_SPEED_RUNS: build/index.d.ts#CI_SPEED_RUNS
 type CatalogOptions: build/index.d.ts#CatalogOptions
 type CheckedAnswer: build/index.d.ts#CheckedAnswer
+type CiSpeedRun: build/index.d.ts#CiSpeedRun
 type CopiesInput: build/index.d.ts#CopiesInput
 type CopiesOptions: build/index.d.ts#CopiesOptions
 type CopiesQuery: build/index.d.ts#CopiesQuery
@@ -61,6 +63,7 @@ ROOFLINE_LAW: build/index.d.ts#ROOFLINE_LAW
 type ReleaseCode: build/index.d.ts#ReleaseCode
 type ReleaseFinding: build/index.d.ts#ReleaseFinding
 type ReleaseOptions: build/index.d.ts#ReleaseOptions
+SAMPLE_MODEL: build/index.d.ts#SAMPLE_MODEL
 type ShownAnswer: build/index.d.ts#ShownAnswer
 type SpeedEstimate: build/index.d.ts#SpeedEstimate
 type SpeedLaw: build/index.d.ts#SpeedLaw
@@ -124,6 +127,9 @@ interface Bundle {
   readonly url?: string;
 }
 
+### build/index.d.ts#CI_SPEED_RUNS
+export declare const CI_SPEED_RUNS: readonly CiSpeedRun[];
+
 ### build/index.d.ts#CatalogOptions
 interface CatalogOptions extends UseContext {
   readonly sources?: readonly Source[];
@@ -136,6 +142,12 @@ interface CheckedAnswer {
   readonly text: string;
   readonly cited: readonly string[];
   readonly unknown: readonly string[];
+}
+
+### build/index.d.ts#CiSpeedRun
+interface CiSpeedRun extends SpeedRun {
+  readonly run: string;
+  readonly device: string;
 }
 
 ### build/index.d.ts#CopiesInput
@@ -418,6 +430,9 @@ interface ReleaseOptions {
   readonly at: IsoDate;
   readonly maxAgeDays?: number;
 }
+
+### build/index.d.ts#SAMPLE_MODEL
+export declare const SAMPLE_MODEL: ModelBundle;
 
 ### build/index.d.ts#ShownAnswer
 interface ShownAnswer {

@@ -2,6 +2,7 @@
 
 import { resultOf } from "@mark1russell7/guidebook";
 import type { Finding, GateResult } from "@mark1russell7/guidebook";
+import type { Lens } from "./cover.ts";
 import { planMatrix, type Gap, type Step } from "./steps.ts";
 
 /** The horizons of a plan: the phases from the first 5 minutes to 5 years. The coverage gate examines them by default. */
@@ -61,4 +62,13 @@ export function checkCoverage<P extends string>(steps: readonly Step<P>[], optio
     }
   }
   return resultOf(out);
+}
+
+/**
+ * This function gives the lens of the steps of a library for the cover grid. Since 0.5.2.
+ * The steps with the key and the phase of a cell cover the cell.
+ * `checkCoverage` examines the same cells with this lens alone.
+ */
+export function stepsLens<P extends string>(steps: readonly Step<P>[], id = "steps"): Lens<string, P> {
+  return { id, cover: (key, phase) => steps.filter((step) => step.on === key && step.phase === phase).map((step) => step.id) };
 }
