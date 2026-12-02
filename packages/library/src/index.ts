@@ -9,6 +9,8 @@ export { BANDWIDTH_LAW, FIT_STATES, ROOFLINE_LAW, fitAgrees, fitModels, speedOf 
 export type { Device, Fit, FitOptions, FitState, SpeedEstimate, SpeedLaw } from "./fit.ts";
 export { MODEL_CODES, MODEL_FORMATS, checkModels, isModelBundle } from "./model.ts";
 export type { ModelBundle, ModelCode, ModelFacts, ModelFinding, ModelFormat, ModelOptions, SpeedRun } from "./model.ts";
+export { CI_SPEED_RUNS, SAMPLE_MODEL } from "./sample.ts";
+export type { CiSpeedRun } from "./sample.ts";
 export { LIBRARY_CODES, checkCatalog, checkCopies, checkLinks } from "./check.ts";
 export type { CatalogOptions, CopiesOptions, LibraryCode, LibraryFinding, LinksOptions } from "./check.ts";
 export { GAP_CODES, bytesOf, checksDue, copyStates } from "./copies.ts";
