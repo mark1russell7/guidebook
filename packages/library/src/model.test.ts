@@ -54,6 +54,15 @@ describe("checkModels", () => {
     expect(findings.every((finding) => finding.record === "model" && finding.id === "small")).toBe(true);
   });
 
+  it("accepts a decode test with 0 prompt tokens, and finds a count that is not a whole number of 0 or more", () => {
+    const runs: SpeedRun[] = [{ ...run, promptTokens: 0 }, { ...run, promptTokens: -1 }, { ...run, promptTokens: 2.5 }];
+    const findings = checkModels([{ ...small, model: { ...small.model, runs } }]);
+    expect(findings.map((finding) => finding.message)).toEqual([
+      'The run 1 of the model "small" has a count of prompt tokens that is not a whole number of 0 or more.',
+      'The run 2 of the model "small" has a count of prompt tokens that is not a whole number of 0 or more.',
+    ]);
+  });
+
   it("refuses a date of the check that is not a date", () => {
     expect(() => checkModels([small], { at: "soon" })).toThrow(RangeError);
   });
