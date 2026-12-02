@@ -12,7 +12,7 @@ The core and the plans add-on name no topic. This package is the first topic.
 
 | Name | What it is |
 | --- | --- |
-| `SOURCES` | The 285 sources. The 126 sources of the steps are 109 pages in the US public domain, 8 pages of the UK Government under the Open Government Licence v3.0 and 9 other pages. The 9 other pages are 3 pages of the Finnish 72 hours guidance, 2 pages of the Swedish civil defence agency and 4 pages of medical and extension groups. A step is a summary of its sources, not a quote. The bundles have 6 sources, and the rates of the media have 3 sources. |
+| `SOURCES` | The 287 sources. The 126 sources of the steps are 109 pages in the US public domain, 8 pages of the UK Government under the Open Government Licence v3.0 and 9 other pages. The 9 other pages are 3 pages of the Finnish 72 hours guidance, 2 pages of the Swedish civil defence agency and 4 pages of medical and extension groups. A step is a summary of its sources, not a quote. The bundles have 6 sources, and the rates of the media have 3 sources. |
 | `CASE_STEPS` | The steps of the 12 cases and of the 14 more cases |
 | `CUT_STEPS` | The steps of the 12 cuts |
 | `STEPS` | All the steps |
