@@ -26,6 +26,7 @@ export function tabsOf(cases: readonly string[], cuts: readonly string[]): reado
     { id: "group", title: "Contact, the group and trade", keys: ["phone.network", "network.access", "cash.retail", "society.services"], phases: ALL, pages: 6 },
     { id: "long-term", title: "The long term: 5 weeks to 5 years", keys: cuts, phases: ["P3", "P4", "P5"], pages: 10 },
     { id: "catalog", title: "The hazard catalog", keys: cases, phases: ALL, pages: 15 },
+    { id: "skills", title: "The skill sheets", keys: [], phases: [], pages: 26 },
     { id: "appendices", title: "The appendices", keys: [], phases: [], pages: 40 },
   ];
 }
@@ -85,7 +86,8 @@ export const MASTER: readonly ChartNode[] = [
       { label: "Food", next: "to-food" },
       { label: "Contact, money or trade", next: "to-group" },
       { label: "A plan from week 5, or a life on your land", next: "to-long" },
-      { label: "A skill or a fact", next: "to-appendices" },
+      { label: "A skill: fire, tools, power, radio, the land, or a repair", next: "to-skills" },
+      { label: "A fact or a number", next: "to-appendices" },
     ],
   },
 
@@ -102,5 +104,6 @@ export const MASTER: readonly ChartNode[] = [
   { id: "to-health", kind: "goto", text: "Go to the tab: health and medicine.", tab: "health" },
   { id: "to-food", kind: "goto", text: "Go to the tab: food.", tab: "food" },
   { id: "to-group", kind: "goto", text: "Go to the tab: contact, the group and trade.", tab: "group" },
+  { id: "to-skills", kind: "goto", text: "Go to the skill sheets.", tab: "skills" },
   { id: "to-appendices", kind: "goto", text: "Go to the appendices.", tab: "appendices" },
 ];
