@@ -43,6 +43,11 @@ export interface CitedUnit {
   readonly source: SourceId;
   /** The place of the text in the source, for example a section or a page. */
   readonly locator?: string;
+  /**
+   * The address of the cited page inside the source, with `https:` or `http:`, for example one article of an encyclopedia.
+   * Its host is the host of the source. A citation gives this address when the unit has it, else the address of the source.
+   */
+  readonly url?: string;
   /** The date of the last quote check that found the text in the source. Only a quote has it. `markChecked` sets it. */
   readonly checked?: IsoDate;
 }
@@ -56,4 +61,9 @@ export function creditOf(source: Source): string {
   const name = source.by === undefined || source.by === source.title ? source.title : `${source.by}: ${source.title}`;
   const license = rule.url === "" ? rule.title : `${rule.title} (${rule.url})`;
   return `${name}. ${source.url}. ${license}. Checked ${source.checked}.`;
+}
+
+/** This function gives the address that a citation of the unit links to: the cited page of the unit, else the address of its source. */
+export function citedUrl(unit: CitedUnit, source: Source): string {
+  return unit.url ?? source.url;
 }
