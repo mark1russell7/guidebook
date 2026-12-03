@@ -48,6 +48,16 @@ describe("the source gate", () => {
     expect(readme).toContain(line);
   });
 
+  it("gives each unit of Wikipedia the address of the article that its locator names", () => {
+    // A citation links to the article, not to the home page of Wikipedia. The article is the text of the locator before its first ", " or " (revision".
+    const article = (locator: string): string => locator.replace(/ \(revision \d+\)$/u, "").split(", ")[0]!;
+    const address = (title: string): string => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(" ", "_")).replaceAll("%2C", ",").replaceAll("%2F", "/").replaceAll("%3A", ":")}`;
+    const wiki = [...TOPIC_UNITS, ...TAB_UNITS, ...MEDIA_UNITS].filter((unit) => unit.source === "wikipedia-en");
+    expect(wiki.length).toBeGreaterThanOrEqual(317);
+    expect(wiki.filter((unit) => unit.locator === undefined || unit.url !== address(article(unit.locator))).map((unit) => unit.id)).toEqual([]);
+    expect(checkUnits(wiki, SOURCES, { commercial: true }).filter((finding) => finding.code === "bad-url")).toEqual([]);
+  });
+
   it("uses each source in a step, an averted share, a bundle, a link or a unit", () => {
     const cited = new Set([...STEPS.flatMap((step) => step.sources), ...STEPS.flatMap((step) => (step.averts ?? []).flatMap((share) => [...(share.kind === "cited" ? [share.source] : []), ...(share.kind === "cited" ? [] : (share.inputs ?? []).flatMap((input) => (input.source === undefined ? [] : [input.source])))])), ...BUNDLES.map((bundle) => bundle.source), ...LINKS.map((link) => link.source), ...MEDIA_UNITS.map((unit) => unit.source), ...TOPIC_UNITS.map((unit) => unit.source), ...TAB_UNITS.map((unit) => unit.source)]);
     expect(SOURCES.map((source) => source.id).filter((id) => !cited.has(id))).toEqual([]);

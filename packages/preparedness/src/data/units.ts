@@ -35,6 +35,7 @@ const WATER: readonly CitedUnit[] = [
     text: "Rain is clean when it falls. But a roof and a tank add bird and animal feces, dust and other pollution. When you send the first flow of each rain to waste, much of this pollution goes with it. Treat roof water before you drink it.",
     source: "wikipedia-en",
     locator: wiki("Rainwater harvesting", "Quality of water", 1385816262),
+    url: "https://en.wikipedia.org/wiki/Rainwater_harvesting",
   },
   {
     id: "water.boil.steps",
@@ -119,6 +120,7 @@ const WATER: readonly CitedUnit[] = [
     text: "Most portable pump filters remove bacteria and protozoa, but not most viruses. After the filter, disinfect the water with a chemical or with ultraviolet light.",
     source: "wikipedia-en",
     locator: wiki("Portable water purification", "Filtration", 1381126756),
+    url: "https://en.wikipedia.org/wiki/Portable_water_purification",
   },
   {
     id: "water.filter.homemade",
@@ -126,6 +128,7 @@ const WATER: readonly CitedUnit[] = [
     text: "A filter of sand and charcoal made on site is not reliable, and it removes few germs. Boil the water after such a filter.",
     source: "wikipedia-en",
     locator: wiki("Portable water purification", "Homemade water filters", 1381126756),
+    url: "https://en.wikipedia.org/wiki/Portable_water_purification",
   },
   {
     id: "water.filter.slow-sand",
@@ -133,6 +136,7 @@ const WATER: readonly CitedUnit[] = [
     text: "A slow sand filter cleans water with a biofilm. The biofilm grows on the fine sand in the first 10 to 20 days. It needs no chemicals and no electricity, but it needs clear water. A good filter removes 90% to 99% of the bacteria.",
     source: "wikipedia-en",
     locator: wiki("Slow sand filter", "Method of operation, and Features", 1386975984),
+    url: "https://en.wikipedia.org/wiki/Slow_sand_filter",
   },
   {
     id: "water.store.amount",
@@ -235,6 +239,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "A solar box cooker gets as hot as 165 °C (325 °F). It cooks bread, vegetables and meat in some hours.",
     source: "wikipedia-en",
     locator: wiki("Solar cooker", "Advantages", 1386716905),
+    url: "https://en.wikipedia.org/wiki/Solar_cooker",
   },
   {
     id: "food.cook.offgrid.solar-limits",
@@ -242,6 +247,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "A solar cooker works badly in cloudy weather and far from the equator, so keep a second way to cook. Very hot food continues to cook for hours in a container with good insulation, such as a basket of straw.",
     source: "wikipedia-en",
     locator: wiki("Solar cooker", "Disadvantages", 1386716905),
+    url: "https://en.wikipedia.org/wiki/Solar_cooker",
   },
   {
     id: "food.preserve.dry.how",
@@ -249,6 +255,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Drying keeps food because bacteria, yeasts and mold cannot grow without water. You can dry food in the sun, in the wind or in an electric dehydrator.",
     source: "wikipedia-en",
     locator: wiki("Food drying", "Preparation", 1382126699),
+    url: "https://en.wikipedia.org/wiki/Food_drying",
   },
   {
     id: "food.preserve.dry.jerky",
@@ -277,6 +284,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Fruits and vegetables are 80% to 95% water, and meats are 50% to 75%. A dehydrator dries food to less than 20% water.",
     source: "wikipedia-en",
     locator: wiki("Food dehydrator", "Design", 1368778564),
+    url: "https://en.wikipedia.org/wiki/Food_dehydrator",
   },
   {
     id: "food.preserve.dry.temperature",
@@ -284,6 +292,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Most foods dry at 130 °F (54 °C). Keep the temperature constant, and let sufficient air flow over the food.",
     source: "wikipedia-en",
     locator: wiki("Food dehydrator", "Design", 1368778564),
+    url: "https://en.wikipedia.org/wiki/Food_dehydrator",
   },
   {
     id: "food.preserve.dry.hard-outside",
@@ -291,6 +300,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Too much heat or too little air flow makes food hard and dry on the outside but moist on the inside. This food can spoil.",
     source: "wikipedia-en",
     locator: wiki("Food dehydrator", "Design", 1368778564),
+    url: "https://en.wikipedia.org/wiki/Food_dehydrator",
   },
   {
     id: "food.preserve.dry.solar-dryer",
@@ -298,6 +308,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "A solar dryer is a closed box with a clear cover and a dark surface inside. The sun heats the air, and vents control the air flow and the temperature.",
     source: "wikipedia-en",
     locator: wiki("Food dehydrator", "Solar food dehydrators", 1368778564),
+    url: "https://en.wikipedia.org/wiki/Food_dehydrator",
   },
   {
     id: "food.preserve.dry.storage",
@@ -305,6 +316,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Dried food without preservatives can need a refrigerator or a freezer for safe storage for a long time.",
     source: "wikipedia-en",
     locator: wiki("Food drying", "Preparation", 1382126699),
+    url: "https://en.wikipedia.org/wiki/Food_drying",
   },
   {
     id: "food.preserve.dry.sulfite",
@@ -312,6 +324,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Some dried fruits contain sulfur dioxide. It can cause asthma in sensitive persons. Approximately 1 person in 100 is sensitive to sulfites.",
     source: "wikipedia-en",
     locator: wiki("Dried fruit", "Preparation and use", 1383775222),
+    url: "https://en.wikipedia.org/wiki/Dried_fruit",
   },
   {
     id: "food.preserve.dry.freeze",
@@ -319,6 +332,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Freeze drying removes all the water. It changes the taste of food less than other types of drying.",
     source: "wikipedia-en",
     locator: wiki("Dried fruit", "Freeze drying", 1383775222),
+    url: "https://en.wikipedia.org/wiki/Dried_fruit",
   },
   {
     id: "food.preserve.can.low-acid",
@@ -386,6 +400,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "For life-threatening bleeding of an arm or a leg, first-aid guidelines recommend a commercial tourniquet. Use an improvised tourniquet only when no commercial one is available.",
     source: "wikipedia-en",
     locator: wiki("Tourniquet", "lead", 1381228724),
+    url: "https://en.wikipedia.org/wiki/Tourniquet",
   },
   {
     id: "medicine.first-aid.tourniquet-time",
@@ -407,6 +422,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Shock is a medical emergency. Call for help, lay the person down, raise the legs and keep the person warm. Do not raise the legs for a head or back injury.",
     source: "wikipedia-en",
     locator: wiki("Shock (circulatory)", "lead", 1385509245),
+    url: "https://en.wikipedia.org/wiki/Shock_(circulatory)",
   },
   {
     id: "medicine.first-aid.shock-drink",
@@ -470,6 +486,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Signs of dehydration are thirst, headache, nausea, less urine, confusion and unexplained tiredness.",
     source: "wikipedia-en",
     locator: wiki("Dehydration", "Signs and symptoms", 1372280572),
+    url: "https://en.wikipedia.org/wiki/Dehydration",
   },
   {
     id: "medicine.dehydration.severe",
@@ -477,6 +494,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "A loss of 5% to 8% of the body water can cause tiredness and dizziness. A loss of more than 10% causes severe thirst and a decline of the body and the mind.",
     source: "wikipedia-en",
     locator: wiki("Dehydration", "lead", 1372280572),
+    url: "https://en.wikipedia.org/wiki/Dehydration",
   },
   {
     id: "medicine.dehydration.emergency",
@@ -498,6 +516,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Seawater and drinks with much alcohol make dehydration worse.",
     source: "wikipedia-en",
     locator: wiki("Dehydration", "Treatment", 1372280572),
+    url: "https://en.wikipedia.org/wiki/Dehydration",
   },
   {
     id: "medicine.dehydration.ors",
@@ -511,6 +530,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Sugar helps the gut take up salt, and the salt takes water with it. So a rehydration solution has sugar and salts.",
     source: "wikipedia-en",
     locator: wiki("Oral rehydration therapy", "lead", 1386078379),
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "medicine.dehydration.amount",
@@ -518,6 +538,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Start at the first sign of diarrhea. Give a child under 2 years 1 teaspoon each 1 to 2 minutes. Older children and adults sip 200 to 400 mL after each loose stool.",
     source: "wikipedia-en",
     locator: wiki("Oral rehydration therapy", "Administration", 1386078379),
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "medicine.dehydration.vomit",
@@ -525,6 +546,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "If the person vomits, stop for 10 minutes. Then start again slowly.",
     source: "wikipedia-en",
     locator: wiki("Oral rehydration therapy", "lead", 1386078379),
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "medicine.dehydration.homemade",
@@ -532,6 +554,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Homemade rehydration solutions are not well studied. A packet of oral rehydration salts has a tested mix.",
     source: "wikipedia-en",
     locator: wiki("Oral rehydration therapy", "lead", 1386078379),
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "medicine.medicines.list",
@@ -602,6 +625,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "The WHO Model List of Essential Medicines names the safe and effective medicines for the most important health needs. More than 155 countries base their own lists on it.",
     source: "wikipedia-en",
     locator: wiki("WHO Model List of Essential Medicines", "lead", 1387381847),
+    url: "https://en.wikipedia.org/wiki/WHO_Model_List_of_Essential_Medicines",
   },
   {
     id: "medicine.childbirth.stages",
@@ -609,6 +633,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Labor has 3 stages. First the cervix opens, then the baby comes out, then the placenta comes out.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Stages of labour", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.onset",
@@ -616,6 +641,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "One definition of labor is at least 3 painful, regular contractions in 10 minutes. Each contraction lasts more than 45 seconds.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Onset of labour", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.false",
@@ -623,6 +649,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "False labor contractions are infrequent and irregular, with only mild cramps. They can start at about 26 weeks.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "First stage", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.skin",
@@ -630,6 +657,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "After the birth, put the baby on the chest of the mother, skin to skin. Delay routine tasks for at least 1 to 2 hours, or until the first breastfeeding.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Stages of labour", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.bleeding",
@@ -637,6 +665,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Bleeding after the birth is the most common cause of death of mothers worldwide. The WHO defines it as a loss of 500 mL of blood or more in 24 hours.",
     source: "wikipedia-en",
     locator: wiki("Postpartum bleeding", "lead", 1343005045),
+    url: "https://en.wikipedia.org/wiki/Postpartum_bleeding",
   },
   {
     id: "medicine.childbirth.bleeding-signs",
@@ -644,6 +673,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "The first signs of heavy bleeding are a fast heart rate, faintness when the mother stands and fast breathing. Later she feels cold and becomes restless or unconscious.",
     source: "wikipedia-en",
     locator: wiki("Postpartum bleeding", "lead", 1343005045),
+    url: "https://en.wikipedia.org/wiki/Postpartum_bleeding",
   },
   {
     id: "medicine.childbirth.massage",
@@ -651,6 +681,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Massage of the uterus helps it contract and decreases the bleeding. It is common after the placenta comes out, but the evidence for it is not clear.",
     source: "wikipedia-en",
     locator: wiki("Postpartum bleeding", "Management", 1343005045),
+    url: "https://en.wikipedia.org/wiki/Postpartum_bleeding",
   },
   {
     id: "medicine.childbirth.placenta",
@@ -658,6 +689,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "The placenta comes out on average 10 to 12 minutes after the baby. More than 30 minutes can mean that the placenta stays inside.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Third stage", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.cord-clamp",
@@ -665,6 +697,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "A clamp of the cord at least one minute after the birth, or after the cord stops pulsing, gives better results when jaundice can be treated.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Third stage", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
   {
     id: "medicine.childbirth.cord-cut",
@@ -672,6 +705,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "The cord has no nerves, so the cut does not hurt. The cord is very tough: cut it with a sharp tool.",
     source: "wikipedia-en",
     locator: wiki("Umbilical cord", "Clamping and cutting", 1361249974),
+    url: "https://en.wikipedia.org/wiki/Umbilical_cord",
   },
   {
     id: "medicine.childbirth.eclampsia",
@@ -679,6 +713,7 @@ const MEDICINE: readonly CitedUnit[] = [
     text: "Seizures in a pregnant woman with high blood pressure are eclampsia. It can start before, during or, rarely, after the birth.",
     source: "wikipedia-en",
     locator: wiki("Childbirth", "Eclampsia", 1386825353),
+    url: "https://en.wikipedia.org/wiki/Childbirth",
   },
 ];
 
@@ -725,6 +760,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "With no soap and no sanitizer, you can clean your hands with clean ash and clean water. Its benefit against infections is not certain.",
     source: "wikipedia-en",
     locator: wiki("Hand washing", "lead", 1386673666),
+    url: "https://en.wikipedia.org/wiki/Hand_washing",
   },
   {
     id: "sanitation.hygiene.utensils",
@@ -774,6 +810,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "Dig a cat hole 15 to 20 cm (6 to 8 in) deep. Put it at least 60 m (200 ft) from water, trails and camps. Use each hole only once, and cover it.",
     source: "wikipedia-en",
     locator: wiki("Cathole", "lead", 1329877632),
+    url: "https://en.wikipedia.org/wiki/Cathole",
   },
   {
     id: "sanitation.toilet.two-buckets",
@@ -781,6 +818,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "An emergency toilet can use two strong buckets of 15 to 20 liters. One bucket is for urine, and the other is for feces and toilet paper.",
     source: "wikipedia-en",
     locator: wiki("Bucket toilet", "Two bucket system", 1339404781),
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "sanitation.toilet.cover",
@@ -788,6 +826,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "After each use, cover the feces with a handful of dry material: sawdust, dry leaves, soil or shredded newspaper. This keeps the feces dry.",
     source: "wikipedia-en",
     locator: wiki("Bucket toilet", "Two bucket system", 1339404781),
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "sanitation.toilet.full",
@@ -795,6 +834,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "Put a lid on a full bucket. Then bury the contents, or empty them into a large bin. Handle feces with care, because they carry germs.",
     source: "wikipedia-en",
     locator: wiki("Bucket toilet", "Usage and maintenance", 1339404781),
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "sanitation.toilet.pit",
@@ -802,6 +842,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "A pit latrine is typically at least 3 m (10 ft) deep. Keep the hole in the slab 25 cm (10 in) or smaller, so that a child cannot fall in.",
     source: "wikipedia-en",
     locator: wiki("Pit latrine", "lead", 1386035431),
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "sanitation.toilet.lid",
@@ -809,6 +850,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "A lid on the hole keeps light out of the pit and helps to stop flies and odors.",
     source: "wikipedia-en",
     locator: wiki("Pit latrine", "Lids on the drop hole or toilet seat", 1386035431),
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "sanitation.toilet.groundwater",
@@ -816,6 +858,7 @@ const SANITATION: readonly CitedUnit[] = [
     text: "As a general guide, keep the bottom of a pit at least 2 m (6.6 ft) above the groundwater.",
     source: "wikipedia-en",
     locator: wiki("Pit latrine", "Locating the pit", 1386035431),
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "sanitation.waste.close",
@@ -897,6 +940,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A fire needs heat, fuel and oxygen. Take away any one of the three, and the fire goes out.",
     source: "wikipedia-en",
     locator: wiki("Fire triangle", "lead", 1377933038),
+    url: "https://en.wikipedia.org/wiki/Fire_triangle",
   },
   {
     id: "energy.fire.smother",
@@ -904,6 +948,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A fire blanket on a fire stops its oxygen and can put the fire out.",
     source: "wikipedia-en",
     locator: wiki("Fire triangle", "lead", 1377933038),
+    url: "https://en.wikipedia.org/wiki/Fire_triangle",
   },
   {
     id: "energy.fire.wood",
@@ -981,6 +1026,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "The watt is the unit of electric power: 1 joule each second. 1,000 watts is 1 kilowatt.",
     source: "wikipedia-en",
     locator: wiki("Electric power", "lead", 1380760318),
+    url: "https://en.wikipedia.org/wiki/Electric_power",
   },
   {
     id: "energy.electric.basic.power",
@@ -988,6 +1034,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Power in watts is volts times amps. So a 12 V device that draws 2 A uses 24 W.",
     source: "wikipedia-en",
     locator: wiki("Electric power", "Definition", 1380760318),
+    url: "https://en.wikipedia.org/wiki/Electric_power",
   },
   {
     id: "energy.electric.basic.ohm",
@@ -995,6 +1042,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "The current in a conductor is proportional to the voltage across it. Volts are amps times the resistance in ohms.",
     source: "wikipedia-en",
     locator: wiki("Ohm's law", "lead", 1386918016),
+    url: "https://en.wikipedia.org/wiki/Ohm's_law",
   },
   {
     id: "energy.electric.basic.amp-hours",
@@ -1002,6 +1050,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "An amp-hour is a current of 1 amp for 1 hour. To estimate the energy in watt-hours, multiply the amp-hours by the voltage.",
     source: "wikipedia-en",
     locator: wiki("Ampere-hour", "lead and Use", 1373923453),
+    url: "https://en.wikipedia.org/wiki/Ampere-hour",
   },
   {
     id: "energy.electric.basic.current",
@@ -1009,6 +1058,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A high current makes heat in cables and devices, and it is a fire risk. A 10 Ah battery can give about 0.5 A for 20 hours. It cannot always give 20 A for 30 minutes.",
     source: "wikipedia-en",
     locator: wiki("Ampere-hour", "Simple conceptual examples", 1373923453),
+    url: "https://en.wikipedia.org/wiki/Ampere-hour",
   },
   {
     id: "energy.battery.deep",
@@ -1016,6 +1066,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A car starting battery is not made for deep discharge. Repeated deep discharges damage its plates and shorten its life.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Cycles", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.monthly",
@@ -1023,6 +1074,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Charge a stored starting battery regularly, for example each month, to prevent sulfation.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Cycles", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.sulfation",
@@ -1030,6 +1082,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A lead-acid battery that stays discharged for too long loses the ability to take a charge.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Sulfation and desulfation", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.freeze",
@@ -1037,6 +1090,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A discharged lead-acid battery freezes more easily in the cold than a charged one.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Effect of charge level on freezing point", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.voltage",
@@ -1044,6 +1098,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "The voltage of a lead-acid battery at rest shows its state of charge.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Measuring the charge level", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.gas",
@@ -1051,6 +1106,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Overcharging a lead-acid battery makes hydrogen and oxygen gas. In a room with no airflow, a spark at the terminals can cause an explosion.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Safety", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.swollen",
@@ -1058,6 +1114,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A swollen battery has high pressure inside. Isolate it and discard it with care. Wear a face shield and gloves near a battery that can explode.",
     source: "wikipedia-en",
     locator: wiki("Lead–acid battery", "Safety", 1379664734),
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "energy.battery.lithium-fire",
@@ -1065,6 +1122,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A lithium-ion battery has a flammable liquid inside. A faulty battery or a faulty charger can cause a serious fire.",
     source: "wikipedia-en",
     locator: wiki("Lithium-ion battery", "Safety", 1385440650),
+    url: "https://en.wikipedia.org/wiki/Lithium-ion_battery",
   },
   {
     id: "energy.battery.lithium-cold",
@@ -1072,6 +1130,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Do not charge a lithium-ion battery below 0 °C (32 °F). Cold charging puts lithium metal on an electrode and can make the pack unsafe.",
     source: "wikipedia-en",
     locator: wiki("Lithium-ion battery", "Safety", 1385440650),
+    url: "https://en.wikipedia.org/wiki/Lithium-ion_battery",
   },
   {
     id: "energy.battery.lithium-smoke",
@@ -1079,6 +1138,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A short circuit can make a lithium-ion cell overheat and burn. The smoke is flammable and toxic.",
     source: "wikipedia-en",
     locator: wiki("Lithium-ion battery", "Safety", 1385440650),
+    url: "https://en.wikipedia.org/wiki/Lithium-ion_battery",
   },
   {
     id: "energy.battery.lithium-heat",
@@ -1086,6 +1146,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Storage or use above about 35 °C makes a lithium-ion battery wear out faster.",
     source: "wikipedia-en",
     locator: wiki("Lithium-ion battery", "Lifespan", 1385440650),
+    url: "https://en.wikipedia.org/wiki/Lithium-ion_battery",
   },
   {
     id: "energy.solar.parts",
@@ -1093,6 +1154,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A solar power system has panels that change sunlight into electricity. An inverter changes the direct current into alternating current.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "lead", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.sun",
@@ -1100,6 +1162,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "On a clear day with the sun high in the sky, sunlight gives about 1 kW on each square meter.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Insolation and energy", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.output",
@@ -1107,6 +1170,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A 150 W panel of about 1 square meter gives about 0.75 kWh a day with 5 sun hours.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Modules and efficiency", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.shade",
@@ -1114,6 +1178,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Shade on a small part of a panel decreases its output by a large amount. Keep the panels out of shade.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Shading and dirt", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.clean",
@@ -1121,6 +1186,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A clean panel gives more power than a panel with dirt or snow on it.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Shading and dirt", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.controller",
@@ -1128,6 +1194,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A charge controller limits the current into and out of a battery. It prevents overcharge and can prevent a deep discharge.",
     source: "wikipedia-en",
     locator: wiki("Charge controller", "lead", 1385557726),
+    url: "https://en.wikipedia.org/wiki/Charge_controller",
   },
   {
     id: "energy.solar.disconnect",
@@ -1135,6 +1202,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A low-voltage disconnect turns off the loads when the battery is too low. Over-discharge can ruin some batteries.",
     source: "wikipedia-en",
     locator: wiki("Charge controller", "Stand-alone charge controllers", 1385557726),
+    url: "https://en.wikipedia.org/wiki/Charge_controller",
   },
   {
     id: "energy.solar.inverter",
@@ -1142,6 +1210,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "An inverter changes the DC power of the panels to AC power. It limits the AC power: 11 kW of panels with a 10 kW inverter give at most 10 kW.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Inverter", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.blackout",
@@ -1149,6 +1218,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A grid-tied solar inverter stops in a blackout. Power from the panels into lines with no utility power is a danger to utility workers.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Islanding", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.battery",
@@ -1156,6 +1226,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "Batteries keep the extra power of the day for the night. Lead-acid batteries are reliable and cheap, but heavier and with a shorter life than lithium-ion batteries.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Battery", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.solar.pole",
@@ -1163,6 +1234,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A pole mount lifts panels above the shade of weeds and above animals. More air cools the panels from below, which increases their output.",
     source: "wikipedia-en",
     locator: wiki("Photovoltaic system", "Mounting", 1385597701),
+    url: "https://en.wikipedia.org/wiki/Photovoltaic_system",
   },
   {
     id: "energy.generator.outdoors",
@@ -1233,6 +1305,7 @@ const ENERGY: readonly CitedUnit[] = [
     text: "A transfer switch disconnects the home from the utility lines before it connects the generator. Utility workers expect the lines to have no power.",
     source: "wikipedia-en",
     locator: wiki("Transfer switch", "Operation of a transfer switch", 1355405690),
+    url: "https://en.wikipedia.org/wiki/Transfer_switch",
   },
 ];
 
@@ -1398,6 +1471,7 @@ const SHELTER: readonly CitedUnit[] = [
     text: "A tarpaulin protects a damaged building from wind, rain and sunlight. Most cheap tarpaulins are woven polyethylene with grommets at the corners and edges.",
     source: "wikipedia-en",
     locator: wiki("Tarpaulin", "lead and Uses", 1373566208),
+    url: "https://en.wikipedia.org/wiki/Tarpaulin",
   },
   {
     id: "shelter.repair.uv",
@@ -1405,6 +1479,7 @@ const SHELTER: readonly CitedUnit[] = [
     text: "A polyethylene tarpaulin with UV treatment can last for years outdoors. One without it soon becomes brittle in sunlight and lets water through.",
     source: "wikipedia-en",
     locator: wiki("Tarpaulin", "Polyethylene", 1373566208),
+    url: "https://en.wikipedia.org/wiki/Tarpaulin",
   },
   {
     id: "shelter.repair.ladder",
@@ -1412,6 +1487,7 @@ const SHELTER: readonly CitedUnit[] = [
     text: "A fall from a ladder often breaks bones, and it can cause a head injury. A ladder can also slip on the ground.",
     source: "wikipedia-en",
     locator: wiki("Ladder", "Safety", 1377194264),
+    url: "https://en.wikipedia.org/wiki/Ladder",
   },
   {
     id: "shelter.repair.ladder-feet",
@@ -1419,6 +1495,7 @@ const SHELTER: readonly CitedUnit[] = [
     text: "Worn rubber feet on a ladder increase the risk of a slip. On soft ground, turn the feet so that their metal teeth dig in.",
     source: "wikipedia-en",
     locator: wiki("Ladder", "Safety", 1377194264),
+    url: "https://en.wikipedia.org/wiki/Ladder",
   },
   {
     id: "shelter.build.basic.small",
@@ -1584,6 +1661,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "The teeth of most saws bend out to the sides. So the cut is wider than the blade, and the blade does not bind in the cut.",
     source: "wikipedia-en",
     locator: wiki("Saw", "Set", 1384415641),
+    url: "https://en.wikipedia.org/wiki/Saw",
   },
   {
     id: "tools.hand.kerf",
@@ -1591,6 +1669,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "Each saw cut turns a narrow strip of material into sawdust. Include the width of the cut when you measure pieces.",
     source: "wikipedia-en",
     locator: wiki("Saw", "Kerf", 1384415641),
+    url: "https://en.wikipedia.org/wiki/Saw",
   },
   {
     id: "tools.rope.bowline",
@@ -1598,6 +1677,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A bowline makes a fixed loop at the end of a rope. It is easy to tie, and it is easy to untie after a load.",
     source: "wikipedia-en",
     locator: wiki("Bowline", "lead", 1370582588),
+    url: "https://en.wikipedia.org/wiki/Bowline",
   },
   {
     id: "tools.rope.bowline-backup",
@@ -1605,6 +1685,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A bowline can work loose when it carries no load. For safety, back it up with an overhand knot.",
     source: "wikipedia-en",
     locator: wiki("Bowline", "lead", 1370582588),
+    url: "https://en.wikipedia.org/wiki/Bowline",
   },
   {
     id: "tools.rope.clove",
@@ -1612,6 +1693,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A clove hitch is 2 half hitches around an object, such as a post. It is not very secure alone.",
     source: "wikipedia-en",
     locator: wiki("Clove hitch", "lead", 1365517212),
+    url: "https://en.wikipedia.org/wiki/Clove_hitch",
   },
   {
     id: "tools.rope.taut-line",
@@ -1619,6 +1701,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A taut-line hitch makes an adjustable loop for a line under tension, such as a tent line. Slide the hitch to tighten the line.",
     source: "wikipedia-en",
     locator: wiki("Taut-line hitch", "lead", 1281913571),
+    url: "https://en.wikipedia.org/wiki/Taut-line_hitch",
   },
   {
     id: "tools.rope.round-turn",
@@ -1626,6 +1709,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A round turn and two half hitches ties a rope end to a fixed object, such as a tree.",
     source: "wikipedia-en",
     locator: wiki("Round turn and two half-hitches", "lead", 1376225278),
+    url: "https://en.wikipedia.org/wiki/Round_turn_and_two_half-hitches",
   },
   {
     id: "tools.rope.reef",
@@ -1633,6 +1717,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A reef knot, or square knot, ties the 2 ends of one rope around a bundle. It lies flat, so it is also a knot for bandages.",
     source: "wikipedia-en",
     locator: wiki("Reef knot", "Uses", 1343399911),
+    url: "https://en.wikipedia.org/wiki/Reef_knot",
   },
   {
     id: "tools.rope.reef-danger",
@@ -1640,6 +1725,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "Do not join two ropes with a reef knot. It can come apart under load, and this misuse has caused many deaths.",
     source: "wikipedia-en",
     locator: wiki("Reef knot", "lead", 1343399911),
+    url: "https://en.wikipedia.org/wiki/Reef_knot",
   },
   {
     id: "tools.rope.whipping",
@@ -1647,6 +1733,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "A whipping is a binding of twine around the end of a rope. It stops the end from fraying.",
     source: "wikipedia-en",
     locator: wiki("Whipping knot", "lead", 1331814282),
+    url: "https://en.wikipedia.org/wiki/Whipping_knot",
   },
   {
     id: "tools.rope.melt",
@@ -1654,6 +1741,7 @@ const TOOLS: readonly CitedUnit[] = [
     text: "You can melt the end of a nylon or polyester rope to stop fraying. The melted end becomes hard and sharp, and it can cut a hand.",
     source: "wikipedia-en",
     locator: wiki("Whipping knot", "Fusion", 1331814282),
+    url: "https://en.wikipedia.org/wiki/Whipping_knot",
   },
 ];
 
@@ -1665,6 +1753,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Compost is decomposed plant waste, food waste and manure. It feeds plants and improves the soil.",
     source: "wikipedia-en",
     locator: wiki("Compost", "lead", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.mix",
@@ -1672,6 +1761,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Mix green waste with brown waste. Green waste is grass, fresh leaves and food scraps. Brown waste is straw, paper and wood chips.",
     source: "wikipedia-en",
     locator: wiki("Compost", "lead", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.turn",
@@ -1679,6 +1769,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Shred the material, add water, and turn the pile regularly to give it air. The pile becomes humus in some months.",
     source: "wikipedia-en",
     locator: wiki("Compost", "lead", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.hot",
@@ -1686,6 +1777,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "A compost pile at 50 to 70 °C (122 to 158 °F) kills most pathogens and weed seeds.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Pathogen removal", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.mask",
@@ -1693,6 +1785,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Some compost does not get hotter than 50 °C (122 °F). To turn it, wear gloves and a fitted N95 mask.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Diseases that can be contracted from handling compost", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.ash",
@@ -1700,6 +1793,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Wood ash is a brown material for compost. Charcoal ash is not.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Organic solid waste", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.soil.ph",
@@ -1707,6 +1801,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Soil pH is usually between 3 and 10, and 7 is neutral. Most plants grow best between 5.5 and 7.5.",
     source: "wikipedia-en",
     locator: wiki("Soil pH", "lead", 1377219732),
+    url: "https://en.wikipedia.org/wiki/Soil_pH",
   },
   {
     id: "farming.soil.lime",
@@ -1714,6 +1809,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Finely ground agricultural lime increases the pH of an acid soil. Wood ash and crushed oyster shells also increase it.",
     source: "wikipedia-en",
     locator: wiki("Soil pH", "Increasing pH of acidic soil", 1377219732),
+    url: "https://en.wikipedia.org/wiki/Soil_pH",
   },
   {
     id: "farming.soil.legumes",
@@ -1721,6 +1817,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Legumes, such as clover and alfalfa, store nitrogen from the air in their roots. The roots then feed the next crops.",
     source: "wikipedia-en",
     locator: wiki("Crop rotation", "Legumes", 1382035952),
+    url: "https://en.wikipedia.org/wiki/Crop_rotation",
   },
   {
     id: "farming.garden.rotate",
@@ -1728,6 +1825,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Grow a different kind of crop in a bed each season. Rotation decreases pests and weeds, and it uses the nutrients more evenly.",
     source: "wikipedia-en",
     locator: wiki("Crop rotation", "lead", 1382035952),
+    url: "https://en.wikipedia.org/wiki/Crop_rotation",
   },
   {
     id: "farming.garden.same-crop",
@@ -1735,6 +1833,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "The same crop in the same place each year removes nutrients from the soil. It also increases the pests of that crop.",
     source: "wikipedia-en",
     locator: wiki("Crop rotation", "lead", 1382035952),
+    url: "https://en.wikipedia.org/wiki/Crop_rotation",
   },
   {
     id: "farming.garden.mulch",
@@ -1742,6 +1841,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Mulch is a layer of material on the soil. It keeps moisture in the soil and decreases weeds.",
     source: "wikipedia-en",
     locator: wiki("Mulch", "lead", 1376736622),
+    url: "https://en.wikipedia.org/wiki/Mulch",
   },
   {
     id: "farming.garden.mulch-depth",
@@ -1749,6 +1849,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Apply mulch 5 cm (2 in) deep or more. A layer that is too thick stops light rain and decreases oxygen in the soil.",
     source: "wikipedia-en",
     locator: wiki("Mulch", "Uses", 1376736622),
+    url: "https://en.wikipedia.org/wiki/Mulch",
   },
   {
     id: "farming.garden.mulch-stems",
@@ -1756,6 +1857,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Keep mulch away from plant stems and tree trunks. Mulch against them can kill the plant.",
     source: "wikipedia-en",
     locator: wiki("Mulch", "Organic mulches", 1376736622),
+    url: "https://en.wikipedia.org/wiki/Mulch",
   },
   {
     id: "farming.garden.raised",
@@ -1763,6 +1865,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "A raised bed holds soil above the ground in a frame of wood, rock or concrete. Its soil usually gets compost.",
     source: "wikipedia-en",
     locator: wiki("Raised-bed gardening", "lead", 1355047641),
+    url: "https://en.wikipedia.org/wiki/Raised-bed_gardening",
   },
   {
     id: "farming.garden.spacing",
@@ -1770,6 +1873,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "In a raised bed, set plants close, so that their full-grown leaves just touch. Their shade decreases weeds and keeps moisture in.",
     source: "wikipedia-en",
     locator: wiki("Raised-bed gardening", "lead", 1355047641),
+    url: "https://en.wikipedia.org/wiki/Raised-bed_gardening",
   },
   {
     id: "farming.garden.compost-mix",
@@ -1777,6 +1881,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "For compost, mix green waste, rich in nitrogen, with brown waste, rich in carbon. The best ratio of carbon to nitrogen is approximately 25 to 1.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Fundamentals", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.garden.compost-heat",
@@ -1784,6 +1889,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "A compost pile with the correct air and water stays at 130 °F to 160 °F (54 °C to 71 °C). Turn the pile to keep the air and water correct.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Fundamentals", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.garden.compost-mask",
@@ -1791,6 +1897,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "When you turn compost that did not get hotter than 122 °F (50 °C), wear an N95 mask and gloves.",
     source: "wikipedia-en",
     locator: wiki("Compost", "Diseases that can be contracted from handling compost", 1384246690),
+    url: "https://en.wikipedia.org/wiki/Compost",
   },
   {
     id: "farming.garden.legumes",
@@ -1798,6 +1905,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Legumes, for example clover, take nitrogen from the air and give it to the plants near them.",
     source: "wikipedia-en",
     locator: wiki("Companion planting", "Nutrient provision", 1373653221),
+    url: "https://en.wikipedia.org/wiki/Companion_planting",
   },
   {
     id: "farming.seed.true",
@@ -1805,6 +1913,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Seeds of open-pollinated plants breed true: their plants are much like the parents. Heirloom tomatoes, beans and peas are examples.",
     source: "wikipedia-en",
     locator: wiki("Open pollination", "True-breeding definition", 1314357797),
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "farming.seed.hybrid",
@@ -1812,6 +1921,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Seeds from an F1 hybrid do not breed true. Their plants show many different characteristics.",
     source: "wikipedia-en",
     locator: wiki("Open pollination", "True-breeding definition", 1314357797),
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "farming.seed.isolate",
@@ -1819,6 +1929,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Keep a seed crop away from other varieties of the same species, so that they do not cross-pollinate.",
     source: "wikipedia-en",
     locator: wiki("Seed saving", "Method", 1380704517),
+    url: "https://en.wikipedia.org/wiki/Seed_saving",
   },
   {
     id: "farming.seed.many",
@@ -1826,6 +1937,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Save seed from many plants, not from one, to keep the genetic diversity of the variety.",
     source: "wikipedia-en",
     locator: wiki("Seed saving", "Method", 1380704517),
+    url: "https://en.wikipedia.org/wiki/Seed_saving",
   },
   {
     id: "farming.seed.disease",
@@ -1833,6 +1945,7 @@ const FARMING: readonly CitedUnit[] = [
     text: "Learn the diseases that seeds can carry, and remove them. Unclean saved seed can bring pests and disease to the next crop.",
     source: "wikipedia-en",
     locator: wiki("Seed saving", "lead and Method", 1380704517),
+    url: "https://en.wikipedia.org/wiki/Seed_saving",
   },
   {
     id: "farming.seed.one-year",
@@ -1907,6 +2020,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Weather radio in the United States and Canada uses 7 VHF frequencies from 162.400 to 162.550 MHz.",
     source: "wikipedia-en",
     locator: wiki("Weather radio", "North American weather radio services", 1382025461),
+    url: "https://en.wikipedia.org/wiki/Weather_radio",
   },
   {
     id: "communication.radio.receive.tone",
@@ -1914,6 +2028,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Stations send a 1,050 Hz tone before a watch or warning. The tone turns on many radios that do not have SAME.",
     source: "wikipedia-en",
     locator: wiki("Weather radio", "North American weather radio services", 1382025461),
+    url: "https://en.wikipedia.org/wiki/Weather_radio",
   },
   {
     id: "communication.radio.receive.same",
@@ -1928,6 +2043,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Many small hand-held weather radios do not have SAME alerts. Some also have a flashlight or can charge a phone.",
     source: "wikipedia-en",
     locator: wiki("Weather radio", "Weather radio receivers", 1382025461),
+    url: "https://en.wikipedia.org/wiki/Weather_radio",
   },
   {
     id: "communication.radio.amateur.what",
@@ -1935,6 +2051,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Amateur radio, or ham radio, is non-commercial radio for experiments, self-training, recreation and emergency communication.",
     source: "wikipedia-en",
     locator: wiki("Amateur radio", "lead", 1385899163),
+    url: "https://en.wikipedia.org/wiki/Amateur_radio",
   },
   {
     id: "communication.radio.amateur.license",
@@ -1970,6 +2087,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Amateur radio does not need cell towers or telephone wires. Operators often give communication when these systems fail.",
     source: "wikipedia-en",
     locator: wiki("Amateur radio emergency communications", "lead", 1330203284),
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_emergency_communications",
   },
   {
     id: "communication.radio.amateur.battery",
@@ -1977,6 +2095,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Most amateur radio equipment can run from a car battery. Each year, Field Day lets operators practice with improvised antennas and power.",
     source: "wikipedia-en",
     locator: wiki("Amateur radio emergency communications", "lead", 1330203284),
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_emergency_communications",
   },
   {
     id: "communication.radio.amateur.clubs",
@@ -1984,6 +2103,7 @@ const COMMUNICATION: readonly CitedUnit[] = [
     text: "Local radio clubs give information about licenses and operation. Experienced operators often help new operators.",
     source: "wikipedia-en",
     locator: wiki("Amateur radio", "Newcomers", 1385899163),
+    url: "https://en.wikipedia.org/wiki/Amateur_radio",
   },
   {
     id: "communication.radio.amateur.frs",
@@ -2086,6 +2206,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "The ohm (symbol Ω) is the unit of electrical resistance.",
     source: "wikipedia-en",
     locator: wiki("Resistor", "Ohm's law", 1386236120),
+    url: "https://en.wikipedia.org/wiki/Resistor",
   },
   {
     id: "electronics.basic.bands",
@@ -2093,6 +2214,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Colored bands on a resistor show its resistance and tolerance. Its size usually shows its power rating.",
     source: "wikipedia-en",
     locator: wiki("Resistor", "Color coding", 1386236120),
+    url: "https://en.wikipedia.org/wiki/Resistor",
   },
   {
     id: "electronics.basic.rating",
@@ -2100,6 +2222,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A resistor that must release more power than its rating can be damaged. Its resistance can then change permanently.",
     source: "wikipedia-en",
     locator: wiki("Resistor", "Power dissipation", 1386236120),
+    url: "https://en.wikipedia.org/wiki/Resistor",
   },
   {
     id: "electronics.basic.diode",
@@ -2107,6 +2230,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A diode lets current flow in one direction and blocks it in the other direction.",
     source: "wikipedia-en",
     locator: wiki("Diode", "Unidirectional current flow", 1382941519),
+    url: "https://en.wikipedia.org/wiki/Diode",
   },
   {
     id: "electronics.basic.led",
@@ -2114,6 +2238,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "An LED lights only when the voltage is in its forward direction. A reverse voltage above about 5 V can damage it.",
     source: "wikipedia-en",
     locator: wiki("Light-emitting diode", "Electrical polarity", 1385505056),
+    url: "https://en.wikipedia.org/wiki/Light-emitting_diode",
   },
   {
     id: "electronics.basic.led-resistor",
@@ -2121,6 +2246,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "An LED needs a limit on its current. For an indicator LED, this is usually a resistor in series.",
     source: "wikipedia-en",
     locator: wiki("Light-emitting diode", "Power sources", 1385505056),
+    url: "https://en.wikipedia.org/wiki/Light-emitting_diode",
   },
   {
     id: "electronics.basic.charge",
@@ -2128,6 +2254,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A capacitor can keep its charge long after the power is off. This charge can give a dangerous or fatal shock.",
     source: "wikipedia-en",
     locator: wiki("Capacitor", "Hazards and safety", 1384207244),
+    url: "https://en.wikipedia.org/wiki/Capacitor",
   },
   {
     id: "electronics.basic.joules",
@@ -2135,6 +2262,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A capacitor that holds more than 10 joules is hazardous. A capacitor that holds 50 joules or more can kill.",
     source: "wikipedia-en",
     locator: wiki("Capacitor", "Dielectric absorption", 1384207244),
+    url: "https://en.wikipedia.org/wiki/Capacitor",
   },
   {
     id: "electronics.basic.flash",
@@ -2142,6 +2270,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "The flash capacitor of a disposable camera can hold more than 15 joules at more than 300 volts.",
     source: "wikipedia-en",
     locator: wiki("Capacitor", "Hazards and safety", 1384207244),
+    url: "https://en.wikipedia.org/wiki/Capacitor",
   },
   {
     id: "electronics.basic.reverse",
@@ -2149,6 +2278,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A polarized capacitor connected in reverse, or above its rating, can swell, burst or explode.",
     source: "wikipedia-en",
     locator: wiki("Capacitor", "Hazards and safety", 1384207244),
+    url: "https://en.wikipedia.org/wiki/Capacitor",
   },
   {
     id: "electronics.basic.continuity",
@@ -2156,6 +2286,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "The continuity test of a multimeter sounds a buzzer when the resistance of a circuit is low. The test is not exact.",
     source: "wikipedia-en",
     locator: wiki("Multimeter", "Features", 1384382275),
+    url: "https://en.wikipedia.org/wiki/Multimeter",
   },
   {
     id: "electronics.basic.meter-error",
@@ -2163,6 +2294,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Do not set a multimeter to resistance or current and then connect it across a voltage source. This is a common error.",
     source: "wikipedia-en",
     locator: wiki("Multimeter", "Safety", 1384382275),
+    url: "https://en.wikipedia.org/wiki/Multimeter",
   },
   {
     id: "electronics.basic.meter-fuse",
@@ -2170,6 +2302,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Most multimeters have one or two fuses. A fuse can prevent damage from an overload on the current range.",
     source: "wikipedia-en",
     locator: wiki("Multimeter", "Safety", 1384382275),
+    url: "https://en.wikipedia.org/wiki/Multimeter",
   },
   {
     id: "electronics.solder.melt",
@@ -2177,6 +2310,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Solder melts at a lower temperature than the metals that it joins. Soft solder melts between 90 and 450 °C.",
     source: "wikipedia-en",
     locator: wiki("Solder", "lead", 1385911581),
+    url: "https://en.wikipedia.org/wiki/Solder",
   },
   {
     id: "electronics.solder.alloys",
@@ -2184,6 +2318,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "For electronics, 60/40 tin-lead solder melts at 188 °C (370 °F). 63/37 solder melts at 183 °C (361 °F).",
     source: "wikipedia-en",
     locator: wiki("Solder", "Lead-based", 1385911581),
+    url: "https://en.wikipedia.org/wiki/Solder",
   },
   {
     id: "electronics.solder.lead-free",
@@ -2191,6 +2326,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Lead-free solder is now more common, because lead is a danger to health and to the environment.",
     source: "wikipedia-en",
     locator: wiki("Soldering", "lead", 1375403325),
+    url: "https://en.wikipedia.org/wiki/Soldering",
   },
   {
     id: "electronics.solder.children",
@@ -2198,6 +2334,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Use lead-free solder where young children can touch the work. Young children put things in their mouths.",
     source: "wikipedia-en",
     locator: wiki("Soldering", "Solders", 1375403325),
+    url: "https://en.wikipedia.org/wiki/Soldering",
   },
   {
     id: "electronics.solder.steps",
@@ -2205,6 +2342,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Clean the metal parts and fit the joint. Then heat the parts, apply flux and apply the solder.",
     source: "wikipedia-en",
     locator: wiki("Soldering", "Soldering vs. brazing", 1375403325),
+    url: "https://en.wikipedia.org/wiki/Soldering",
   },
   {
     id: "electronics.solder.heat-parts",
@@ -2212,6 +2350,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Apply the heat to the parts that you join. The hot parts melt the solder, and the solder bonds to them.",
     source: "wikipedia-en",
     locator: wiki("Soldering", "Soldering vs. brazing", 1375403325),
+    url: "https://en.wikipedia.org/wiki/Soldering",
   },
   {
     id: "electronics.solder.still",
@@ -2219,6 +2358,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Remove the heat, and hold the parts still until the solder is fully solid. Some fluxes need cleaning after the joint cools.",
     source: "wikipedia-en",
     locator: wiki("Soldering", "Soldering vs. brazing", 1375403325),
+    url: "https://en.wikipedia.org/wiki/Soldering",
   },
   {
     id: "electronics.solder.lead-routes",
@@ -2240,6 +2380,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A crystal radio needs only a wire antenna, a coil of wire, a capacitor, a detector and earphones.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "lead", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.power",
@@ -2247,6 +2388,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A crystal radio has no amplifier, so it needs no battery and no outlet. Its sound comes only from the radio signal.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "lead", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.weak",
@@ -2254,6 +2396,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "The sound of a crystal radio is weak. Use sensitive earphones, and expect only stations near the transmitter.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "lead", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.am",
@@ -2261,6 +2404,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Most crystal radios receive the AM broadcast band.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "lead", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.tuning",
@@ -2268,6 +2412,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A coil and a capacitor make the tuned circuit, which selects one station. Make the coil or the capacitor adjustable to change the station.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "Basic principles", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.detector",
@@ -2275,6 +2420,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Modern crystal sets use a semiconductor diode as the detector. The earphone changes its output into sound.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "Basic principles", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.antenna",
@@ -2282,6 +2428,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Make the antenna wire as long and as high as you can. AM radio waves are 182 to 566 meters long.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "Antenna", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.ground",
@@ -2289,6 +2436,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "Connect the receiver to the ground, for example to a water pipe or to a metal stake in the earth.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "Ground", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
   {
     id: "electronics.radio.good-ground",
@@ -2296,6 +2444,7 @@ const ELECTRONICS: readonly CitedUnit[] = [
     text: "A good ground is more important for a crystal set than for a powered radio. Keep its resistance below 25 Ω.",
     source: "wikipedia-en",
     locator: wiki("Crystal radio", "Ground", 1385340057),
+    url: "https://en.wikipedia.org/wiki/Crystal_radio",
   },
 ];
 
@@ -2307,6 +2456,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A blacksmith heats iron or steel until it is soft. Then the blacksmith shapes it with a hammer, an anvil and a chisel.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Smithing process", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.fuel",
@@ -2314,6 +2464,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A forge burns propane, natural gas, coal, charcoal, coke or oil.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Smithing process", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.colors",
@@ -2321,6 +2472,7 @@ const METALS: readonly CitedUnit[] = [
     text: "As iron gets hotter, it glows red, then orange, then yellow and at last white.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Smithing process", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.heat",
@@ -2328,6 +2480,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Most forging is done at a bright yellow-orange heat. Direct sunlight hides the colors of hot metal.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Smithing process", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.scale",
@@ -2335,6 +2488,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Heat makes a black layer of oxide, called firescale, on the surface of the metal.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Etymology", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.no-removal",
@@ -2342,6 +2496,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Forging shapes the metal with a hammer. It does not remove material, as machining does.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Forging", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.hot",
@@ -2349,6 +2504,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Hot metal is shaped more quickly and precisely. Cold forging makes the metal harder, which is work hardening.",
     source: "wikipedia-en",
     locator: wiki("Forging", "Temperature", 1385948136),
+    url: "https://en.wikipedia.org/wiki/Forging",
   },
   {
     id: "metals.forge.weld",
@@ -2356,6 +2512,7 @@ const METALS: readonly CitedUnit[] = [
     text: "For a forge weld, mild steel must glow an intense yellow or white. At this heat the steel is almost molten.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Welding", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.forge.anvil-place",
@@ -2363,6 +2520,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Put the anvil no more than one step from the forge, so that the work stays hot. Attach it to a strong base that resists impact and fire.",
     source: "wikipedia-en",
     locator: wiki("Anvil", "Placement", 1381198177),
+    url: "https://en.wikipedia.org/wiki/Anvil",
   },
   {
     id: "metals.forge.anvil-face",
@@ -2370,6 +2528,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Do not hit the face of the anvil with full force with a hardened steel tool or part. It can chip the face.",
     source: "wikipedia-en",
     locator: wiki("Anvil", "Structure", 1381198177),
+    url: "https://en.wikipedia.org/wiki/Anvil",
   },
   {
     id: "metals.forge.cast-iron",
@@ -2377,6 +2536,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Do not forge on a cast-iron anvil with no steel face. It cracks and dents.",
     source: "wikipedia-en",
     locator: wiki("Anvil", "Types", 1381198177),
+    url: "https://en.wikipedia.org/wiki/Anvil",
   },
   {
     id: "metals.sharpen.bevel",
@@ -2384,6 +2544,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Sharpening makes a bevel: the angled surface that meets at the cutting edge.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "lead", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.stone",
@@ -2391,6 +2552,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A whetstone needs oil or water. The liquid decreases friction and flushes away the metal filings.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "Abrasive stones", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.grit",
@@ -2398,6 +2560,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Use a coarse stone to repair chips in an edge. Use a very fine stone to polish it.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "Abrasive stones", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.angle",
@@ -2405,6 +2568,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A low edge angle cuts easily but is fragile. A high angle is more durable but needs more force.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "Angles", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.burr",
@@ -2412,6 +2576,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A strop of leather or canvas removes the burr: the thin wire of metal that the stone leaves.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "Honing and stropping tools", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.cool",
@@ -2419,6 +2584,7 @@ const METALS: readonly CitedUnit[] = [
     text: "A wet grinder turns slowly through water. The water keeps the steel from overheating.",
     source: "wikipedia-en",
     locator: wiki("Sharpening", "Mechanical sharpeners", 1379256482),
+    url: "https://en.wikipedia.org/wiki/Sharpening",
   },
   {
     id: "metals.sharpen.carbon",
@@ -2426,6 +2592,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Steel with less than 0.6 percent carbon cannot become hard enough for good tools by simple heat treatment.",
     source: "wikipedia-en",
     locator: wiki("Blacksmith", "Terminology", 1362333286),
+    url: "https://en.wikipedia.org/wiki/Blacksmith",
   },
   {
     id: "metals.sharpen.harden",
@@ -2433,6 +2600,7 @@ const METALS: readonly CitedUnit[] = [
     text: "To harden steel, heat it and then cool it very quickly. The fast cooling keeps the carbon in the steel.",
     source: "wikipedia-en",
     locator: wiki("Hardening (metallurgy)", "Processes", 1273924754),
+    url: "https://en.wikipedia.org/wiki/Hardening_(metallurgy)",
   },
   {
     id: "metals.sharpen.quench",
@@ -2440,6 +2608,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Water gives the most hardness, but it can bend or crack the steel. Oil cools much more slowly.",
     source: "wikipedia-en",
     locator: wiki("Quenching", "Process", 1380241596),
+    url: "https://en.wikipedia.org/wiki/Quenching",
   },
   {
     id: "metals.sharpen.quench-way",
@@ -2447,6 +2616,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Put a long piece into the quench vertically and a flat piece on its edge. This decreases distortion.",
     source: "wikipedia-en",
     locator: wiki("Quenching", "Process", 1380241596),
+    url: "https://en.wikipedia.org/wiki/Quenching",
   },
   {
     id: "metals.sharpen.brittle",
@@ -2454,6 +2624,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Hardened steel is usually too brittle to use. Tempering decreases its hardness a little and makes it tougher.",
     source: "wikipedia-en",
     locator: wiki("Tempering (metallurgy)", "Carbon steel", 1365633830),
+    url: "https://en.wikipedia.org/wiki/Tempering_(metallurgy)",
   },
   {
     id: "metals.sharpen.temper-colors",
@@ -2461,6 +2632,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Heat clean, polished steel. As it gets hotter, its color changes from light yellow to brown, purple and blue.",
     source: "wikipedia-en",
     locator: wiki("Tempering (metallurgy)", "Tempering colors", 1365633830),
+    url: "https://en.wikipedia.org/wiki/Tempering_(metallurgy)",
   },
   {
     id: "metals.sharpen.temper-uses",
@@ -2468,6 +2640,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Light straw, at 205 °C (401 °F), suits metal saws. Brown, at 260 °C (500 °F), suits hammers and cold chisels.",
     source: "wikipedia-en",
     locator: wiki("Tempering (metallurgy)", "Tempering colors", 1365633830),
+    url: "https://en.wikipedia.org/wiki/Tempering_(metallurgy)",
   },
   {
     id: "metals.sharpen.temper-blue",
@@ -2475,6 +2648,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Dark blue, at 310 °C (590 °F), suits screwdrivers. Light blue, at 337 °C (639 °F), suits springs and wood saws.",
     source: "wikipedia-en",
     locator: wiki("Tempering (metallurgy)", "Tempering colors", 1365633830),
+    url: "https://en.wikipedia.org/wiki/Tempering_(metallurgy)",
   },
   {
     id: "metals.sharpen.stop",
@@ -2482,6 +2656,7 @@ const METALS: readonly CitedUnit[] = [
     text: "Heat the steel slowly and evenly. At the correct color, cool it immediately in air or in water.",
     source: "wikipedia-en",
     locator: wiki("Tempering (metallurgy)", "Blacksmithing", 1365633830),
+    url: "https://en.wikipedia.org/wiki/Tempering_(metallurgy)",
   },
 ];
 
@@ -2493,6 +2668,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Dilution decreases the concentration of a solution. Usually you add more water.",
     source: "wikipedia-en",
     locator: wiki("Dilution (equation)", "lead", 1364924737),
+    url: "https://en.wikipedia.org/wiki/Dilution_(equation)",
   },
   {
     id: "chemistry.measure.equation",
@@ -2500,6 +2676,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "For a dilution, c1 × V1 = c2 × V2. Here c is the concentration and V is the volume, before and after.",
     source: "wikipedia-en",
     locator: wiki("Dilution (equation)", "lead", 1364924737),
+    url: "https://en.wikipedia.org/wiki/Dilution_(equation)",
   },
   {
     id: "chemistry.measure.example",
@@ -2507,6 +2684,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Ten grams of salt in 1 liter of water has a concentration. Add 1 more liter of water, and the concentration decreases.",
     source: "wikipedia-en",
     locator: wiki("Dilution (equation)", "lead", 1364924737),
+    url: "https://en.wikipedia.org/wiki/Dilution_(equation)",
   },
   {
     id: "chemistry.measure.ppe",
@@ -2514,6 +2692,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "To handle lye, wear safety glasses and chemical-resistant gloves. Make sure that the airflow is sufficient.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Protection", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.measure.label",
@@ -2521,6 +2700,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Put a label of danger on each container of a corrosive. Keep it away from children, pets, heat and moisture.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Storage", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.measure.glass",
@@ -2528,6 +2708,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Do not keep lye in glass for a long time, because strong alkalis slowly attack glass.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Storage", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.measure.aluminum",
@@ -2535,6 +2716,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Sodium hydroxide reacts with aluminum and makes hydrogen gas. In a closed container, the pressure increases.",
     source: "wikipedia-en",
     locator: wiki("Sodium hydroxide", "Reaction with metals and oxides", 1386856320),
+    url: "https://en.wikipedia.org/wiki/Sodium_hydroxide",
   },
   {
     id: "chemistry.measure.heat",
@@ -2542,6 +2724,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Solid sodium hydroxide makes much heat when it dissolves in water. The hot liquid can splash.",
     source: "wikipedia-en",
     locator: wiki("Sodium hydroxide", "Physical properties", 1386856320),
+    url: "https://en.wikipedia.org/wiki/Sodium_hydroxide",
   },
   {
     id: "chemistry.measure.eyewash",
@@ -2563,6 +2746,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Soap is made when fats or oils react with a base, usually a solution of sodium hydroxide. This reaction is saponification.",
     source: "wikipedia-en",
     locator: wiki("Saponification", "lead", 1386037944),
+    url: "https://en.wikipedia.org/wiki/Saponification",
   },
   {
     id: "chemistry.soap.hard-soft",
@@ -2570,6 +2754,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Sodium hydroxide makes hard soap. Potassium hydroxide makes soft soap, or liquid soap.",
     source: "wikipedia-en",
     locator: wiki("Saponification", "Hard and soft soaps", 1386037944),
+    url: "https://en.wikipedia.org/wiki/Saponification",
   },
   {
     id: "chemistry.soap.fats",
@@ -2577,6 +2762,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Soap makers use coconut, olive or palm oil, or tallow. Tallow is rendered animal fat.",
     source: "wikipedia-en",
     locator: wiki("Soap", "Additives", 1385500112),
+    url: "https://en.wikipedia.org/wiki/Soap",
   },
   {
     id: "chemistry.soap.ash",
@@ -2584,6 +2770,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Lye was traditionally made by leaching wood ashes in water. This gives a potassium lye.",
     source: "wikipedia-en",
     locator: wiki("Lye", "History", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.soap.less-lye",
@@ -2591,6 +2778,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Use a little less lye than the recipe calculates. The fat in each batch of oil is not exactly the same.",
     source: "wikipedia-en",
     locator: wiki("Saponification", "Saponification value", 1386037944),
+    url: "https://en.wikipedia.org/wiki/Saponification",
   },
   {
     id: "chemistry.soap.superfat",
@@ -2598,6 +2786,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Most soaps for the body are superfatted. They keep some extra fat, which replaces the skin oils that washing removes.",
     source: "wikipedia-en",
     locator: wiki("Soap", "Additives", 1385500112),
+    url: "https://en.wikipedia.org/wiki/Soap",
   },
   {
     id: "chemistry.soap.order",
@@ -2605,6 +2794,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Add the lye to the water, and let it cool for some minutes. Then add it to the oils and butters.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Soap making", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.soap.mask",
@@ -2612,6 +2802,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Near lye that dissolves in an open container of water, wear a vapor-resistant face mask.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Protection", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.soap.burns",
@@ -2619,6 +2810,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Lye solutions can cause chemical burns, permanent injuries, scars and blindness immediately on contact.",
     source: "wikipedia-en",
     locator: wiki("Lye", "Hazardous reactions", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.soap.first-aid",
@@ -2626,6 +2818,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Remove contaminated clothing, wipe the lye off, and flush the skin with running water for 15 to 60 minutes. Call emergency services.",
     source: "wikipedia-en",
     locator: wiki("Lye", "First aid", 1385515211),
+    url: "https://en.wikipedia.org/wiki/Lye",
   },
   {
     id: "chemistry.soap.cleans",
@@ -2633,6 +2826,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Soap holds oil and fat in tiny spheres, called micelles. Running water then carries the oil away.",
     source: "wikipedia-en",
     locator: wiki("Soap", "Toilet soaps", 1385500112),
+    url: "https://en.wikipedia.org/wiki/Soap",
   },
   {
     id: "chemistry.soap.germs",
@@ -2640,6 +2834,7 @@ const CHEMISTRY: readonly CitedUnit[] = [
     text: "Soap with a little water and lather kills microorganisms. It damages their membranes and their proteins.",
     source: "wikipedia-en",
     locator: wiki("Soap", "Toilet soaps", 1385500112),
+    url: "https://en.wikipedia.org/wiki/Soap",
   },
 ];
 

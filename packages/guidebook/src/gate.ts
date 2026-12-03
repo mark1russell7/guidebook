@@ -114,6 +114,11 @@ export function isWebAddress(url: string): boolean {
   return WEB_ADDRESS.test(url);
 }
 
+/** This function gives the host of a web address in lower case, with no port, or undefined for a text that is not an address. */
+function hostOf(url: string): string | undefined {
+  return /^https?:\/\/([^/?#:]+)/iu.exec(url)?.[1]?.toLowerCase();
+}
+
 /** The form of a SHA-256 hash: 64 lowercase hexadecimal digits. */
 const SHA256 = /^[0-9a-f]{64}$/u;
 
@@ -215,6 +220,13 @@ export function checkUnits(units: readonly CitedUnit[], sources: readonly Source
     if (source === undefined) {
       error("missing-source", id, `The unit "${id}" cites the source "${String(unit.source)}", but the list does not have it.`);
       continue;
+    }
+    if (unit.url !== undefined) {
+      const host = typeof unit.url === "string" && isWebAddress(unit.url) ? hostOf(unit.url) : undefined;
+      if (host === undefined) error("bad-url", id, `The unit "${id}" has the address "${String(unit.url)}". It needs an address with https: or http:.`);
+      else if (typeof source.url === "string" && host !== hostOf(source.url)) {
+        error("bad-url", id, `The address "${String(unit.url)}" of the unit "${id}" is not on the host of its source "${String(source.id)}" (${String(source.url)}).`);
+      }
     }
     if (!isUse(unit.use)) error("use-refused", id, `The unit "${id}" has the unknown use "${String(unit.use)}". A use is ${USES.join(", ")}.`);
     else if (isLicense(source.license) && !permits(source.license, unit.use, options)) {

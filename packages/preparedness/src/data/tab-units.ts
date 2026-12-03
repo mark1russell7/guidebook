@@ -119,6 +119,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "When an adult chokes and cannot cough, speak or breathe, give 5 blows between the shoulder blades. Then give 5 thrusts with the fist just above the navel. Repeat until the object comes out.",
     source: "wikipedia-en",
     locator: "Abdominal thrusts, section Technique (revision 1386004704)",
+    url: "https://en.wikipedia.org/wiki/Abdominal_thrusts",
   },
   {
     id: "tab.first-72h.first-hour.choke-pregnant",
@@ -126,6 +127,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "For a pregnant or very obese person, give the thrusts on the lower half of the breastbone. Do not push on its lowest tip.",
     source: "wikipedia-en",
     locator: "Abdominal thrusts, section Technique (revision 1386004704)",
+    url: "https://en.wikipedia.org/wiki/Abdominal_thrusts",
   },
   {
     id: "tab.first-72h.first-hour.choke-baby-back",
@@ -133,6 +135,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "When a baby younger than 1 year chokes, hold the baby face down on your forearm, with the head low. Give 5 blows on the back.",
     source: "wikipedia-en",
     locator: "Choking, section Infants (babies under 1 year-old) (revision 1384678935)",
+    url: "https://en.wikipedia.org/wiki/Choking",
   },
   {
     id: "tab.first-72h.first-hour.choke-baby-chest",
@@ -140,6 +143,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "Then give 5 chest thrusts. Repeat the 5 blows and the 5 thrusts until the object comes out.",
     source: "wikipedia-en",
     locator: "Choking, section Infants (babies under 1 year-old) (revision 1384678935)",
+    url: "https://en.wikipedia.org/wiki/Choking",
   },
   {
     id: "tab.first-72h.first-hour.seizure",
@@ -153,6 +157,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "A voice call to 9-1-1 is the first choice. A text to 9-1-1 is an alternative when the network coverage is limited. In the US, where 9-1-1 takes no text, the phone gets a message back.",
     source: "wikipedia-en",
     locator: "Emergency text messaging services, sections Description and United States (revision 1369849589)",
+    url: "https://en.wikipedia.org/wiki/Emergency_text_messaging_services",
   },
   {
     id: "tab.first-72h.first-hour.cpr",
@@ -198,6 +203,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "Anaphylaxis is a serious allergic reaction that can cause death. Its signs include an itchy rash, a swollen throat or tongue, shortness of breath, vomiting and loss of consciousness.",
     source: "wikipedia-en",
     locator: "Anaphylaxis, section lead (revision 1385302421)",
+    url: "https://en.wikipedia.org/wiki/Anaphylaxis",
   },
   {
     id: "tab.first-72h.first-hour.epinephrine",
@@ -205,6 +211,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "At a sign of anaphylaxis, inject epinephrine into the muscle of the outer thigh as soon as possible. Inject again each 5 to 15 minutes if the first dose does not help enough.",
     source: "wikipedia-en",
     locator: "Epinephrine autoinjector, section Medical uses (revision 1387190910)",
+    url: "https://en.wikipedia.org/wiki/Epinephrine_autoinjector",
   },
   {
     id: "tab.first-72h.first-hour.epinephrine-second",
@@ -212,6 +219,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "A second dose of epinephrine is necessary in 16 to 35% of episodes of anaphylaxis. More than two doses are rarely necessary.",
     source: "wikipedia-en",
     locator: "Anaphylaxis, section Epinephrine (revision 1385302421)",
+    url: "https://en.wikipedia.org/wiki/Anaphylaxis",
   },
   {
     id: "tab.first-72h.first-hour.overdose-signs",
@@ -219,6 +227,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "The signs of an opioid overdose are less alertness, very small pupils and slow, shallow breathing. Sometimes the person does not wake up.",
     source: "wikipedia-en",
     locator: "Opioid overdose, section Signs and symptoms (revision 1384939227)",
+    url: "https://en.wikipedia.org/wiki/Opioid_overdose",
   },
   {
     id: "tab.first-72h.first-hour.naloxone",
@@ -226,6 +235,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "Give naloxone at any suspicion of an opioid overdose. Naloxone is safe, and its side effects are rare.",
     source: "wikipedia-en",
     locator: "Opioid overdose, section Naloxone (revision 1384939227)",
+    url: "https://en.wikipedia.org/wiki/Opioid_overdose",
   },
   {
     id: "tab.first-72h.first-hour.overdose-cpr",
@@ -233,6 +243,7 @@ const FIRST_72H: readonly CitedUnit[] = [
     text: "If a person with an opioid overdose has no pulse, start CPR.",
     source: "wikipedia-en",
     locator: "Opioid overdose, section Basic Life Support (revision 1384939227)",
+    url: "https://en.wikipedia.org/wiki/Opioid_overdose",
   },
 ];
 
@@ -1320,6 +1331,7 @@ const WATER: readonly CitedUnit[] = [
     text: "Household bleach has 3% to 8% sodium hypochlorite when it is made. Its strength decreases slowly in long storage.",
     source: "wikipedia-en",
     locator: "Sodium hypochlorite, section Packaging and sale (revision 1381214849)",
+    url: "https://en.wikipedia.org/wiki/Sodium_hypochlorite",
   },
   {
     id: "tab.water.months.sodis-bottles",
@@ -1377,6 +1389,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "In the US, the recommended daily amount of vitamin C is 90 mg for an adult man and 75 mg for an adult woman.",
     source: "wikipedia-en",
     locator: "Vitamin C, section Recommended consumption (revision 1385914030)",
+    url: "https://en.wikipedia.org/wiki/Vitamin_C",
   },
   {
     id: "tab.food.weeks.scurvy",
@@ -1384,6 +1397,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "Scurvy is a disease that comes from a lack of vitamin C.",
     source: "wikipedia-en",
     locator: "Scurvy, lead (revision 1384093397)",
+    url: "https://en.wikipedia.org/wiki/Scurvy",
   },
   {
     id: "tab.food.weeks.thiamin",
@@ -1391,6 +1405,7 @@ const FOOD: readonly CitedUnit[] = [
     text: "In the US, the recommended daily amount of thiamin is 1.2 mg for an adult man and 1.1 mg for an adult woman.",
     source: "wikipedia-en",
     locator: "Thiamine, table of US dietary recommendations (revision 1385912513)",
+    url: "https://en.wikipedia.org/wiki/Thiamine",
   },
   {
     id: "tab.food.weeks.protein",
@@ -1685,6 +1700,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "For an untrained rescuer and an adult in cardiac arrest, guidelines recommend CPR with chest compressions only. Push on the lower half of the breastbone.",
     source: "wikipedia-en",
     locator: "Cardiopulmonary resuscitation, section Compression only (revision 1387454027)",
+    url: "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation",
   },
   {
     id: "tab.health.injuries.cpr-depth",
@@ -1692,6 +1708,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "For an adult, push the chest 5 to 6 cm (2 to 2.4 inches) deep, 100 to 120 times each minute.",
     source: "wikipedia-en",
     locator: "Cardiopulmonary resuscitation, section lead (revision 1387454027)",
+    url: "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation",
   },
   {
     id: "tab.health.injuries.aed",
@@ -1713,6 +1730,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Do not stop CPR to look for an AED. After you use an AED, keep it on the person until the emergency services arrive.",
     source: "wikipedia-en",
     locator: "Cardiopulmonary resuscitation, section Defibrillators (revision 1387454027)",
+    url: "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation",
   },
   {
     id: "tab.health.injuries.pressure-now",
@@ -1769,6 +1787,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "First aid guidance usually gives approximately 20 minutes of cool running water for a small burn. Keep the rest of the person warm.",
     source: "wikipedia-en",
     locator: "Burn, section Wound care (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.injuries.burn-3-hours",
@@ -1776,6 +1795,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "In one review, 20 minutes of cool running water in the 3 hours after a burn came with a lower chance of skin grafts or surgery.",
     source: "wikipedia-en",
     locator: "Burn, section Wound care (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.injuries.burn-ice",
@@ -1783,6 +1803,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Cool a burn with water at 10 to 25 °C (50 to 77 °F). Do not use ice water, because it can cause more injury.",
     source: "wikipedia-en",
     locator: "Burn, section Wound care (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.injuries.burn-sources",
@@ -1804,6 +1825,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Butter is not recommended for a burn.",
     source: "wikipedia-en",
     locator: "Burn, section Alternative medicine (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.injuries.burn-dress",
@@ -1825,6 +1847,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Clean a wound with a constant flow of liquid. In studies, drinkable tap water and saline gave the same rate of infection.",
     source: "wikipedia-en",
     locator: "Wound, section Irrigation (revision 1386367819)",
+    url: "https://en.wikipedia.org/wiki/Wound",
   },
   {
     id: "tab.health.injuries.wound-antiseptic",
@@ -1832,6 +1855,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Do not clean a wound with undiluted povidone iodine, chlorhexidine or hydrogen peroxide. These liquids damage the tissue and slow the healing.",
     source: "wikipedia-en",
     locator: "Wound, section Irrigation (revision 1386367819)",
+    url: "https://en.wikipedia.org/wiki/Wound",
   },
   {
     id: "tab.health.injuries.dressing-daily",
@@ -1839,6 +1863,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Change a wound dressing each day, if possible. An infected wound can need more changes and a close watch.",
     source: "wikipedia-en",
     locator: "Wound, section Maintenance and surveillance (revision 1386367819)",
+    url: "https://en.wikipedia.org/wiki/Wound",
   },
   {
     id: "tab.health.injuries.infection-signs",
@@ -1846,6 +1871,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "The classic signs of a wound infection are redness, warmth, swelling, a bad smell and pain that is too strong for the wound.",
     source: "wikipedia-en",
     locator: "Wound, section Physical examination (revision 1386367819)",
+    url: "https://en.wikipedia.org/wiki/Wound",
   },
   {
     id: "tab.health.injuries.infection-discharge",
@@ -1958,6 +1984,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Do not use loperamide with a high fever or with bloody stool.",
     source: "wikipedia-en",
     locator: "Loperamide, section Contraindications (revision 1386610731)",
+    url: "https://en.wikipedia.org/wiki/Loperamide",
   },
   {
     id: "tab.health.illness.kit",
@@ -1972,6 +1999,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Packets of oral rehydration salts are ready to mix with water. When you have no packet, you can make a basic solution.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Preparation (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.health.illness.ors-water",
@@ -1979,6 +2007,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Make oral rehydration solution with clean water. If you have none, use the water that you have, because rehydration comes first.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Preparation (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.health.illness.sepsis",
@@ -2007,6 +2036,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "With severe dehydration, the urine can be darker or have a bad smell.",
     source: "wikipedia-en",
     locator: "Dehydration, section Laboratory tests (revision 1372280572)",
+    url: "https://en.wikipedia.org/wiki/Dehydration",
   },
   {
     id: "tab.health.delay.cold-dead",
@@ -2014,6 +2044,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Do not declare a very cold person dead until the body is warm again, above 32 °C (90 °F). Extreme cold can suppress the heart and the brain.",
     source: "wikipedia-en",
     locator: "Hypothermia, section Prognosis (revision 1387457773)",
+    url: "https://en.wikipedia.org/wiki/Hypothermia",
   },
   {
     id: "tab.health.delay.cold-cpr",
@@ -2021,6 +2052,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "When a very cold person shows no signs of life, continue CPR while you warm the person.",
     source: "wikipedia-en",
     locator: "Hypothermia, section Cardiac arrest (revision 1387457773)",
+    url: "https://en.wikipedia.org/wiki/Hypothermia",
   },
   {
     id: "tab.health.delay.cold-survive",
@@ -2028,6 +2060,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "A very cold person who is stiff, with pupils that do not move, can survive with strong treatment. Some people survive after hours of CPR.",
     source: "wikipedia-en",
     locator: "Hypothermia, section Prognosis (revision 1387457773)",
+    url: "https://en.wikipedia.org/wiki/Hypothermia",
   },
   {
     id: "tab.health.delay.open-fracture",
@@ -2042,6 +2075,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "A wound with a risk of infection often stays open, with dressings, for several days. A doctor can close it 3 to 5 days later.",
     source: "wikipedia-en",
     locator: "Wound, section Closure (revision 1386367819)",
+    url: "https://en.wikipedia.org/wiki/Wound",
   },
   {
     id: "tab.health.delay.tourniquet-convert",
@@ -2070,6 +2104,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "You can wrap a person with large burns in clean sheets until the person arrives at a hospital.",
     source: "wikipedia-en",
     locator: "Burn, section Management (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.injuries.burn-goals",
@@ -2084,6 +2119,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Guidelines recommend that a person with a history of anaphylaxis carries an epinephrine autoinjector and an identification of the condition.",
     source: "wikipedia-en",
     locator: "Anaphylaxis, section lead (revision 1385302421)",
+    url: "https://en.wikipedia.org/wiki/Anaphylaxis",
   },
   {
     id: "tab.health.medicines.epinephrine-expired",
@@ -2091,6 +2127,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "The epinephrine in an autoinjector expires after 1 year. A study in rabbits found that an expired device with a clear liquid is better than no injection.",
     source: "wikipedia-en",
     locator: "Epinephrine autoinjector, section Medical uses (revision 1387190910)",
+    url: "https://en.wikipedia.org/wiki/Epinephrine_autoinjector",
   },
   {
     id: "tab.health.medicines.naloxone",
@@ -2111,6 +2148,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Alcohol withdrawal usually starts 6 to 24 hours after the last drink. It is worst at 24 to 72 hours, and becomes better by 7 days.",
     source: "wikipedia-en",
     locator: "Alcohol withdrawal syndrome, section Signs and symptoms (revision 1386507124)",
+    url: "https://en.wikipedia.org/wiki/Alcohol_withdrawal_syndrome",
   },
   {
     id: "tab.health.mind.withdrawal-signs",
@@ -2118,6 +2156,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "The usual signs of alcohol withdrawal are anxiety, shaking, sweating, vomiting, a fast heart rate and a mild fever.",
     source: "wikipedia-en",
     locator: "Alcohol withdrawal syndrome, section lead (revision 1386507124)",
+    url: "https://en.wikipedia.org/wiki/Alcohol_withdrawal_syndrome",
   },
   {
     id: "tab.health.mind.withdrawal-severe",
@@ -2125,6 +2164,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Severe withdrawal can cause seizures and delirium tremens. Without treatment, delirium tremens can cause death. Early treatment improves the outcome.",
     source: "wikipedia-en",
     locator: "Alcohol withdrawal syndrome, section lead (revision 1386507124)",
+    url: "https://en.wikipedia.org/wiki/Alcohol_withdrawal_syndrome",
   },
   {
     id: "tab.health.mind.withdrawal-dt",
@@ -2132,6 +2172,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Delirium tremens brings hallucinations, severe confusion, seizures, high blood pressure and fever.",
     source: "wikipedia-en",
     locator: "Alcohol withdrawal syndrome, section Progression (revision 1386507124)",
+    url: "https://en.wikipedia.org/wiki/Alcohol_withdrawal_syndrome",
   },
   {
     id: "tab.health.mind.pfa",
@@ -2195,6 +2236,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Burn wounds often become infected. After a burn, give a tetanus booster when the last dose was more than 5 years ago.",
     source: "wikipedia-en",
     locator: "Burn, section Management (revision 1385540835)",
+    url: "https://en.wikipedia.org/wiki/Burn",
   },
   {
     id: "tab.health.pregnancy.urgent",
@@ -2265,6 +2307,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "First aid uses plastic wrap (cling film) as a dressing for burns.",
     source: "wikipedia-en",
     locator: "Plastic wrap, section Medical use (revision 1385998396)",
+    url: "https://en.wikipedia.org/wiki/Plastic_wrap",
   },
   {
     id: "tab.health.illness.child-device",
@@ -2300,6 +2343,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "Older children and adults take the oral rehydration solution in frequent sips from a cup.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Administration (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.health.delay.lightning-cpr",
@@ -2307,6 +2351,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "After a lightning strike, start CPR at once on a person who seems lifeless. Continue it without a stop until the circulation starts again.",
     source: "wikipedia-en",
     locator: "Lightning injury, section Immediate (revision 1375572459)",
+    url: "https://en.wikipedia.org/wiki/Lightning_injury",
   },
   {
     id: "tab.health.delay.lightning-safe",
@@ -2314,6 +2359,7 @@ const HEALTH: readonly CitedUnit[] = [
     text: "You can give care at once after a lightning strike. The person does not keep an electrical charge.",
     source: "wikipedia-en",
     locator: "Lightning injury, section Immediate (revision 1375572459)",
+    url: "https://en.wikipedia.org/wiki/Lightning_injury",
   },
   {
     id: "tab.health.medicines.supply-days",
@@ -2570,6 +2616,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "In a report on a 13.6% sodium hypochlorite solution, the solution lost 17% of its strength in 360 days at 7°C.",
     source: "wikipedia-en",
     locator: "Sodium hypochlorite, section Chemistry, Equilibria and stability of solutions (revision 1381214849)",
+    url: "https://en.wikipedia.org/wiki/Sodium_hypochlorite",
   },
   {
     id: "tab.appendices.water-3.iodine-dose",
@@ -2724,6 +2771,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Bleach gives off toxic chlorine gas when mixed with an acid, for example vinegar. Bleach mixed with ammonia or with urine makes chloramines, which can cause acute lung injury.",
     source: "wikipedia-en",
     locator: "Sodium hypochlorite, section Safety, Reactions with other common products (revision 1381214849)",
+    url: "https://en.wikipedia.org/wiki/Sodium_hypochlorite",
   },
   {
     id: "tab.appendices.water-4.bucket-emergency",
@@ -2731,6 +2779,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "In an emergency, a bucket toilet is portable. It is useful where pit latrines cannot be kept free of floodwater or groundwater.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Applications, Emergencies (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-cover",
@@ -2738,6 +2787,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "After each use, cover the waste with fine sawdust, wood ash, finely crushed charcoal or quick lime. This cuts odor and the spread of disease.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Usage and maintenance (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-flies",
@@ -2745,6 +2795,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Flies can reach the waste in a bucket unless a lid or cover material seals it. The bucket can also tip over and spill its content.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Health aspects (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-two",
@@ -2752,6 +2803,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "In an emergency, use two buckets: one for urine, and one for feces and soiled toilet paper. Feces and urine in one bucket cause odor.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Upgraded options, Two bucket system (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-urine",
@@ -2759,6 +2811,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Cover the bottom of the urine bucket with water, and empty it every day. Dilute the urine with water and pour it on a disused green space.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Upgraded options, Two bucket system (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-feces",
@@ -2766,6 +2819,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Cover the bottom of the feces bucket with dry mulch, and add a handful after each use. When it is full, empty it into a hole in the ground or a separate storage bin. Feces contain pathogens, so handle them with care.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Upgraded options, Two bucket system (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.bucket-full",
@@ -2773,6 +2827,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "When the bucket is full, cover it with a lid. Store it until you can bury the waste or treat it for reuse, for example by composting.",
     source: "wikipedia-en",
     locator: "Bucket toilet, section Usage and maintenance, Disposal or treatment and reuse of collected excreta (revision 1339404781)",
+    url: "https://en.wikipedia.org/wiki/Bucket_toilet",
   },
   {
     id: "tab.appendices.water-4.pit-depth",
@@ -2780,6 +2835,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A pit latrine is usually at least 3 meters deep. The hole in the slab is 25 cm (10 inches) wide or less, so that a child cannot fall in.",
     source: "wikipedia-en",
     locator: "Pit latrine, introduction (revision 1386035431)",
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "tab.appendices.water-4.pit-distance",
@@ -2787,6 +2843,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "As a very general guideline, keep the bottom of a pit at least 2 meters above the groundwater. Keep it at least 30 meters from a water source. No one distance is safe in all ground.",
     source: "wikipedia-en",
     locator: "Pit latrine, section Design considerations, Locating the pit (revision 1386035431)",
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "tab.appendices.water-4.pit-unfit",
@@ -2794,6 +2851,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A pit latrine is not recommended in ground that floods, in unstable or rocky soil, or where the groundwater is high.",
     source: "wikipedia-en",
     locator: "Pit latrine, section Design considerations, Appropriateness (revision 1386035431)",
+    url: "https://en.wikipedia.org/wiki/Pit_latrine",
   },
   {
     id: "tab.appendices.heat-1.hypo-temp",
@@ -3270,6 +3328,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A lead-acid battery has a short cycle life. The life is usually less than 500 deep cycles.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section introduction (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-1.car-battery-charge",
@@ -3277,6 +3336,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "An average car battery takes 6 to 12 hours to charge fully from a discharged state.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section introduction (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-1.starting-battery",
@@ -3284,6 +3344,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A starting battery of a car is not made for deep discharge. Repeated deep discharges cause loss of capacity and early failure.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section Cycles, Starting batteries (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-1.lfp-cycles",
@@ -3291,6 +3352,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Under most conditions, a lithium iron phosphate (LFP) battery gives more than 3,000 cycles.",
     source: "wikipedia-en",
     locator: "Lithium iron phosphate battery, section Better aging and cycle-life characteristics (revision 1382329806)",
+    url: "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
   },
   {
     id: "tab.appendices.power-1.lfp-cycle-range",
@@ -3298,6 +3360,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The cycle life of an LFP battery is from 2,500 to more than 9,000 cycles, depending on the conditions.",
     source: "wikipedia-en",
     locator: "Lithium iron phosphate battery, section Specifications (revision 1382329806)",
+    url: "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
   },
   {
     id: "tab.appendices.power-1.lfp-charging",
@@ -3305,6 +3368,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "To replace a lead-acid battery with an LFP battery, adapt the charging system. A voltage above 3.6 volts for each cell, equalisation and continuous trickle charge can damage LFP cells.",
     source: "wikipedia-en",
     locator: "Lithium iron phosphate battery, section Viable alternative to lead-acid batteries (revision 1382329806)",
+    url: "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
   },
   {
     id: "tab.appendices.power-1.lfp-fire",
@@ -3312,6 +3376,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "An LFP battery can catch fire in extreme conditions. The causes include overcharging, very high temperature and severe physical damage.",
     source: "wikipedia-en",
     locator: "Lithium iron phosphate battery, section Safety (revision 1382329806)",
+    url: "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
   },
   {
     id: "tab.appendices.power-1.lead-acid-freeze",
@@ -3319,6 +3384,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The electrolyte of a lead-acid battery with a low charge is more likely to freeze in a cold place.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section Electrochemistry, Effect of charge level on freezing point (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-1.lead-acid-explosion",
@@ -3326,6 +3392,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A lead-acid battery gives off hydrogen and oxygen. These gases can ignite in an explosion. In a place with poor air flow, a spark can start it when you connect or disconnect a load or a charger.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section Safety (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-1.sealed-swell",
@@ -3333,6 +3400,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The cells of a sealed lead-acid battery swell when the internal pressure rises. Isolate such a battery with care and discard it.",
     source: "wikipedia-en",
     locator: "Lead–acid battery, section Safety (revision 1379664734)",
+    url: "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
   },
   {
     id: "tab.appendices.power-2.generator-20-feet",
@@ -3431,6 +3499,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Direct pressure on the wound is the usual method to control bleeding. The pressure squeezes the blood vessels and helps to slow the flow of blood.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Direct pressure (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.gauze",
@@ -3438,6 +3507,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "When you can, put sterile gauze that does not stick between the hand and the wound. This helps the wound to seal and reduces the risk of infection.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Direct pressure (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.self-pressure",
@@ -3445,6 +3515,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A person who is awake enough can press on their own wound.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Direct pressure (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.gloves",
@@ -3452,6 +3523,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A person who helps wears gloves of latex or nitrile. The gloves reduce the risk of infection for both people.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Direct pressure (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.tourniquet-courses",
@@ -3459,6 +3531,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Advanced first aid courses teach the use of a tourniquet.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section introduction (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.commercial-first",
@@ -3466,6 +3539,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "First-aid guidelines recommend a commercial tourniquet as the first choice for life-threatening bleeding. Use an improvised tourniquet only when you have no commercial device.",
     source: "wikipedia-en",
     locator: "Tourniquet, section introduction (revision 1381228724)",
+    url: "https://en.wikipedia.org/wiki/Tourniquet",
   },
   {
     id: "tab.appendices.health-1.improvised-fails",
@@ -3473,6 +3547,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "An improvised tourniquet usually cannot press the arteries of a limb hard enough. It fails to stop arterial bleeding. It can increase the bleeding when it blocks the veins.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Tourniquet (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.improvised-damage",
@@ -3480,6 +3555,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "An improvised tourniquet can damage the soft tissue and the nerves.",
     source: "wikipedia-en",
     locator: "Tourniquet, section introduction (revision 1381228724)",
+    url: "https://en.wikipedia.org/wiki/Tourniquet",
   },
   {
     id: "tab.appendices.health-1.tourniquet-delay",
@@ -3487,6 +3563,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "After World War II, the US military used the tourniquet less. Medical care was so far away that the damage from stopped circulation was worse than the blood loss.",
     source: "wikipedia-en",
     locator: "Tourniquet, section History (revision 1381228724)",
+    url: "https://en.wikipedia.org/wiki/Tourniquet",
   },
   {
     id: "tab.appendices.health-1.tourniquet-quick-care",
@@ -3494,6 +3571,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "In the 21st century, US authorities use tourniquets again, because treatment delays are much shorter.",
     source: "wikipedia-en",
     locator: "Tourniquet, section History (revision 1381228724)",
+    url: "https://en.wikipedia.org/wiki/Tourniquet",
   },
   {
     id: "tab.appendices.health-1.impaled-object",
@@ -3501,6 +3579,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Do not remove an object that sticks out of a wound. Put padding on each side of the object, and press. A medical center removes the object.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Direct pressure (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-1.internal-bleeding",
@@ -3508,6 +3587,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "First aid cannot stop bleeding inside the body. The definitive treatment is surgery.",
     source: "wikipedia-en",
     locator: "Emergency bleeding control, section Internal wound management (revision 1372598793)",
+    url: "https://en.wikipedia.org/wiki/Emergency_bleeding_control",
   },
   {
     id: "tab.appendices.health-2.hands",
@@ -3746,6 +3826,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Start oral rehydration at the first sign of diarrhea, to prevent dehydration.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Administration (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.ors-adults",
@@ -3753,6 +3834,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Older children and adults take frequent sips from a cup. The recommended intake is 200 to 400 mL of ORS after each loose bowel movement.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Administration (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.ors-babies",
@@ -3760,6 +3842,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A baby younger than 2 years gets 1 teaspoon of ORS every 1 to 2 minutes. The total is 1/4 to 1/2 cup after each loose bowel movement.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Administration (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.ors-vomit",
@@ -3767,6 +3850,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "If the person vomits, wait 5 to 10 minutes. Then give ORS again.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Administration (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.ors-not-awake",
@@ -3774,6 +3858,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A person who cannot drink because of a decreased level of consciousness needs fluids into a vein, not ORS by mouth.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Contraindications (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.babies-feeding",
@@ -3802,6 +3887,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A sports drink is not the best oral rehydration solution. A person can use it when no better choice is available, because rehydration comes first.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Preparation (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.gruels",
@@ -3809,6 +3895,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "When ORS packets and measuring teaspoons are not available, the WHO says that homemade gruels and soups can help to keep the body hydrated.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Preparation (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-4.malnutrition",
@@ -3816,6 +3903,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A severely malnourished child with dehydration from diarrhea needs ReSoMal. Standard ORS has too much sodium and too little potassium for this child. Rehydrate such a child slowly.",
     source: "wikipedia-en",
     locator: "Oral rehydration therapy, section Children with malnutrition (revision 1386078379)",
+    url: "https://en.wikipedia.org/wiki/Oral_rehydration_therapy",
   },
   {
     id: "tab.appendices.health-5.acetaminophen-limit",
@@ -4362,6 +4450,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The lid of a Mason jar is flat. An elastomeric washer or gasket is bonded to the underside of its rim.",
     source: "wikipedia-en",
     locator: "Home canning, section North America (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.unsafe-methods",
@@ -4369,6 +4458,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "These home canning methods are unsafe: open-kettle canning, oven canning, and canning in a microwave oven, a slow cooker or a pressure cooker. Steam canning with no pressure is also unsafe.",
     source: "wikipedia-en",
     locator: "Home canning, section Safety, Unsafe methods (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.unsafe-seals",
@@ -4376,6 +4466,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "These sealing methods are unsafe: jars with wire bails and glass caps, and zinc caps with rubber rings. Cellophane with rubber bands in place of a lid is also unsafe.",
     source: "wikipedia-en",
     locator: "Home canning, section Safety, Unsafe methods (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.reuse-and-cracks",
@@ -4383,6 +4474,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "It is unsafe to use one-use seals again. It is also unsafe to use cracked or chipped jars.",
     source: "wikipedia-en",
     locator: "Home canning, section Safety, Unsafe methods (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.seal-test",
@@ -4390,6 +4482,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "When a jar has cooled and is properly sealed, the dimple of the lid makes no sound when you press it. An improperly sealed jar lets the dimple move up and down.",
     source: "wikipedia-en",
     locator: "Home canning, section North America (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.seal-not-proof",
@@ -4397,6 +4490,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Lack of the popping noise does not show that the food in the jar is properly preserved.",
     source: "wikipedia-en",
     locator: "Home canning, section North America (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-3.wax-seal",
@@ -4404,6 +4498,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A layer of hot paraffin wax over the food is a sealing method that is no longer recommended.",
     source: "wikipedia-en",
     locator: "Home canning, section North America (revision 1375842997)",
+    url: "https://en.wikipedia.org/wiki/Home_canning",
   },
   {
     id: "tab.appendices.food-4.amanita-timeline",
@@ -4411,6 +4506,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The poison α-amanitin causes no symptoms for 6 to 12 hours. Then vomiting and watery diarrhea start. Severe liver damage begins at the end of this stage.",
     source: "wikipedia-en",
     locator: "Mushroom poisoning, section Signs and symptoms (revision 1384875532)",
+    url: "https://en.wikipedia.org/wiki/Mushroom_poisoning",
   },
   {
     id: "tab.appendices.food-4.cooking-no-help",
@@ -4418,6 +4514,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Heat does not break down α-amanitin. Cooking does not make a death cap mushroom safe.",
     source: "wikipedia-en",
     locator: "Mushroom poisoning, section Society and culture, Folklore (revision 1384875532)",
+    url: "https://en.wikipedia.org/wiki/Mushroom_poisoning",
   },
   {
     id: "tab.appendices.food-4.no-folk-tests",
@@ -4425,6 +4522,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Poisonous mushrooms are not always brightly colored. People who ate the deadly Amanitas and lived said that they tasted good. None of the known mushroom toxins react with silver.",
     source: "wikipedia-en",
     locator: "Mushroom poisoning, section Society and culture, Folklore (revision 1384875532)",
+    url: "https://en.wikipedia.org/wiki/Mushroom_poisoning",
   },
   {
     id: "tab.appendices.food-4.amanita-puffball",
@@ -4432,6 +4530,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A young Amanita that is still in its veil, called an egg, is difficult to tell from a puffball.",
     source: "wikipedia-en",
     locator: "Mushroom poisoning, section Causes (revision 1384875532)",
+    url: "https://en.wikipedia.org/wiki/Mushroom_poisoning",
   },
   {
     id: "tab.appendices.food-4.galerina",
@@ -4439,6 +4538,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Galerina mushrooms are small, brown and sticky. Some species of Galerina have amatoxins, the same poison as the deadly Amanita mushrooms.",
     source: "wikipedia-en",
     locator: "Mushroom poisoning, section Causes (revision 1384875532)",
+    url: "https://en.wikipedia.org/wiki/Mushroom_poisoning",
   },
   {
     id: "tab.appendices.food-4.open-pollinated-true",
@@ -4446,6 +4546,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The seeds of an open-pollinated variety grow plants that are roughly identical to their parents. This is true when the plants self-pollinate or get pollen from the same variety.",
     source: "wikipedia-en",
     locator: "Open pollination, section True-breeding definition (revision 1314357797)",
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "tab.appendices.food-4.open-pollinated-isolation",
@@ -4453,6 +4554,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "To keep an open-pollinated variety true, avoid pollen from other strains. Greenhouses, tall wall enclosures or field isolation can control the pollen.",
     source: "wikipedia-en",
     locator: "Open pollination, section True-breeding definition (revision 1314357797)",
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "tab.appendices.food-4.f1-seed",
@@ -4460,6 +4562,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The seeds of a recent cross, for example an F1 hybrid, are likely to grow plants with a wide variety of differing characteristics.",
     source: "wikipedia-en",
     locator: "Open pollination, section True-breeding definition (revision 1314357797)",
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "tab.appendices.food-4.home-saved-seed",
@@ -4467,6 +4570,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Home gardeners and farmers often save the seeds of open-pollinated plants, because they breed true. Examples are heirloom tomatoes, beans and peas.",
     source: "wikipedia-en",
     locator: "Open pollination, section True-breeding definition (revision 1314357797)",
+    url: "https://en.wikipedia.org/wiki/Open_pollination",
   },
   {
     id: "tab.appendices.safety.heat-clearance",
@@ -4537,6 +4641,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "FRS needs no license. All 22 FRS channels are shared with GMRS.",
     source: "wikipedia-en",
     locator: "Family Radio Service, section Introduction, Technical information (revision 1380123857)",
+    url: "https://en.wikipedia.org/wiki/Family_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.frs-power",
@@ -4544,6 +4649,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "FRS radios can use up to 2 watts on channels 1 to 7 and 15 to 22. On channels 8 to 14 the limit is 0.5 watt.",
     source: "wikipedia-en",
     locator: "Family Radio Service, section Technical information, List of FRS channels compared to GMRS (revision 1380123857)",
+    url: "https://en.wikipedia.org/wiki/Family_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.frs-antenna",
@@ -4551,6 +4657,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "FRS radios must use only a permanently attached antenna. This limit restricts the range on purpose.",
     source: "wikipedia-en",
     locator: "Family Radio Service, section Technical information (revision 1380123857)",
+    url: "https://en.wikipedia.org/wiki/Family_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.frs-range",
@@ -4558,6 +4665,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "With a few buildings or trees in the way, FRS has an actual range of approximately 0.31 to 0.93 miles. Hilltop to hilltop, 37 miles or more is possible, but this is rare.",
     source: "wikipedia-en",
     locator: "Family Radio Service, section Technical information (revision 1380123857)",
+    url: "https://en.wikipedia.org/wiki/Family_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.frs-codes",
@@ -4565,6 +4673,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "Privacy codes on FRS radios give no protection from eavesdropping. They only reduce unwanted audio on busy channels.",
     source: "wikipedia-en",
     locator: "Family Radio Service, section Technical information (revision 1380123857)",
+    url: "https://en.wikipedia.org/wiki/Family_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-license",
@@ -4572,6 +4681,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A GMRS license needs no exam. An applicant must be at least 18 years old. The license lasts 10 years and costs $35.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Licensing (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-family",
@@ -4579,6 +4689,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A GMRS license covers the immediate family of the licensee.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Licensing (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-channels",
@@ -4586,6 +4697,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "GMRS has 30 channels: 16 main channels and 14 interstitial channels. Operators can transmit up to 50 watts on the 16 main channels.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Frequency assignments (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-call-sign",
@@ -4593,6 +4705,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "A GMRS station must say its call sign at the end of a transmission or a series of transmissions. For a series longer than 15 minutes, it must do this at least once every 15 minutes.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Licensing (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-repeaters",
@@ -4600,6 +4713,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "GMRS licensees can set up repeaters to extend the range of their communications.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Introduction (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.gmrs-range",
@@ -4607,6 +4721,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The reliable range of a GMRS radio is the line of sight. Theoretically, two hand-held units on flat ground reach approximately 1 or 2 miles. Hills, trees and buildings reduce this range.",
     source: "wikipedia-en",
     locator: "General Mobile Radio Service, section Range (revision 1385232739)",
+    url: "https://en.wikipedia.org/wiki/General_Mobile_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.murs-license",
@@ -4614,6 +4729,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "No license is needed for MURS in the United States. MURS has five channels and a power limit of 2 watts.",
     source: "wikipedia-en",
     locator: "Multi-Use Radio Service, section Introduction, Eligibility, Frequencies (revision 1385908127)",
+    url: "https://en.wikipedia.org/wiki/Multi-Use_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.murs-range",
@@ -4621,6 +4737,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "With an external antenna, a MURS range of 10 miles or more can be expected.",
     source: "wikipedia-en",
     locator: "Multi-Use Radio Service, section Range (revision 1385908127)",
+    url: "https://en.wikipedia.org/wiki/Multi-Use_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.murs-line-of-sight",
@@ -4628,6 +4745,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "MURS radios are subject to obstructions in the line of sight. The curve of the Earth is an obstruction. The higher you place the antennas, the farther you can transmit and receive.",
     source: "wikipedia-en",
     locator: "Multi-Use Radio Service, section Range (revision 1385908127)",
+    url: "https://en.wikipedia.org/wiki/Multi-Use_Radio_Service",
   },
   {
     id: "tab.appendices.contact-1.ham-exam",
@@ -4635,6 +4753,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The entry-level Technician license needs a 35-question multiple choice written exam.",
     source: "wikipedia-en",
     locator: "Amateur radio licensing in the United States, section Current license classes (revision 1383978182)",
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_licensing_in_the_United_States",
   },
   {
     id: "tab.appendices.contact-1.ham-pass-mark",
@@ -4642,6 +4761,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The pass mark of the Technician exam is 74%. A person can miss up to 9 questions.",
     source: "wikipedia-en",
     locator: "Amateur radio licensing in the United States, section Current license classes (revision 1383978182)",
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_licensing_in_the_United_States",
   },
   {
     id: "tab.appendices.contact-1.ham-fee",
@@ -4649,6 +4769,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "The FCC charges a $35 fee. The examiners can charge a fee in addition to the FCC fee.",
     source: "wikipedia-en",
     locator: "Amateur radio licensing in the United States, section Current license classes (revision 1383978182)",
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_licensing_in_the_United_States",
   },
   {
     id: "tab.appendices.contact-1.ham-age",
@@ -4656,6 +4777,7 @@ const APPENDICES: readonly CitedUnit[] = [
     text: "There is no minimum age for an amateur radio license.",
     source: "wikipedia-en",
     locator: "Amateur radio licensing in the United States, section Introduction (revision 1383978182)",
+    url: "https://en.wikipedia.org/wiki/Amateur_radio_licensing_in_the_United_States",
   },
 ];
 

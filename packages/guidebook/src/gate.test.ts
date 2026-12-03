@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAY_MS, LICENSES, LICENSE_RULES, SOURCE_FIELDS, USES, assertGate, checkSources, checkUnits, creditOf, gate, isSha256, isWebAddress, layerOf, permits, timeOf } from "./index.ts";
+import { DAY_MS, LICENSES, LICENSE_RULES, SOURCE_FIELDS, USES, assertGate, checkSources, checkUnits, citedUrl, creditOf, gate, isSha256, isWebAddress, layerOf, permits, timeOf } from "./index.ts";
 import type { CitedUnit, License, Source } from "./index.ts";
 
 const source = (id: string, license: License, extra: Partial<Source> = {}): Source => ({
@@ -161,6 +161,14 @@ describe("checkUnits", () => {
     expect(checkUnits([unit("u1", "quote", "arr")], sources).map((f) => f.code)).toEqual(["use-refused"]);
   });
 
+  it("accepts the address of a cited page on the host of its source, and refuses a bad address or another host", () => {
+    const at = (url: unknown): CitedUnit => ({ ...unit("u1", "summary", "pd"), url } as CitedUnit);
+    for (const good of ["https://example.org/pd/page", "http://EXAMPLE.org:8080/other"]) expect(checkUnits([at(good)], sources), good).toEqual([]);
+    for (const bad of ["example.org/pd", "https://example.net/pd", "https://sub.example.org/pd", 7]) {
+      expect(checkUnits([at(bad)], sources).map((f) => f.code), String(bad)).toEqual(["bad-url"]);
+    }
+  });
+
   it("refuses an invented source outside a fixture", () => {
     expect(checkUnits([unit("u1", "summary", "fix")], sources).map((f) => f.code)).toEqual(["use-refused"]);
     expect(checkUnits([unit("u1", "summary", "fix")], sources, { fixture: true })).toEqual([]);
@@ -185,6 +193,14 @@ describe("gate", () => {
     expect(gate(units, sources).ok).toBe(false);
     expect(() => assertGate(units, sources)).toThrow(/1 errors:\n- use-refused: .*"arr"/u);
     expect(() => assertGate([unit("u2", "summary", "arr")], sources)).not.toThrow();
+  });
+});
+
+describe("citedUrl", () => {
+  it("gives the cited page of the unit, else the address of the source", () => {
+    const pd = source("pd", "us-public-domain");
+    expect(citedUrl(unit("u1", "fact", "pd"), pd)).toBe("https://example.org/pd");
+    expect(citedUrl({ ...unit("u1", "fact", "pd"), url: "https://example.org/pd/a" }, pd)).toBe("https://example.org/pd/a");
   });
 });
 
