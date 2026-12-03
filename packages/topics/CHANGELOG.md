@@ -1,5 +1,14 @@
 # @mark1russell7/guidebook-topics
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [5cb6a1e]
+- Updated dependencies [f658d29]
+- Updated dependencies [f81556e]
+  - @mark1russell7/guidebook@0.12.0
+
 ## 0.2.5
 
 ### Patch Changes
