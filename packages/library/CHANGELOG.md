@@ -1,5 +1,19 @@
 # @mark1russell7/guidebook-library
 
+## 0.11.0
+
+### Minor Changes
+
+- 5cb6a1e: The release train: the ranges of @mark1russell7/text change to a version outside the old range. This release has breaking changes.
+- f658d29: The release train: the ranges of @mark1russell7/text change to a version outside the old range. This release has breaking changes.
+
+### Patch Changes
+
+- Updated dependencies [5cb6a1e]
+- Updated dependencies [f658d29]
+- Updated dependencies [f81556e]
+  - @mark1russell7/guidebook@0.12.0
+
 ## 0.10.3
 
 ### Patch Changes
