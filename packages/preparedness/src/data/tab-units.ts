@@ -4898,7 +4898,6 @@ const PROTECTION: readonly CitedUnit[] = [
   { id: "tab.stay.seal-room.duration", use: "quote", text: "You may need to stay put for a few hours, possibly a few days, or longer.", source: "cdc-shelter-chemical", checked: "2026-11-29" },
   { id: "tab.stay.seal-room.vehicles", use: "quote", text: "If you are outside, cars, trucks, or other vehicles may not be airtight enough to protect you.", source: "cdc-shelter-chemical", checked: "2026-11-29" },
   { id: "tab.stay.seal-room.temporary", use: "quote", text: "is considered a temporary protective measure to create a barrier between you and potentially contaminated air outside.", source: "ready-shelter", checked: "2026-11-29" },
-  { id: "tab.stay.seal-room.tape", use: "quote", text: "Duct tape plastic at corners first and then tape down all edges.", source: "ready-shelter", checked: "2026-11-29" },
   {
     id: "tab.stay.seal-room.gaps",
     use: "summary",
