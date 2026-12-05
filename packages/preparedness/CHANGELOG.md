@@ -1,5 +1,16 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.8
+
+### Patch Changes
+
+- 4f40285: The unit `tab.stay.seal-room.tape` is removed. Its source page no longer holds its quote.
+- Updated dependencies [93ab8e3]
+  - @mark1russell7/guidebook@0.14.0
+  - @mark1russell7/guidebook-library@0.13.0
+  - @mark1russell7/guidebook-plans@0.5.5
+  - @mark1russell7/guidebook-topics@0.2.8
+
 ## 0.9.7
 
 ### Patch Changes
