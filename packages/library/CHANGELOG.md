@@ -1,5 +1,16 @@
 # @mark1russell7/guidebook-library
 
+## 0.14.0
+
+### Minor Changes
+
+- d8470d8: The release train: the ranges of @mark1russell7/text change to a version outside the old range. This release has breaking changes.
+
+### Patch Changes
+
+- Updated dependencies [d8470d8]
+  - @mark1russell7/guidebook@0.15.0
+
 ## 0.13.0
 
 ### Minor Changes
