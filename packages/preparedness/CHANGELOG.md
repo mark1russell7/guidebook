@@ -1,5 +1,15 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.10
+
+### Patch Changes
+
+- Updated dependencies [697c4c2]
+  - @mark1russell7/guidebook@0.16.0
+  - @mark1russell7/guidebook-library@0.15.0
+  - @mark1russell7/guidebook-plans@0.5.7
+  - @mark1russell7/guidebook-topics@0.2.10
+
 ## 0.9.9
 
 ### Patch Changes

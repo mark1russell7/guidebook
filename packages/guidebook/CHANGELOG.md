@@ -1,5 +1,11 @@
 # @mark1russell7/guidebook
 
+## 0.16.0
+
+### Minor Changes
+
+- 697c4c2: The release train: the ranges of @mark1russell7/text change to a version outside the old range. This release has breaking changes.
+
 ## 0.15.0
 
 ### Minor Changes
