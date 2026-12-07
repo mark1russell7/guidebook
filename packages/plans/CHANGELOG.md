@@ -1,5 +1,12 @@
 # @mark1russell7/guidebook-plans
 
+## 0.5.7
+
+### Patch Changes
+
+- Updated dependencies [697c4c2]
+  - @mark1russell7/guidebook@0.16.0
+
 ## 0.5.6
 
 ### Patch Changes
