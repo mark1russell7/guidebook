@@ -210,8 +210,8 @@ importers:
         specifier: ^0.1.9
         version: 0.1.16
       '@mark1russell7/text':
-        specifier: ^0.0.37
-        version: 0.0.37
+        specifier: ^0.0.38
+        version: 0.0.38
       '@swc/core':
         specifier: ^1.15.0
         version: 1.16.22
@@ -237,8 +237,8 @@ importers:
   packages/guidebook:
     dependencies:
       '@mark1russell7/text':
-        specifier: ^0.0.37
-        version: 0.0.37
+        specifier: ^0.0.38
+        version: 0.0.38
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.0.0
@@ -277,8 +277,8 @@ importers:
         specifier: ^0.1.6
         version: 0.1.16
       '@mark1russell7/text':
-        specifier: ^0.0.37
-        version: 0.0.37
+        specifier: ^0.0.38
+        version: 0.0.38
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.0.0
@@ -939,6 +939,10 @@ packages:
 
   '@mark1russell7/text@0.0.37':
     resolution: {integrity: sha512-6fxRkLsuc6QtBWcCZWrWOLoVrP49TzzB6kRzKx2xaDCbkK5NHjBPMBtI8rLxN98b1Z0oL0vVGQkOOY2jG1OzSg==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.38':
+    resolution: {integrity: sha512-1iXFIYdYebBE5x9YcmEIbCLzX39hfA8awqiR9LaMFYJEN2qWd4Nyy0+x+Q7KYAvKHR15wqCgpWHl54kjMymKAg==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.6':
@@ -2503,6 +2507,8 @@ snapshots:
       '@clack/prompts': 1.9.0
 
   '@mark1russell7/text@0.0.37': {}
+
+  '@mark1russell7/text@0.0.38': {}
 
   '@mark1russell7/text@0.0.6': {}
 
