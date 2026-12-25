@@ -375,7 +375,7 @@ export function checkSteps<P extends string>(steps: readonly Step<P>[], sources:
   for (const finding of checkUnits(unitsOf(steps), sources, options)) {
     if (finding.code !== "missing-source" && finding.code !== "use-refused") continue;
     const id = finding.id.slice(0, finding.id.lastIndexOf("@")).split("#")[0] ?? finding.id;
-    out.push({ level: finding.level, code: finding.code, record: "step", id, message: finding.message.replace(`unit "${finding.id}"`, `step "${id}"`) });
+    out.push({ level: finding.level, code: finding.code, record: "step", id, message: finding.message.replace(`unit "${finding.id}"`, () => `step "${id}"`) });
   }
   out.push(...checkGaps(steps, options));
   return resultOf(out);

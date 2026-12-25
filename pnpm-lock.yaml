@@ -262,7 +262,7 @@ importers:
   packages/library:
     dependencies:
       '@mark1russell7/guidebook':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../guidebook
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.36
@@ -305,7 +305,7 @@ importers:
         specifier: ^0.12.0
         version: 0.12.8(zod@4.6.7)
       '@mark1russell7/guidebook':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../guidebook
       '@mark1russell7/interval':
         specifier: ^0.1.1
@@ -333,16 +333,16 @@ importers:
   packages/preparedness:
     dependencies:
       '@mark1russell7/guidebook':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../guidebook
       '@mark1russell7/guidebook-library':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../library
       '@mark1russell7/guidebook-plans':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../plans
       '@mark1russell7/guidebook-topics':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../topics
       '@mark1russell7/vex':
         specifier: ^0.20.2
@@ -413,7 +413,7 @@ importers:
         specifier: ^0.12.0
         version: 0.12.8(zod@4.6.7)
       '@mark1russell7/guidebook':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../guidebook
     devDependencies:
       '@mark1russell7/cue':
