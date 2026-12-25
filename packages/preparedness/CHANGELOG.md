@@ -1,5 +1,17 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.15
+
+### Patch Changes
+
+- 75eeead: The range of each package of this repository in `dependencies` is a caret range (`^`), and not one exact version. An app that installs two packages of this repository can then get one copy of a shared package.
+  
+  A replacement text comes from a function, so a value with a pattern such as `$&` stays as it is.
+- Updated dependencies [75eeead]
+  - @mark1russell7/guidebook-library@0.19.1
+  - @mark1russell7/guidebook-plans@0.5.12
+  - @mark1russell7/guidebook-topics@0.2.15
+
 ## 0.9.14
 
 ### Patch Changes
