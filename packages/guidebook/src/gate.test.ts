@@ -118,9 +118,13 @@ describe("checkSources", () => {
       source("late", "cc0", { updated: "2026-11-02" }),
       source("upper", "cc0", { sha256: hash.toUpperCase() }),
       source("short", "cc0", { sha256: hash.slice(1) }),
+      source("none", "cc0", { maxBytes: 0 }),
+      source("part", "cc0", { maxBytes: 1.5 }),
+      source("text", "cc0", { maxBytes: "9" as unknown as number }),
     ];
+    expect(checkSources([source("large", "cc0", { maxBytes: 50 * 1024 * 1024 })])).toEqual([]);
     expect([isSha256(hash), isSha256(hash.toUpperCase()), isSha256("")]).toEqual([true, false, false]);
-    expect(checkSources(bad).map((finding) => `${finding.id}:${finding.code}`)).toEqual(["terms:bad-url", "form:bad-date", "late:updated-after-check", "upper:bad-sha256", "short:bad-sha256"]);
+    expect(checkSources(bad).map((finding) => `${finding.id}:${finding.code}`)).toEqual(["terms:bad-url", "form:bad-date", "late:updated-after-check", "upper:bad-sha256", "short:bad-sha256", "none:bad-max-bytes", "part:bad-max-bytes", "text:bad-max-bytes"]);
   });
 
   it("gives the error missing-field for each field of the option require that a source does not have", () => {

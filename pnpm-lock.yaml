@@ -225,8 +225,8 @@ importers:
         specifier: ^18.7.0
         version: 18.9.1
       polite-crawler:
-        specifier: ^0.8.0
-        version: 0.8.5(zod@4.6.7)
+        specifier: ^0.8.9
+        version: 0.8.9(@mark1russell7/otel-ts@0.16.9)(zod@4.6.7)
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -913,12 +913,14 @@ packages:
     resolution: {integrity: sha512-/+NTgOj4YyNsiQwozFfzG+Hv7mzqUW/iiVZu1OmeggK4VzzOwvYzMrHgZGBBLvcyBqLIsOzufaaBoqd4/4fSOw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/service@0.8.20':
-    resolution: {integrity: sha512-8yo1hu4MMXCdzRk43tSvB1xqb9MBgOqAmKisspOGszqsRCZVjdmSbZ1Hgli6RtE5jrF7I7eaGEQLHADnhxxHGQ==}
+  '@mark1russell7/service@0.13.9':
+    resolution: {integrity: sha512-FIVvtZvG4v7F79Bz7uPnTN+yqDRQM3JoeflqOePoROQ+d2vflHKwszlER1whzcHNKLDO8rgM9qJkNr0SUyttIA==}
     engines: {node: '>=22.19'}
     peerDependencies:
       '@grpc/grpc-js': ^1.14.6
+      '@mark1russell7/otel-ts': ^0.11.1 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0
       '@opentelemetry/api': ^1.9.0
+      '@opentelemetry/instrumentation-runtime-node': ^0.38.0
       amqplib: ^2.2.0
       ioredis: ^6.0.0
       mongodb: ^7.7.0
@@ -928,7 +930,11 @@ packages:
     peerDependenciesMeta:
       '@grpc/grpc-js':
         optional: true
+      '@mark1russell7/otel-ts':
+        optional: true
       '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/instrumentation-runtime-node':
         optional: true
       amqplib:
         optional: true
@@ -1848,8 +1854,8 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  polite-crawler@0.8.5:
-    resolution: {integrity: sha512-NGrvdEMw+FLOBaRaI/KyRy4Uo91KP5CQDhlnXii0VsApOq83q1pGwJOzrWHwbmW8kFlD9U02IQR3jkm6rzkPAA==}
+  polite-crawler@0.8.9:
+    resolution: {integrity: sha512-KJ5Mu0h7y1v79zP2Kr1wJmq93u8/9xEvtuO+4AWF8C3DdE+orsL4Te//FwxOnA9tw+OOBr5MY2b9RpVeaeF7ew==}
     engines: {node: '>=22.19'}
     hasBin: true
     peerDependencies:
@@ -2050,13 +2056,15 @@ packages:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
-  unpdf@1.9.1:
-    resolution: {integrity: sha512-nO1npM2kNyd4hj1fKzUVU6bvnWjDSxI97eycM/DgzI83dYyW+pNRI9NeMQVEfef8fI3Q06i9lkMeE1HxrQqKoA==}
-    engines: {node: '>=22'}
+  unpdf@2.2.3:
+    resolution: {integrity: sha512-fDdQW4Wh+fYow4W0/Cid+Hh4ql1hw3RxhpwXCVHrDzwOpcptqww5QejjssClz7l/srO1S8ObdYswXQbtg+bjbg==}
     peerDependencies:
       '@napi-rs/canvas': ^0.1.69 || ^1.0.0
+      pdfjs-dist: '*'
     peerDependenciesMeta:
       '@napi-rs/canvas':
+        optional: true
+      pdfjs-dist:
         optional: true
 
   verkit@0.5.0:
@@ -2587,15 +2595,17 @@ snapshots:
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
 
-  '@mark1russell7/service@0.8.20(@opentelemetry/api@1.10.0)(zod@4.6.7)':
+  '@mark1russell7/service@0.13.9(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(zod@4.6.7)':
     dependencies:
-      '@mark1russell7/algebra': 0.8.10(zod@4.6.7)
+      '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/collections': 0.11.6(zod@4.6.7)
-      '@mark1russell7/quantity': 0.4.8(zod@4.6.7)
+      '@mark1russell7/files': 0.0.3
+      '@mark1russell7/quantity': 0.5.4(zod@4.6.7)
       '@mark1russell7/rational': 0.1.5
       '@mark1russell7/rigor-generators': 0.1.19
       '@mark1russell7/text': 0.0.6
     optionalDependencies:
+      '@mark1russell7/otel-ts': 0.16.9
       '@opentelemetry/api': 1.10.0
       zod: 4.6.7
 
@@ -3341,23 +3351,26 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  polite-crawler@0.8.5(zod@4.6.7):
+  polite-crawler@0.8.9(@mark1russell7/otel-ts@0.16.9)(zod@4.6.7):
     dependencies:
-      '@mark1russell7/service': 0.8.20(@opentelemetry/api@1.10.0)(zod@4.6.7)
+      '@mark1russell7/service': 0.13.9(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)(zod@4.6.7)
       '@mark1russell7/sqlite': 0.3.12
       '@mark1russell7/text': 0.0.28
       '@mozilla/readability': 0.6.0
       '@opentelemetry/api': 1.10.0
       linkedom: 0.18.15
       undici: 8.14.1
-      unpdf: 1.9.1
+      unpdf: 2.2.3
     transitivePeerDependencies:
       - '@grpc/grpc-js'
+      - '@mark1russell7/otel-ts'
       - '@napi-rs/canvas'
+      - '@opentelemetry/instrumentation-runtime-node'
       - amqplib
       - canvas
       - ioredis
       - mongodb
+      - pdfjs-dist
       - pg
       - ws
       - zod
@@ -3554,7 +3567,7 @@ snapshots:
 
   undici@8.14.1: {}
 
-  unpdf@1.9.1: {}
+  unpdf@2.2.3: {}
 
   verkit@0.5.0: {}
 

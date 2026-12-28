@@ -35,13 +35,25 @@ describe("checkQuotes", () => {
     expect(result.checks.map((check) => check.status)).toEqual(["no-read", "no-read"]);
   });
 
+  it("gives the error quote-source-cut for a source that the job read in part, also when that part holds the quote", () => {
+    const units = [quote("early", "Store the water"), quote("late", "Boil the water"), { id: "fact", use: "fact", text: "Four", source: "store" } as const];
+    const result = checkQuotes(units, texts, new Set(["store"]));
+    expect(result.ok).toBe(false);
+    expect(result.findings.map((finding) => [finding.level, finding.code, finding.id])).toEqual([
+      ["error", "quote-source-cut", "early"],
+      ["error", "quote-source-cut", "late"],
+    ]);
+    expect(result.checks.map((check) => check.status)).toEqual(["no-read", "no-read"]);
+    expect(markChecked(units, result.checks, "2026-11-24")).toEqual(units);
+  });
+
   it("examines only the quotes, and skips a unit from JSON with a bad shape", () => {
     const units = [{ id: "s", use: "summary", text: "Not in the text.", source: "store" }, null, { id: "n", use: "quote", text: 4, source: "store" }] as unknown as CitedUnit[];
     expect(checkQuotes(units, texts)).toEqual({ ok: true, findings: [], checks: [] });
   });
 
   it("has a code for each finding that it gives", () => {
-    expect(QUOTE_CODES).toEqual(["quote-not-found", "quote-no-read"]);
+    expect(QUOTE_CODES).toEqual(["quote-not-found", "quote-no-read", "quote-source-cut"]);
   });
 });
 

@@ -28,6 +28,11 @@ export interface Source {
   readonly updated?: IsoDate | undefined;
   /** The SHA-256 hash of the file of the source at the date `checked`, as 64 lowercase hexadecimal digits. */
   readonly sha256?: string | undefined;
+  /**
+   * The most bytes that a job reads of the source, for a document that is larger than the limit of the job.
+   * It is a whole number of 1 or more. Without it, the job uses its own limit.
+   */
+  readonly maxBytes?: number | undefined;
 }
 
 /** The use of a cited unit. A bundle is a copy of a full source, so a unit cannot have the use `bundle`. */

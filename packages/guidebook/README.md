@@ -66,6 +66,7 @@ The gate gives each finding as data, with a level, a code, the record and a mess
 | `checked-in-future` | `error` | The check date is after the date `at` of the gate. |
 | `updated-after-check` | `error` | The change date `updated` is after the check date. |
 | `bad-sha256` | `error` | The hash `sha256` is not 64 lowercase hexadecimal digits. |
+| `bad-max-bytes` | `error` | The limit `maxBytes` of a source is not a whole number of 1 or more. |
 | `missing-field` | `error` | A source has no text in a field of the option `require`. |
 | `stale` | `warning` | The check is older than `maxAgeDays` (365 by default) before `at`. |
 | `missing-source` | `error` | A unit cites a source that is not in the list. |
@@ -93,6 +94,7 @@ Since 0.5.2, `checkQuotes(units, texts)` compares each quote with the text of it
 - The comparison uses `findPassage` of `@mark1russell7/text/passage`. The case, the quote marks, the dashes and the white space are not significant.
 - A quote that the text does not hold gets the error `quote-not-found`.
 - A source with no text gets the warning `quote-no-read` for each of its quotes. A job that cannot read a source thus does not fail.
+- A source can give `maxBytes`, for a document that is larger than the limit of the job. Give `checkQuotes` the ids of the sources that the job read only in part. Each of their quotes then gets the error `quote-source-cut`, because a cut text cannot tell that a quote is missing.
 - Each check gives its status: `found` with its `span` in the text, `not-found` or `no-read`.
 - `markChecked(units, checks, at)` sets the date `checked` on each quote that the check found.
 

@@ -16,6 +16,7 @@ export const FINDING_CODES = [
   "checked-in-future",
   "updated-after-check",
   "bad-sha256",
+  "bad-max-bytes",
   "missing-field",
   "stale",
   "missing-source",
@@ -134,7 +135,7 @@ export function isSha256(text: string): boolean {
 
 /**
  * This function gives the findings of the sources: duplicate ids, empty titles, bad addresses, bad dates, unknown licenses and old checks.
- * It also examines the optional fields: the address `terms`, the date `updated` and the form of the hash `sha256`.
+ * It also examines the optional fields: the address `terms`, the date `updated`, the form of the hash `sha256` and the limit `maxBytes`.
  * The options `require` and `https` add the rules of a dataset: the fields that each source must have, and addresses with `https:` only.
  * It throws a `RangeError` for a bad date of the gate or an unknown field in `require`.
  * A source from JSON with a bad shape gives findings and not an error. A bad shape is a field of a wrong type, or an item that is not a record.
@@ -179,6 +180,7 @@ export function checkSources(sources: readonly Source[], options: GateOptions = 
       error("bad-url", id, `The source "${id}" has the terms address "${String(source.terms)}". The gate accepts only an address with https:.`);
     }
     if (source.sha256 !== undefined && (typeof source.sha256 !== "string" || !isSha256(source.sha256))) error("bad-sha256", id, `The hash of the source "${id}" is not 64 lowercase hexadecimal digits.`);
+    if (source.maxBytes !== undefined && (typeof source.maxBytes !== "number" || !Number.isSafeInteger(source.maxBytes) || source.maxBytes < 1)) error("bad-max-bytes", id, `The limit maxBytes of the source "${id}" is not a whole number of 1 or more.`);
     const checked = typeof source.checked === "string" ? timeOf(source.checked) : undefined;
     const updated = typeof source.updated === "string" ? timeOf(source.updated) : undefined;
     if (source.updated !== undefined && updated === undefined) error("bad-date", id, `The source "${id}" has the change date "${String(source.updated)}". It needs a date YYYY-MM-DD.`);

@@ -8,7 +8,7 @@ import type { Finding, GateResult } from "./gate.ts";
 import type { CitedUnit, IsoDate, SourceId } from "./source.ts";
 
 /** The codes of the findings of the quote check. */
-export const QUOTE_CODES = ["quote-not-found", "quote-no-read"] as const;
+export const QUOTE_CODES = ["quote-not-found", "quote-no-read", "quote-source-cut"] as const;
 
 /** A code of a finding of the quote check. */
 export type QuoteCode = (typeof QUOTE_CODES)[number];
@@ -21,7 +21,7 @@ export type QuoteFinding = Finding<QuoteCode, "unit">;
  *
  * - `found`: the text of the source holds the quote. `span` is its place in that text.
  * - `not-found`: the text of the source does not hold the quote.
- * - `no-read`: the check has no text of the source, so it cannot tell.
+ * - `no-read`: the check has no text of the source, or only its first part, so it cannot tell.
  */
 export interface QuoteCheck {
   /** The `id` of the unit. */
@@ -43,13 +43,15 @@ export interface QuoteResult extends GateResult<QuoteFinding> {
  * - The comparison is `findPassage` of `@mark1russell7/text`. The case, the quote marks, the dashes and the white space are not significant.
  * - A quote that the text does not hold gets the error `quote-not-found`.
  * - A source with no text, or with only white space, gives the warning `quote-no-read` for each of its quotes.
+ * - A source in `cut` gives the error `quote-source-cut` for each of its quotes. The job read only a part of it, so the limit is too small.
  * - A unit of another use, or a unit from JSON with a bad shape, gets no check. The source gate examines its shape.
  *
  * @param units - The units of a guidebook. The function examines only the quotes.
  * @param texts - The plain text of each source that a job read, by the `id` of the source.
+ * @param cut - The `id` of each source whose body was longer than the limit of the job. The default is no source.
  * @returns The findings and the check of each quote, in the order of the units.
  */
-export function checkQuotes(units: readonly CitedUnit[], texts: ReadonlyMap<SourceId, string>): QuoteResult {
+export function checkQuotes(units: readonly CitedUnit[], texts: ReadonlyMap<SourceId, string>, cut: ReadonlySet<SourceId> = new Set()): QuoteResult {
   const findings: QuoteFinding[] = [];
   const checks: QuoteCheck[] = [];
   for (const raw of units) {
@@ -57,6 +59,11 @@ export function checkQuotes(units: readonly CitedUnit[], texts: ReadonlyMap<Sour
     if (unit.use !== "quote" || typeof unit.text !== "string" || typeof unit.source !== "string") continue;
     const id = String(unit.id);
     const source = unit.source;
+    if (cut.has(source)) {
+      checks.push({ unit: id, source, status: "no-read" });
+      findings.push({ level: "error", code: "quote-source-cut", record: "unit", id, message: `The job read only the first part of the source "${source}", so it cannot examine the quote "${id}". Give the source a larger maxBytes.` });
+      continue;
+    }
     const text = texts.get(source);
     if (text === undefined || text.trim() === "") {
       checks.push({ unit: id, source, status: "no-read" });
