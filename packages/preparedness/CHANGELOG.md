@@ -1,5 +1,13 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.16
+
+### Patch Changes
+
+- 2e025aa: A source can give `maxBytes`, the most bytes that a job reads of it. `checkSources` gives the error `bad-max-bytes` for a value that is not a whole number of 1 or more. `checkQuotes` takes the sources that a job read only in part, and gives each of their quotes the error `quote-source-cut`.
+- Updated dependencies [2e025aa]
+  - @mark1russell7/guidebook@0.20.1
+
 ## 0.9.15
 
 ### Patch Changes
