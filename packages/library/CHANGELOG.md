@@ -1,5 +1,13 @@
 # @mark1russell7/guidebook-library
 
+## 0.19.2
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+- Updated dependencies
+  - @mark1russell7/guidebook@0.20.2
+
 ## 0.19.1
 
 ### Patch Changes
