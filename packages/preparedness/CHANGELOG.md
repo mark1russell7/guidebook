@@ -1,5 +1,16 @@
 # @mark1russell7/guidebook-preparedness
 
+## 0.9.17
+
+### Patch Changes
+
+- Release the files that the current dependencies build. The shipped files differed from npm at the same version, and no code of the package changed (a dependency or tool update).
+- Updated dependencies
+  - @mark1russell7/guidebook@0.20.2
+  - @mark1russell7/guidebook-library@0.19.2
+  - @mark1russell7/guidebook-plans@0.5.13
+  - @mark1russell7/guidebook-topics@0.2.16
+
 ## 0.9.16
 
 ### Patch Changes
