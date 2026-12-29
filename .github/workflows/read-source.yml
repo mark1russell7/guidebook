@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$(cat out/type.txt)" = "application/pdf" ]; then
-            sudo apt-get install -y -qq poppler-utils > /dev/null
+            sudo timeout 120 apt-get install -y -qq poppler-utils > /dev/null
             pdftotext -layout out/document out/text.txt
             echo "Pages: $(grep -c $'\f' out/text.txt || true)"
           else
