@@ -6,121 +6,121 @@
 
 ## . (build/index.d.ts): names
 
-ALL_CAUSES: build/index.d.ts#ALL_CAUSES
-type Averted: build/index.d.ts#Averted
-COVERAGE_FINDING_CODES: build/index.d.ts#COVERAGE_FINDING_CODES
-COVER_FINDING_CODES: build/index.d.ts#COVER_FINDING_CODES
-type Cell: build/index.d.ts#Cell
-type ChartAnswer: build/index.d.ts#ChartAnswer
-type ChartEdge: build/index.d.ts#ChartEdge
-type ChartNode: build/index.d.ts#ChartNode
-type ChartQuestion: build/index.d.ts#ChartQuestion
-type CitedAverted: build/index.d.ts#CitedAverted
-type CoverCell: build/index.d.ts#CoverCell
-type CoverFinding: build/index.d.ts#CoverFinding
-type CoverFindingCode: build/index.d.ts#CoverFindingCode
-type CoverMark: build/index.d.ts#CoverMark
-type CoverOptions: build/index.d.ts#CoverOptions
-type CoverageFinding: build/index.d.ts#CoverageFinding
-type CoverageFindingCode: build/index.d.ts#CoverageFindingCode
-type CoverageOptions: build/index.d.ts#CoverageOptions
-type DerivedAverted: build/index.d.ts#DerivedAverted
-type DerivedInput: build/index.d.ts#DerivedInput
-GRAPH_SCHEMA: build/index.d.ts#GRAPH_SCHEMA
-type Gap: build/index.d.ts#Gap
-type GotoNode: build/index.d.ts#GotoNode
-type GraphGateOptions: build/index.d.ts#GraphGateOptions
-HORIZONS: build/index.d.ts#HORIZONS
-type HazardRow: build/index.d.ts#HazardRow
-type IndexEntry: build/index.d.ts#IndexEntry
-type KeyCoverage: build/index.d.ts#KeyCoverage
-LADDER: build/index.d.ts#LADDER
-type Ladder: build/index.d.ts#Ladder
-type Lens: build/index.d.ts#Lens
-type LensCount: build/index.d.ts#LensCount
-MASTER_FINDING_CODES: build/index.d.ts#MASTER_FINDING_CODES
-type MasterChart: build/index.d.ts#MasterChart
-type MasterFinding: build/index.d.ts#MasterFinding
-type MasterFindingCode: build/index.d.ts#MasterFindingCode
-type MasterGateOptions: build/index.d.ts#MasterGateOptions
-type MasterGraph: build/index.d.ts#MasterGraph
-PERSON_GROUPS: build/index.d.ts#PERSON_GROUPS
-PHASES: build/index.d.ts#PHASES
-PHASE_BOUNDS: build/index.d.ts#PHASE_BOUNDS
-PHASE_TITLES: build/index.d.ts#PHASE_TITLES
-type PersonFacts: build/index.d.ts#PersonFacts
-type PersonGroup: build/index.d.ts#PersonGroup
-type Phase: build/index.d.ts#Phase
-type PlacedNode: build/index.d.ts#PlacedNode
-type QuestionNode: build/index.d.ts#QuestionNode
-RULE_FINDING_CODES: build/index.d.ts#RULE_FINDING_CODES
-RULE_KINDS: build/index.d.ts#RULE_KINDS
-RULE_KIND_TITLES: build/index.d.ts#RULE_KIND_TITLES
-type Rule: build/index.d.ts#Rule
-type RuleFinding: build/index.d.ts#RuleFinding
-type RuleFindingCode: build/index.d.ts#RuleFindingCode
-type RuleGateOptions: build/index.d.ts#RuleGateOptions
-type RuleKind: build/index.d.ts#RuleKind
-type RuleTarget: build/index.d.ts#RuleTarget
-SECONDS_PER_DAY: build/index.d.ts#SECONDS_PER_DAY
-SOCIETY_STATES: build/index.d.ts#SOCIETY_STATES
-SOCIETY_TITLES: build/index.d.ts#SOCIETY_TITLES
-STEP_FINDING_CODES: build/index.d.ts#STEP_FINDING_CODES
-type SignalNode: build/index.d.ts#SignalNode
-type Society: build/index.d.ts#Society
-type Step: build/index.d.ts#Step
-type StepFinding: build/index.d.ts#StepFinding
-type StepFindingCode: build/index.d.ts#StepFindingCode
-type StepGateOptions: build/index.d.ts#StepGateOptions
-type StepsForOptions: build/index.d.ts#StepsForOptions
-type Tab: build/index.d.ts#Tab
-type UnreadAverted: build/index.d.ts#UnreadAverted
-type WalkEnd: build/index.d.ts#WalkEnd
-type WalkPhase: build/index.d.ts#WalkPhase
-type WalkState: build/index.d.ts#WalkState
-type WalkStep: build/index.d.ts#WalkStep
-chartOf: build/index.d.ts#chartOf
-checkCover: build/index.d.ts#checkCover
-checkCoverLimits: build/index.d.ts#checkCoverLimits
-checkCoverage: build/index.d.ts#checkCoverage
-checkMasterChart: build/index.d.ts#checkMasterChart
-checkMasterGraph: build/index.d.ts#checkMasterGraph
-checkRules: build/index.d.ts#checkRules
-checkSteps: build/index.d.ts#checkSteps
-commonSteps: build/index.d.ts#commonSteps
-coverGrid: build/index.d.ts#coverGrid
-coverageOf: build/index.d.ts#coverageOf
-lensCounts: build/index.d.ts#lensCounts
-masterChartOf: build/index.d.ts#masterChartOf
-personGroups: build/index.d.ts#personGroups
-phaseIn: build/index.d.ts#phaseIn
-phaseOf: build/index.d.ts#phaseOf
-phasesOf: build/index.d.ts#phasesOf
-planMatrix: build/index.d.ts#planMatrix
-productOf: build/index.d.ts#productOf
-stepsFor: build/index.d.ts#stepsFor
-stepsLens: build/index.d.ts#stepsLens
-unitsOf: build/index.d.ts#unitsOf
-walkAnswer: build/index.d.ts#walkAnswer
-walkBack: build/index.d.ts#walkBack
-walkEnd: build/index.d.ts#walkEnd
-walkStart: build/index.d.ts#walkStart
+ALL_CAUSES: .#ALL_CAUSES
+type Averted: .#Averted
+COVERAGE_FINDING_CODES: .#COVERAGE_FINDING_CODES
+COVER_FINDING_CODES: .#COVER_FINDING_CODES
+type Cell: .#Cell
+type ChartAnswer: .#ChartAnswer
+type ChartEdge: .#ChartEdge
+type ChartNode: .#ChartNode
+type ChartQuestion: .#ChartQuestion
+type CitedAverted: .#CitedAverted
+type CoverCell: .#CoverCell
+type CoverFinding: .#CoverFinding
+type CoverFindingCode: .#CoverFindingCode
+type CoverMark: .#CoverMark
+type CoverOptions: .#CoverOptions
+type CoverageFinding: .#CoverageFinding
+type CoverageFindingCode: .#CoverageFindingCode
+type CoverageOptions: .#CoverageOptions
+type DerivedAverted: .#DerivedAverted
+type DerivedInput: .#DerivedInput
+GRAPH_SCHEMA: .#GRAPH_SCHEMA
+type Gap: .#Gap
+type GotoNode: .#GotoNode
+type GraphGateOptions: .#GraphGateOptions
+HORIZONS: .#HORIZONS
+type HazardRow: .#HazardRow
+type IndexEntry: .#IndexEntry
+type KeyCoverage: .#KeyCoverage
+LADDER: .#LADDER
+type Ladder: .#Ladder
+type Lens: .#Lens
+type LensCount: .#LensCount
+MASTER_FINDING_CODES: .#MASTER_FINDING_CODES
+type MasterChart: .#MasterChart
+type MasterFinding: .#MasterFinding
+type MasterFindingCode: .#MasterFindingCode
+type MasterGateOptions: .#MasterGateOptions
+type MasterGraph: .#MasterGraph
+PERSON_GROUPS: .#PERSON_GROUPS
+PHASES: .#PHASES
+PHASE_BOUNDS: .#PHASE_BOUNDS
+PHASE_TITLES: .#PHASE_TITLES
+type PersonFacts: .#PersonFacts
+type PersonGroup: .#PersonGroup
+type Phase: .#Phase
+type PlacedNode: .#PlacedNode
+type QuestionNode: .#QuestionNode
+RULE_FINDING_CODES: .#RULE_FINDING_CODES
+RULE_KINDS: .#RULE_KINDS
+RULE_KIND_TITLES: .#RULE_KIND_TITLES
+type Rule: .#Rule
+type RuleFinding: .#RuleFinding
+type RuleFindingCode: .#RuleFindingCode
+type RuleGateOptions: .#RuleGateOptions
+type RuleKind: .#RuleKind
+type RuleTarget: .#RuleTarget
+SECONDS_PER_DAY: .#SECONDS_PER_DAY
+SOCIETY_STATES: .#SOCIETY_STATES
+SOCIETY_TITLES: .#SOCIETY_TITLES
+STEP_FINDING_CODES: .#STEP_FINDING_CODES
+type SignalNode: .#SignalNode
+type Society: .#Society
+type Step: .#Step
+type StepFinding: .#StepFinding
+type StepFindingCode: .#StepFindingCode
+type StepGateOptions: .#StepGateOptions
+type StepsForOptions: .#StepsForOptions
+type Tab: .#Tab
+type UnreadAverted: .#UnreadAverted
+type WalkEnd: .#WalkEnd
+type WalkPhase: .#WalkPhase
+type WalkState: .#WalkState
+type WalkStep: .#WalkStep
+chartOf: .#chartOf
+checkCover: .#checkCover
+checkCoverLimits: .#checkCoverLimits
+checkCoverage: .#checkCoverage
+checkMasterChart: .#checkMasterChart
+checkMasterGraph: .#checkMasterGraph
+checkRules: .#checkRules
+checkSteps: .#checkSteps
+commonSteps: .#commonSteps
+coverGrid: .#coverGrid
+coverageOf: .#coverageOf
+lensCounts: .#lensCounts
+masterChartOf: .#masterChartOf
+personGroups: .#personGroups
+phaseIn: .#phaseIn
+phaseOf: .#phaseOf
+phasesOf: .#phasesOf
+planMatrix: .#planMatrix
+productOf: .#productOf
+stepsFor: .#stepsFor
+stepsLens: .#stepsLens
+unitsOf: .#unitsOf
+walkAnswer: .#walkAnswer
+walkBack: .#walkBack
+walkEnd: .#walkEnd
+walkStart: .#walkStart
 
 ## Declarations
 
-### build/index.d.ts#ALL_CAUSES
+### .#ALL_CAUSES
 export declare const ALL_CAUSES = "all";
 
-### build/index.d.ts#Averted
+### .#Averted
 type Averted = CitedAverted | DerivedAverted | UnreadAverted;
 
-### build/index.d.ts#COVERAGE_FINDING_CODES
+### .#COVERAGE_FINDING_CODES
 export declare const COVERAGE_FINDING_CODES: readonly ["no-step", "marked-gap"];
 
-### build/index.d.ts#COVER_FINDING_CODES
+### .#COVER_FINDING_CODES
 export declare const COVER_FINDING_CODES: readonly ["no-cover", "marked-gap", "over-limit", "duplicate-lens"];
 
-### build/index.d.ts#Cell
+### .#Cell
 interface Cell<P extends string = Phase> {
   readonly on: string;
   readonly phase: P;
@@ -128,37 +128,37 @@ interface Cell<P extends string = Phase> {
   readonly gap?: Gap<P>;
 }
 
-### build/index.d.ts#ChartAnswer
+### .#ChartAnswer
 interface ChartAnswer {
   readonly label: string;
   readonly next: string;
   readonly society?: Society;
 }
 
-### build/index.d.ts#ChartEdge
+### .#ChartEdge
 interface ChartEdge {
   readonly from: string;
   readonly to: string;
   readonly label?: string;
 }
 
-### build/index.d.ts#ChartNode
+### .#ChartNode
 type ChartNode = SignalNode | QuestionNode | GotoNode;
 
-### build/index.d.ts#ChartQuestion
+### .#ChartQuestion
 interface ChartQuestion<P extends string = Phase> {
   readonly kind: RuleKind;
   readonly title: string;
   readonly rules: readonly Rule<P>[];
 }
 
-### build/index.d.ts#CitedAverted
+### .#CitedAverted
 interface CitedAverted extends AvertedScope, AvertedValue {
   readonly kind: "cited";
   readonly source: SourceId;
 }
 
-### build/index.d.ts#CoverCell
+### .#CoverCell
 interface CoverCell<K extends string = string, P extends string = string> {
   readonly key: K;
   readonly phase: P;
@@ -167,13 +167,13 @@ interface CoverCell<K extends string = string, P extends string = string> {
   readonly mark?: CoverMark<K, P> | undefined;
 }
 
-### build/index.d.ts#CoverFinding
+### .#CoverFinding
 type CoverFinding = Finding<CoverFindingCode, "cell" | "lens">;
 
-### build/index.d.ts#CoverFindingCode
+### .#CoverFindingCode
 type CoverFindingCode = (typeof COVER_FINDING_CODES)[number];
 
-### build/index.d.ts#CoverMark
+### .#CoverMark
 interface CoverMark<K extends string = string, P extends string = string> {
   readonly key: K;
   readonly phase: P;
@@ -181,7 +181,7 @@ interface CoverMark<K extends string = string, P extends string = string> {
   readonly why: string;
 }
 
-### build/index.d.ts#CoverOptions
+### .#CoverOptions
 interface CoverOptions<K extends string = string, P extends string = string> {
   readonly keys: readonly K[];
   readonly phases: readonly P[];
@@ -189,27 +189,27 @@ interface CoverOptions<K extends string = string, P extends string = string> {
   readonly marks?: readonly CoverMark<K, P>[] | undefined;
 }
 
-### build/index.d.ts#CoverageFinding
+### .#CoverageFinding
 type CoverageFinding = Finding<CoverageFindingCode, "cell">;
 
-### build/index.d.ts#CoverageFindingCode
+### .#CoverageFindingCode
 type CoverageFindingCode = (typeof COVERAGE_FINDING_CODES)[number];
 
-### build/index.d.ts#CoverageOptions
+### .#CoverageOptions
 interface CoverageOptions<P extends string> {
   readonly on: readonly string[];
   readonly phases: readonly P[];
   readonly gaps?: readonly Gap<P>[];
 }
 
-### build/index.d.ts#DerivedAverted
+### .#DerivedAverted
 interface DerivedAverted extends AvertedScope, AvertedValue {
   readonly kind: "derived";
   readonly formula: "product";
   readonly inputs: readonly DerivedInput[];
 }
 
-### build/index.d.ts#DerivedInput
+### .#DerivedInput
 type DerivedInput = {
   readonly id: string;
   readonly text: string;
@@ -224,17 +224,17 @@ type DerivedInput = {
   readonly source?: never;
 });
 
-### build/index.d.ts#GRAPH_SCHEMA
+### .#GRAPH_SCHEMA
 export declare const GRAPH_SCHEMA = "guidebook-graph/2";
 
-### build/index.d.ts#Gap
+### .#Gap
 interface Gap<P extends string = Phase> {
   readonly on: string;
   readonly phase: P;
   readonly why: string;
 }
 
-### build/index.d.ts#GotoNode
+### .#GotoNode
 interface GotoNode {
   readonly id: string;
   readonly kind: "goto";
@@ -245,15 +245,15 @@ interface GotoNode {
   readonly next?: string;
 }
 
-### build/index.d.ts#GraphGateOptions
+### .#GraphGateOptions
 interface GraphGateOptions extends MasterGateOptions {
   readonly cases: readonly string[];
 }
 
-### build/index.d.ts#HORIZONS
+### .#HORIZONS
 export declare const HORIZONS: readonly ["P0", "P1", "P2", "P3", "P4", "P5"];
 
-### build/index.d.ts#HazardRow
+### .#HazardRow
 interface HazardRow {
   readonly key: string;
   readonly title: string;
@@ -262,24 +262,24 @@ interface HazardRow {
   readonly card: readonly string[];
 }
 
-### build/index.d.ts#IndexEntry
+### .#IndexEntry
 interface IndexEntry {
   readonly title: string;
   readonly tab: string;
   readonly about: string;
 }
 
-### build/index.d.ts#KeyCoverage
+### .#KeyCoverage
 interface KeyCoverage<P extends string> {
   readonly on: string;
   readonly covered: readonly P[];
   readonly missing: readonly P[];
 }
 
-### build/index.d.ts#LADDER
+### .#LADDER
 export declare const LADDER: Ladder<Phase>;
 
-### build/index.d.ts#Ladder
+### .#Ladder
 interface Ladder<P extends string = string> {
   readonly ready: P;
   readonly warned: P;
@@ -290,14 +290,14 @@ interface Ladder<P extends string = string> {
   readonly titles: Readonly<Record<P, string>>;
 }
 
-### build/index.d.ts#Lens
+### .#Lens
 interface Lens<K extends string = string, P extends string = string> {
   readonly id: string;
   readonly applies?: ((key: K, phase: P) => boolean) | undefined;
   readonly cover: (key: K, phase: P) => readonly string[];
 }
 
-### build/index.d.ts#LensCount
+### .#LensCount
 interface LensCount {
   readonly lens: string;
   readonly cells: number;
@@ -305,23 +305,23 @@ interface LensCount {
   readonly gaps: number;
 }
 
-### build/index.d.ts#MASTER_FINDING_CODES
+### .#MASTER_FINDING_CODES
 export declare const MASTER_FINDING_CODES: readonly ["duplicate-id", "unknown-node", "unknown-tab", "unknown-key", "few-answers", "no-signal", "unreachable", "cycle", "too-deep", "too-many-nodes", "too-many-ends", "tab-without-steps", "unused-tab", "uncovered-key", "no-source", "unknown-source", "bad-schema", "unknown-start", "unknown-catalog", "unknown-hazard", "duplicate-hazard", "missing-hazard", "unknown-signal", "unknown-entry", "unknown-card-step", "no-route", "unknown-index-tab", "duplicate-index"];
 
-### build/index.d.ts#MasterChart
+### .#MasterChart
 interface MasterChart<P extends string = Phase> {
   readonly nodes: readonly PlacedNode[];
   readonly edges: readonly ChartEdge[];
   readonly tabs: readonly Tab<P>[];
 }
 
-### build/index.d.ts#MasterFinding
+### .#MasterFinding
 type MasterFinding = Finding<MasterFindingCode, "chart">;
 
-### build/index.d.ts#MasterFindingCode
+### .#MasterFindingCode
 type MasterFindingCode = (typeof MASTER_FINDING_CODES)[number];
 
-### build/index.d.ts#MasterGateOptions
+### .#MasterGateOptions
 interface MasterGateOptions {
   readonly on: readonly string[];
   readonly cover?: readonly string[];
@@ -331,7 +331,7 @@ interface MasterGateOptions {
   readonly used?: readonly string[];
 }
 
-### build/index.d.ts#MasterGraph
+### .#MasterGraph
 interface MasterGraph<P extends string = Phase> {
   readonly schema: typeof GRAPH_SCHEMA;
   readonly start: string;
@@ -343,37 +343,37 @@ interface MasterGraph<P extends string = Phase> {
   readonly index?: readonly IndexEntry[];
 }
 
-### build/index.d.ts#PERSON_GROUPS
+### .#PERSON_GROUPS
 export declare const PERSON_GROUPS: readonly ["infant", "child", "older-adult", "pregnant"];
 
-### build/index.d.ts#PHASES
+### .#PHASES
 export declare const PHASES: readonly ["ready", "warned", "P0", "P1", "P2", "P3", "P4", "P5"];
 
-### build/index.d.ts#PHASE_BOUNDS
+### .#PHASE_BOUNDS
 export declare const PHASE_BOUNDS: readonly number[];
 
-### build/index.d.ts#PHASE_TITLES
+### .#PHASE_TITLES
 export declare const PHASE_TITLES: Readonly<Record<Phase, string>>;
 
-### build/index.d.ts#PersonFacts
+### .#PersonFacts
 interface PersonFacts {
   readonly ageMonths: number;
   readonly stage?: string | undefined;
 }
 
-### build/index.d.ts#PersonGroup
+### .#PersonGroup
 type PersonGroup = (typeof PERSON_GROUPS)[number];
 
-### build/index.d.ts#Phase
+### .#Phase
 type Phase = (typeof PHASES)[number];
 
-### build/index.d.ts#PlacedNode
+### .#PlacedNode
 interface PlacedNode {
   readonly node: ChartNode;
   readonly layer: number;
 }
 
-### build/index.d.ts#QuestionNode
+### .#QuestionNode
 interface QuestionNode {
   readonly id: string;
   readonly kind: "question";
@@ -383,16 +383,16 @@ interface QuestionNode {
   readonly reasoning?: string;
 }
 
-### build/index.d.ts#RULE_FINDING_CODES
+### .#RULE_FINDING_CODES
 export declare const RULE_FINDING_CODES: readonly ["duplicate-id", "unknown-key", "no-target", "target-without-steps", "no-source", "unknown-source"];
 
-### build/index.d.ts#RULE_KINDS
+### .#RULE_KINDS
 export declare const RULE_KINDS: readonly ["place", "reflex", "module", "stay", "go", "fallback", "long-plan"];
 
-### build/index.d.ts#RULE_KIND_TITLES
+### .#RULE_KIND_TITLES
 export declare const RULE_KIND_TITLES: Readonly<Record<RuleKind, string>>;
 
-### build/index.d.ts#Rule
+### .#Rule
 interface Rule<P extends string = Phase> {
   readonly id: string;
   readonly kind: RuleKind;
@@ -404,39 +404,39 @@ interface Rule<P extends string = Phase> {
   readonly sources: readonly string[];
 }
 
-### build/index.d.ts#RuleFinding
+### .#RuleFinding
 type RuleFinding = Finding<RuleFindingCode, "rule">;
 
-### build/index.d.ts#RuleFindingCode
+### .#RuleFindingCode
 type RuleFindingCode = (typeof RULE_FINDING_CODES)[number];
 
-### build/index.d.ts#RuleGateOptions
+### .#RuleGateOptions
 interface RuleGateOptions {
   readonly on: readonly string[];
 }
 
-### build/index.d.ts#RuleKind
+### .#RuleKind
 type RuleKind = (typeof RULE_KINDS)[number];
 
-### build/index.d.ts#RuleTarget
+### .#RuleTarget
 interface RuleTarget<P extends string = Phase> {
   readonly on: string;
   readonly phases: readonly P[];
 }
 
-### build/index.d.ts#SECONDS_PER_DAY
+### .#SECONDS_PER_DAY
 export declare const SECONDS_PER_DAY: number;
 
-### build/index.d.ts#SOCIETY_STATES
+### .#SOCIETY_STATES
 export declare const SOCIETY_STATES: readonly ["works", "partly", "none"];
 
-### build/index.d.ts#SOCIETY_TITLES
+### .#SOCIETY_TITLES
 export declare const SOCIETY_TITLES: Readonly<Record<Society, string>>;
 
-### build/index.d.ts#STEP_FINDING_CODES
+### .#STEP_FINDING_CODES
 export declare const STEP_FINDING_CODES: readonly ["duplicate-id", "empty-text", "no-source", "number-without-source", "empty-reasoning", "missing-source", "use-refused", "unknown-phase", "bad-order", "duplicate-order", "unmarked-gap", "gap-with-steps", "duplicate-gap", "empty-reason", "unknown-person-group", "bad-averted-share", "bad-derived-share", "bad-unread-share", "unknown-case"];
 
-### build/index.d.ts#SignalNode
+### .#SignalNode
 interface SignalNode {
   readonly id: string;
   readonly kind: "signal";
@@ -445,10 +445,10 @@ interface SignalNode {
   readonly sources?: readonly string[];
 }
 
-### build/index.d.ts#Society
+### .#Society
 type Society = (typeof SOCIETY_STATES)[number];
 
-### build/index.d.ts#Step
+### .#Step
 interface Step<P extends string = Phase> {
   readonly id: string;
   readonly on: string;
@@ -465,13 +465,13 @@ interface Step<P extends string = Phase> {
   readonly averts?: readonly Averted[];
 }
 
-### build/index.d.ts#StepFinding
+### .#StepFinding
 type StepFinding = Finding<StepFindingCode, "step" | "gap" | "cell">;
 
-### build/index.d.ts#StepFindingCode
+### .#StepFindingCode
 type StepFindingCode = (typeof STEP_FINDING_CODES)[number];
 
-### build/index.d.ts#StepGateOptions
+### .#StepGateOptions
 interface StepGateOptions<P extends string> extends UseContext {
   readonly phases: readonly P[];
   readonly cases?: readonly string[];
@@ -479,12 +479,12 @@ interface StepGateOptions<P extends string> extends UseContext {
   readonly gaps?: readonly Gap<P>[];
 }
 
-### build/index.d.ts#StepsForOptions
+### .#StepsForOptions
 interface StepsForOptions {
   readonly society?: Society;
 }
 
-### build/index.d.ts#Tab
+### .#Tab
 interface Tab<P extends string = Phase> {
   readonly id: string;
   readonly title: string;
@@ -493,14 +493,14 @@ interface Tab<P extends string = Phase> {
   readonly pages?: number;
 }
 
-### build/index.d.ts#UnreadAverted
+### .#UnreadAverted
 interface UnreadAverted extends AvertedScope {
   readonly kind: "unread";
   readonly missing: readonly string[];
   readonly inputs?: readonly DerivedInput[];
 }
 
-### build/index.d.ts#WalkEnd
+### .#WalkEnd
 interface WalkEnd<P extends string = Phase> {
   readonly tab: Tab<P>;
   readonly society?: Society;
@@ -508,13 +508,13 @@ interface WalkEnd<P extends string = Phase> {
   readonly card: readonly Step<P>[];
 }
 
-### build/index.d.ts#WalkPhase
+### .#WalkPhase
 interface WalkPhase<P extends string = Phase> {
   readonly phase: P;
   readonly steps: readonly Step<P>[];
 }
 
-### build/index.d.ts#WalkState
+### .#WalkState
 interface WalkState {
   readonly at: string;
   readonly hazard?: string;
@@ -522,86 +522,86 @@ interface WalkState {
   readonly trail: readonly WalkStep[];
 }
 
-### build/index.d.ts#WalkStep
+### .#WalkStep
 interface WalkStep {
   readonly at: string;
   readonly society?: Society;
 }
 
-### build/index.d.ts#chartOf
+### .#chartOf
 export declare function chartOf<P extends string>(rules: readonly Rule<P>[]): readonly ChartQuestion<P>[];
 
-### build/index.d.ts#checkCover
+### .#checkCover
 export declare function checkCover<K extends string, P extends string>(options: CoverOptions<K, P>): GateResult<CoverFinding>;
 
-### build/index.d.ts#checkCoverLimits
+### .#checkCoverLimits
 export declare function checkCoverLimits(cells: readonly CoverCell[], limits: Readonly<Record<string, number>>): GateResult<CoverFinding>;
 
-### build/index.d.ts#checkCoverage
+### .#checkCoverage
 export declare function checkCoverage<P extends string>(steps: readonly Step<P>[], options: CoverageOptions<P>): GateResult<CoverageFinding>;
 
-### build/index.d.ts#checkMasterChart
+### .#checkMasterChart
 export declare function checkMasterChart<P extends string>(nodes: readonly ChartNode[], tabs: readonly Tab<P>[], steps: readonly Step<P>[], sources: readonly Source[], options: MasterGateOptions): GateResult<MasterFinding>;
 
-### build/index.d.ts#checkMasterGraph
+### .#checkMasterGraph
 export declare function checkMasterGraph<P extends string>(graph: MasterGraph<P>, steps: readonly Step<P>[], sources: readonly Source[], options: GraphGateOptions): GateResult<MasterFinding>;
 
-### build/index.d.ts#checkRules
+### .#checkRules
 export declare function checkRules<P extends string>(rules: readonly Rule<P>[], steps: readonly Step<P>[], sources: readonly Source[], options: RuleGateOptions): GateResult<RuleFinding>;
 
-### build/index.d.ts#checkSteps
+### .#checkSteps
 export declare function checkSteps<P extends string>(steps: readonly Step<P>[], sources: readonly Source[], options: StepGateOptions<P>): GateResult<StepFinding>;
 
-### build/index.d.ts#commonSteps
+### .#commonSteps
 export declare function commonSteps<P extends string>(library: readonly Step<P>[], on: readonly string[]): readonly Step<P>[];
 
-### build/index.d.ts#coverGrid
+### .#coverGrid
 export declare function coverGrid<K extends string, P extends string>(options: CoverOptions<K, P>): readonly CoverCell<K, P>[];
 
-### build/index.d.ts#coverageOf
+### .#coverageOf
 export declare function coverageOf<P extends string>(steps: readonly Step<P>[], on: readonly string[], phases: readonly P[]): readonly KeyCoverage<P>[];
 
-### build/index.d.ts#lensCounts
+### .#lensCounts
 export declare function lensCounts(cells: readonly CoverCell[], lenses: readonly string[]): readonly LensCount[];
 
-### build/index.d.ts#masterChartOf
+### .#masterChartOf
 export declare function masterChartOf<P extends string>(nodes: readonly ChartNode[], tabs: readonly Tab<P>[]): MasterChart<P>;
 
-### build/index.d.ts#personGroups
+### .#personGroups
 export declare function personGroups(person: PersonFacts): PersonGroup[];
 
-### build/index.d.ts#phaseIn
+### .#phaseIn
 export declare function phaseIn<P extends string>(ladder: Ladder<P>, seconds: number, warned?: boolean): P;
 
-### build/index.d.ts#phaseOf
+### .#phaseOf
 export declare function phaseOf(seconds: number, warned?: boolean): Phase;
 
-### build/index.d.ts#phasesOf
+### .#phasesOf
 export declare function phasesOf<P extends string>(ladder: Ladder<P>): readonly P[];
 
-### build/index.d.ts#planMatrix
+### .#planMatrix
 export declare function planMatrix<P extends string>(library: readonly Step<P>[], gaps: readonly Gap<P>[], on: readonly string[], phases: readonly P[]): readonly (readonly Cell<P>[])[];
 
-### build/index.d.ts#productOf
+### .#productOf
 export declare function productOf(inputs: readonly DerivedInput[]): AvertedValue;
 
-### build/index.d.ts#stepsFor
+### .#stepsFor
 export declare function stepsFor<P extends string>(library: readonly Step<P>[], on: readonly string[], phases: readonly P[], options?: StepsForOptions): readonly Step<P>[];
 
-### build/index.d.ts#stepsLens
+### .#stepsLens
 export declare function stepsLens<P extends string>(steps: readonly Step<P>[], id?: string): Lens<string, P>;
 
-### build/index.d.ts#unitsOf
+### .#unitsOf
 export declare function unitsOf<P extends string>(steps: readonly Step<P>[]): readonly CitedUnit[];
 
-### build/index.d.ts#walkAnswer
+### .#walkAnswer
 export declare function walkAnswer<P extends string>(graph: MasterGraph<P>, state: WalkState, label?: string): WalkState | undefined;
 
-### build/index.d.ts#walkBack
+### .#walkBack
 export declare function walkBack(state: WalkState): WalkState;
 
-### build/index.d.ts#walkEnd
+### .#walkEnd
 export declare function walkEnd<P extends string>(graph: MasterGraph<P>, state: WalkState, steps: readonly Step<P>[]): WalkEnd<P> | undefined;
 
-### build/index.d.ts#walkStart
+### .#walkStart
 export declare function walkStart<P extends string>(graph: MasterGraph<P>, hazard?: string, signal?: string): WalkState | undefined;

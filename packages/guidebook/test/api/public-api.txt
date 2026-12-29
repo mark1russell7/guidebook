@@ -6,51 +6,51 @@
 
 ## . (build/index.d.ts): names
 
-type CitedUnit: build/index.d.ts#CitedUnit
-DAY_MS: build/index.d.ts#DAY_MS
-FINDING_CODES: build/index.d.ts#FINDING_CODES
-type Finding: build/index.d.ts#Finding
-type FindingCode: build/index.d.ts#FindingCode
-type GateOptions: build/index.d.ts#GateOptions
-type GateResult: build/index.d.ts#GateResult
-type IsoDate: build/index.d.ts#IsoDate
-LICENSES: build/index.d.ts#LICENSES
-LICENSE_RULES: build/index.d.ts#LICENSE_RULES
-type Layer: build/index.d.ts#Layer
-type License: build/index.d.ts#License
-type LicenseRule: build/index.d.ts#LicenseRule
-QUOTE_CODES: build/index.d.ts#QUOTE_CODES
-type QuoteCheck: build/index.d.ts#QuoteCheck
-type QuoteCode: build/index.d.ts#QuoteCode
-type QuoteFinding: build/index.d.ts#QuoteFinding
-type QuoteResult: build/index.d.ts#QuoteResult
-SOURCE_FIELDS: build/index.d.ts#SOURCE_FIELDS
-type Source: build/index.d.ts#Source
-type SourceField: build/index.d.ts#SourceField
-type SourceId: build/index.d.ts#SourceId
-USES: build/index.d.ts#USES
-type UnitUse: build/index.d.ts#UnitUse
-type Use: build/index.d.ts#Use
-type UseContext: build/index.d.ts#UseContext
-assertGate: build/index.d.ts#assertGate
-checkQuotes: build/index.d.ts#checkQuotes
-checkSources: build/index.d.ts#checkSources
-checkUnits: build/index.d.ts#checkUnits
-citedUrl: build/index.d.ts#citedUrl
-creditOf: build/index.d.ts#creditOf
-gate: build/index.d.ts#gate
-isSha256: build/index.d.ts#isSha256
-isWebAddress: build/index.d.ts#isWebAddress
-layerOf: build/index.d.ts#layerOf
-markChecked: build/index.d.ts#markChecked
-permits: build/index.d.ts#permits
-resultOf: build/index.d.ts#resultOf
-throwOnErrors: build/index.d.ts#throwOnErrors
-timeOf: build/index.d.ts#timeOf
+type CitedUnit: .#CitedUnit
+DAY_MS: .#DAY_MS
+FINDING_CODES: .#FINDING_CODES
+type Finding: .#Finding
+type FindingCode: .#FindingCode
+type GateOptions: .#GateOptions
+type GateResult: .#GateResult
+type IsoDate: .#IsoDate
+LICENSES: .#LICENSES
+LICENSE_RULES: .#LICENSE_RULES
+type Layer: .#Layer
+type License: .#License
+type LicenseRule: .#LicenseRule
+QUOTE_CODES: .#QUOTE_CODES
+type QuoteCheck: .#QuoteCheck
+type QuoteCode: .#QuoteCode
+type QuoteFinding: .#QuoteFinding
+type QuoteResult: .#QuoteResult
+SOURCE_FIELDS: .#SOURCE_FIELDS
+type Source: .#Source
+type SourceField: .#SourceField
+type SourceId: .#SourceId
+USES: .#USES
+type UnitUse: .#UnitUse
+type Use: .#Use
+type UseContext: .#UseContext
+assertGate: .#assertGate
+checkQuotes: .#checkQuotes
+checkSources: .#checkSources
+checkUnits: .#checkUnits
+citedUrl: .#citedUrl
+creditOf: .#creditOf
+gate: .#gate
+isSha256: .#isSha256
+isWebAddress: .#isWebAddress
+layerOf: .#layerOf
+markChecked: .#markChecked
+permits: .#permits
+resultOf: .#resultOf
+throwOnErrors: .#throwOnErrors
+timeOf: .#timeOf
 
 ## Declarations
 
-### build/index.d.ts#CitedUnit
+### .#CitedUnit
 interface CitedUnit {
   readonly id: string;
   readonly use: UnitUse;
@@ -61,13 +61,13 @@ interface CitedUnit {
   readonly checked?: IsoDate;
 }
 
-### build/index.d.ts#DAY_MS
+### .#DAY_MS
 export declare const DAY_MS = 864e5;
 
-### build/index.d.ts#FINDING_CODES
+### .#FINDING_CODES
 export declare const FINDING_CODES: readonly ["duplicate-id", "empty-title", "empty-text", "bad-url", "bad-date", "unknown-license", "checked-in-future", "updated-after-check", "bad-sha256", "bad-max-bytes", "missing-field", "stale", "missing-source", "use-refused"];
 
-### build/index.d.ts#Finding
+### .#Finding
 interface Finding<C extends string = FindingCode, R extends string = "source" | "unit"> {
   readonly level: "error" | "warning";
   readonly code: C;
@@ -76,10 +76,10 @@ interface Finding<C extends string = FindingCode, R extends string = "source" | 
   readonly message: string;
 }
 
-### build/index.d.ts#FindingCode
+### .#FindingCode
 type FindingCode = (typeof FINDING_CODES)[number];
 
-### build/index.d.ts#GateOptions
+### .#GateOptions
 interface GateOptions extends UseContext {
   readonly at?: IsoDate;
   readonly maxAgeDays?: number;
@@ -87,28 +87,28 @@ interface GateOptions extends UseContext {
   readonly https?: boolean;
 }
 
-### build/index.d.ts#GateResult
+### .#GateResult
 interface GateResult<F extends Finding<string, string> = Finding> {
   readonly ok: boolean;
   readonly findings: readonly F[];
 }
 
-### build/index.d.ts#IsoDate
+### .#IsoDate
 type IsoDate = string;
 
-### build/index.d.ts#LICENSES
+### .#LICENSES
 export declare const LICENSES: readonly ["us-public-domain", "public-domain", "cc0", "cc-by-4.0", "cc-by-sa-4.0", "cc-by-sa-3.0", "cc-by-nc-sa-3.0", "ogl-uk-3.0", "apache-2.0", "mit", "gutenberg", "reuse-with-credit", "all-rights-reserved", "link-only", "invented"];
 
-### build/index.d.ts#LICENSE_RULES
+### .#LICENSE_RULES
 export declare const LICENSE_RULES: Readonly<Record<License, LicenseRule>>;
 
-### build/index.d.ts#Layer
+### .#Layer
 type Layer = "main" | "share-alike";
 
-### build/index.d.ts#License
+### .#License
 type License = (typeof LICENSES)[number];
 
-### build/index.d.ts#LicenseRule
+### .#LicenseRule
 interface LicenseRule {
   readonly title: string;
   readonly url: string;
@@ -121,10 +121,10 @@ interface LicenseRule {
   readonly real: boolean;
 }
 
-### build/index.d.ts#QUOTE_CODES
+### .#QUOTE_CODES
 export declare const QUOTE_CODES: readonly ["quote-not-found", "quote-no-read", "quote-source-cut"];
 
-### build/index.d.ts#QuoteCheck
+### .#QuoteCheck
 interface QuoteCheck {
   readonly unit: string;
   readonly source: SourceId;
@@ -132,21 +132,21 @@ interface QuoteCheck {
   readonly span?: PassageSpan;
 }
 
-### build/index.d.ts#QuoteCode
+### .#QuoteCode
 type QuoteCode = (typeof QUOTE_CODES)[number];
 
-### build/index.d.ts#QuoteFinding
+### .#QuoteFinding
 type QuoteFinding = Finding<QuoteCode, "unit">;
 
-### build/index.d.ts#QuoteResult
+### .#QuoteResult
 interface QuoteResult extends GateResult<QuoteFinding> {
   readonly checks: readonly QuoteCheck[];
 }
 
-### build/index.d.ts#SOURCE_FIELDS
+### .#SOURCE_FIELDS
 export declare const SOURCE_FIELDS: readonly ["by", "note", "terms", "updated", "sha256"];
 
-### build/index.d.ts#Source
+### .#Source
 interface Source {
   readonly id: SourceId;
   readonly title: string;
@@ -161,68 +161,68 @@ interface Source {
   readonly maxBytes?: number | undefined;
 }
 
-### build/index.d.ts#SourceField
+### .#SourceField
 type SourceField = (typeof SOURCE_FIELDS)[number];
 
-### build/index.d.ts#SourceId
+### .#SourceId
 type SourceId = string;
 
-### build/index.d.ts#USES
+### .#USES
 export declare const USES: readonly ["quote", "summary", "fact", "bundle"];
 
-### build/index.d.ts#UnitUse
+### .#UnitUse
 type UnitUse = Exclude<Use, "bundle">;
 
-### build/index.d.ts#Use
+### .#Use
 type Use = (typeof USES)[number];
 
-### build/index.d.ts#UseContext
+### .#UseContext
 interface UseContext {
   readonly commercial?: boolean;
   readonly fixture?: boolean;
 }
 
-### build/index.d.ts#assertGate
+### .#assertGate
 export declare function assertGate(units: readonly CitedUnit[], sources: readonly Source[], options?: GateOptions): void;
 
-### build/index.d.ts#checkQuotes
+### .#checkQuotes
 export declare function checkQuotes(units: readonly CitedUnit[], texts: ReadonlyMap<SourceId, string>, cut?: ReadonlySet<SourceId>): QuoteResult;
 
-### build/index.d.ts#checkSources
+### .#checkSources
 export declare function checkSources(sources: readonly Source[], options?: GateOptions): readonly Finding[];
 
-### build/index.d.ts#checkUnits
+### .#checkUnits
 export declare function checkUnits(units: readonly CitedUnit[], sources: readonly Source[], options?: UseContext): readonly Finding[];
 
-### build/index.d.ts#citedUrl
+### .#citedUrl
 export declare function citedUrl(unit: CitedUnit, source: Source): string;
 
-### build/index.d.ts#creditOf
+### .#creditOf
 export declare function creditOf(source: Source): string;
 
-### build/index.d.ts#gate
+### .#gate
 export declare function gate(units: readonly CitedUnit[], sources: readonly Source[], options?: GateOptions): GateResult;
 
-### build/index.d.ts#isSha256
+### .#isSha256
 export declare function isSha256(text: string): boolean;
 
-### build/index.d.ts#isWebAddress
+### .#isWebAddress
 export declare function isWebAddress(url: string): boolean;
 
-### build/index.d.ts#layerOf
+### .#layerOf
 export declare function layerOf(unit: CitedUnit, source: Source): Layer;
 
-### build/index.d.ts#markChecked
+### .#markChecked
 export declare function markChecked<U extends CitedUnit>(units: readonly U[], checks: readonly QuoteCheck[], at: IsoDate): readonly U[];
 
-### build/index.d.ts#permits
+### .#permits
 export declare function permits(license: License, use: Use, context?: UseContext): boolean;
 
-### build/index.d.ts#resultOf
+### .#resultOf
 export declare function resultOf<F extends Finding<string, string>>(findings: readonly F[]): GateResult<F>;
 
-### build/index.d.ts#throwOnErrors
+### .#throwOnErrors
 export declare function throwOnErrors(name: string, findings: readonly Finding<string, string>[]): void;
 
-### build/index.d.ts#timeOf
+### .#timeOf
 export declare function timeOf(date: string): number | undefined;

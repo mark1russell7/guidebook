@@ -6,136 +6,136 @@
 
 ## . (build/index.d.ts): names
 
-AREAS: build/index.d.ts#AREAS
-BUNDLES: build/index.d.ts#BUNDLES
-BUNDLES_CHECKED: build/index.d.ts#BUNDLES_CHECKED
-BUNDLE_LEVELS: build/index.d.ts#BUNDLE_LEVELS
-CASES: build/index.d.ts#CASES
-CASE_STEPS: build/index.d.ts#CASE_STEPS
-CATALOG_TAB: build/index.d.ts#CATALOG_TAB
-CHECKED: build/index.d.ts#CHECKED
-CUTS: build/index.d.ts#CUTS
-CUT_STEPS: build/index.d.ts#CUT_STEPS
-GAPS: build/index.d.ts#GAPS
-GRAPH: build/index.d.ts#GRAPH
-HAZARDS: build/index.d.ts#HAZARDS
-LINKS: build/index.d.ts#LINKS
-MASTER: build/index.d.ts#MASTER
-MEDIA_UNITS: build/index.d.ts#MEDIA_UNITS
-MEDIUM_GAPS: build/index.d.ts#MEDIUM_GAPS
-MEDIUM_LIVES: build/index.d.ts#MEDIUM_LIVES
-MEDIUM_LOSSES: build/index.d.ts#MEDIUM_LOSSES
-MORE_CASES: build/index.d.ts#MORE_CASES
-NEEDS: build/index.d.ts#NEEDS
-OPEN_CELLS: build/index.d.ts#OPEN_CELLS
-RULES: build/index.d.ts#RULES
-SOCIETY_KEY: build/index.d.ts#SOCIETY_KEY
-SOURCES: build/index.d.ts#SOURCES
-START_TAB: build/index.d.ts#START_TAB
-STEPS: build/index.d.ts#STEPS
-TABS: build/index.d.ts#TABS
-TAB_UNITS: build/index.d.ts#TAB_UNITS
-TOPICS: build/index.d.ts#TOPICS
-TOPIC_UNITS: build/index.d.ts#TOPIC_UNITS
+AREAS: .#AREAS
+BUNDLES: .#BUNDLES
+BUNDLES_CHECKED: .#BUNDLES_CHECKED
+BUNDLE_LEVELS: .#BUNDLE_LEVELS
+CASES: .#CASES
+CASE_STEPS: .#CASE_STEPS
+CATALOG_TAB: .#CATALOG_TAB
+CHECKED: .#CHECKED
+CUTS: .#CUTS
+CUT_STEPS: .#CUT_STEPS
+GAPS: .#GAPS
+GRAPH: .#GRAPH
+HAZARDS: .#HAZARDS
+LINKS: .#LINKS
+MASTER: .#MASTER
+MEDIA_UNITS: .#MEDIA_UNITS
+MEDIUM_GAPS: .#MEDIUM_GAPS
+MEDIUM_LIVES: .#MEDIUM_LIVES
+MEDIUM_LOSSES: .#MEDIUM_LOSSES
+MORE_CASES: .#MORE_CASES
+NEEDS: .#NEEDS
+OPEN_CELLS: .#OPEN_CELLS
+RULES: .#RULES
+SOCIETY_KEY: .#SOCIETY_KEY
+SOURCES: .#SOURCES
+START_TAB: .#START_TAB
+STEPS: .#STEPS
+TABS: .#TABS
+TAB_UNITS: .#TAB_UNITS
+TOPICS: .#TOPICS
+TOPIC_UNITS: .#TOPIC_UNITS
 
 ## Declarations
 
-### build/index.d.ts#AREAS
+### .#AREAS
 export declare const AREAS: readonly ["water", "food", "farming", "medicine", "sanitation", "shelter", "energy", "electronics", "metals", "tools", "chemistry", "communication"];
 
-### build/index.d.ts#BUNDLES
+### .#BUNDLES
 export declare const BUNDLES: readonly Bundle[];
 
-### build/index.d.ts#BUNDLES_CHECKED
+### .#BUNDLES_CHECKED
 export declare const BUNDLES_CHECKED = "2026-11-21";
 
-### build/index.d.ts#BUNDLE_LEVELS
+### .#BUNDLE_LEVELS
 export declare const BUNDLE_LEVELS: readonly ["pocket", "shelf"];
 
-### build/index.d.ts#CASES
+### .#CASES
 export declare const CASES: readonly ["met.winter.storm", "met.tropical.hurricane", "met.flood", "met.heat.extreme", "met.tornado", "geo.earthquake", "fire.wildfire", "fire.structure", "infra.power.outage", "infra.water.outage", "health.outbreak", "health.medical-emergency"];
 
-### build/index.d.ts#CASE_STEPS
+### .#CASE_STEPS
 export declare const CASE_STEPS: readonly Step[];
 
-### build/index.d.ts#CATALOG_TAB
+### .#CATALOG_TAB
 export declare const CATALOG_TAB = "catalog";
 
-### build/index.d.ts#CHECKED
+### .#CHECKED
 export declare const CHECKED = "2026-11-21";
 
-### build/index.d.ts#CUTS
+### .#CUTS
 export declare const CUTS: readonly ["power.grid", "water.main", "road.local", "phone.network", "network.access", "gas.main", "care.local", "sewer.main", "fuel.retail", "food.retail", "cash.retail", "home.dwelling"];
 
-### build/index.d.ts#CUT_STEPS
+### .#CUT_STEPS
 export declare const CUT_STEPS: readonly Step[];
 
-### build/index.d.ts#GAPS
+### .#GAPS
 export declare const GAPS: readonly Gap[];
 
-### build/index.d.ts#GRAPH
+### .#GRAPH
 export declare const GRAPH: MasterGraph;
 
-### build/index.d.ts#HAZARDS
+### .#HAZARDS
 export declare const HAZARDS: readonly HazardRow[];
 
-### build/index.d.ts#LINKS
+### .#LINKS
 export declare const LINKS: readonly Link[];
 
-### build/index.d.ts#MASTER
+### .#MASTER
 export declare const MASTER: readonly ChartNode[];
 
-### build/index.d.ts#MEDIA_UNITS
+### .#MEDIA_UNITS
 export declare const MEDIA_UNITS: readonly CitedUnit[];
 
-### build/index.d.ts#MEDIUM_GAPS
+### .#MEDIUM_GAPS
 export declare const MEDIUM_GAPS: readonly MediumKind[];
 
-### build/index.d.ts#MEDIUM_LIVES
+### .#MEDIUM_LIVES
 export declare const MEDIUM_LIVES: Readonly<Record<string, {
   readonly kind: MediumKind;
   readonly life: MediumLife;
   readonly unit: string;
 }>>;
 
-### build/index.d.ts#MEDIUM_LOSSES
+### .#MEDIUM_LOSSES
 export declare const MEDIUM_LOSSES: Readonly<Partial<Record<MediumKind, {
   readonly yearlyLoss: number;
   readonly unit: string;
 }>>>;
 
-### build/index.d.ts#MORE_CASES
+### .#MORE_CASES
 export declare const MORE_CASES: readonly ["cbrne.hazardous-materials", "cbrne.radiological", "civic.ai-collapse", "health.outbreak.pandemic", "infra.supply-chain.food", "infra.power.grid-collapse", "cyber.infrastructure-attack", "civic.economy.collapse", "security.civil-unrest", "cbrne.nuclear-detonation", "security.nuclear-war", "cbrne.emp", "geo.space-weather.geomagnetic-storm", "security.armed-conflict"];
 
-### build/index.d.ts#NEEDS
+### .#NEEDS
 export declare const NEEDS: readonly ["hydration.drink", "food.energy", "health.medicine", "power.electric"];
 
-### build/index.d.ts#OPEN_CELLS
+### .#OPEN_CELLS
 export declare const OPEN_CELLS: readonly string[];
 
-### build/index.d.ts#RULES
+### .#RULES
 export declare const RULES: readonly Rule[];
 
-### build/index.d.ts#SOCIETY_KEY
+### .#SOCIETY_KEY
 export declare const SOCIETY_KEY = "society.services";
 
-### build/index.d.ts#SOURCES
+### .#SOURCES
 export declare const SOURCES: readonly Source[];
 
-### build/index.d.ts#START_TAB
+### .#START_TAB
 export declare const START_TAB = "start";
 
-### build/index.d.ts#STEPS
+### .#STEPS
 export declare const STEPS: readonly Step[];
 
-### build/index.d.ts#TABS
+### .#TABS
 export declare const TABS: readonly Tab[];
 
-### build/index.d.ts#TAB_UNITS
+### .#TAB_UNITS
 export declare const TAB_UNITS: readonly CitedUnit[];
 
-### build/index.d.ts#TOPICS
+### .#TOPICS
 export declare const TOPICS: readonly Topic[];
 
-### build/index.d.ts#TOPIC_UNITS
+### .#TOPIC_UNITS
 export declare const TOPIC_UNITS: readonly CitedUnit[];
