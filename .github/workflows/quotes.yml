@@ -42,8 +42,13 @@ jobs:
           paths: |
             packages/preparedness/src/data/**
             packages/guidebook/src/quote.ts
+            packages/guidebook/package.json
+            packages/preparedness/package.json
+            package.json
+            pnpm-lock.yaml
             scripts/check-quotes.ts
             .github/workflows/quotes.yml
+          version-bumps: skip
 
   check:
     needs: changes
