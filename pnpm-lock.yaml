@@ -312,7 +312,7 @@ importers:
         version: link:../guidebook
       '@mark1russell7/interval':
         specifier: ^0.1.1
-        version: 0.1.4
+        version: 0.1.5
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^10.0.0
@@ -837,8 +837,12 @@ packages:
     resolution: {integrity: sha512-kH/jzrrY8Z5kuW78owefrOttdt28w9HLELc9m0EZm4YNeemCxazQsozqm3SVCJxsopDxnHRANl3psm1rV3wtIQ==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/interval@0.1.4':
-    resolution: {integrity: sha512-D7JTa6AryfZISGnbSxI4fJ4ykGmMdQKaQAp6e4EP8qhxnsCHX9ZmLrTfgl/bqEsBCOrZTpwmtwEtwyibOk+L+g==}
+  '@mark1russell7/integer@0.1.6':
+    resolution: {integrity: sha512-2fM6wUhgUarSSddwpa5k1lAuwUBQ06IHyqW//G2sTs3HhL6D9rqd46CP5230nQj09RS6WdTBjULw8XHMDEYYZg==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/interval@0.1.5':
+    resolution: {integrity: sha512-dWq1rQotLqdXpDYrsM86W5664wwKkeoz4FdwBKJhQ121WPZpd4rwevgHQwFO8QMxpkiQ7giOPZk6kJ8447rDWw==}
     engines: {node: '>=22'}
 
   '@mark1russell7/optional@1.10.1':
@@ -962,6 +966,10 @@ packages:
 
   '@mark1russell7/rational@0.1.9':
     resolution: {integrity: sha512-Nbcn8jTk6ZBf//6wLOBDxF1wc+T6f6RKkKaz0HdPuw/sg9oV20NRkdQsZInfdyomFTY7fTKntMwOtC0cwM2FOQ==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/rational@0.2.0':
+    resolution: {integrity: sha512-c/iv73O9yphGtSrHcCydayEFpiIUMeF+qli+SX8wXjS7shz/4Y90/IDVQryHvkjqhYRl/ZNt4H3NKDkgJS/ouQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-generators@0.1.19':
@@ -2690,10 +2698,12 @@ snapshots:
 
   '@mark1russell7/integer@0.1.5': {}
 
-  '@mark1russell7/interval@0.1.4':
+  '@mark1russell7/integer@0.1.6': {}
+
+  '@mark1russell7/interval@0.1.5':
     dependencies:
-      '@mark1russell7/integer': 0.1.5
-      '@mark1russell7/rational': 0.1.9
+      '@mark1russell7/integer': 0.1.6
+      '@mark1russell7/rational': 0.2.0
 
   '@mark1russell7/optional@1.10.1': {}
 
@@ -2733,6 +2743,10 @@ snapshots:
   '@mark1russell7/rational@0.1.9':
     dependencies:
       '@mark1russell7/integer': 0.1.5
+
+  '@mark1russell7/rational@0.2.0':
+    dependencies:
+      '@mark1russell7/integer': 0.1.6
 
   '@mark1russell7/rigor-generators@0.1.19': {}
 
